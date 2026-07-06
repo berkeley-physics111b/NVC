@@ -1,0 +1,390 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of DAQmxFunctionPool</title>
+  <meta name="keywords" content="DAQmxFunctionPool">
+  <meta name="description" content="For documentation on any function used in the DAQmxFunctionPool (also">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../menu.html">Home</a> &gt;  <a href="menu.html">MATLAB_Code_111Lab</a> &gt; DAQmxFunctionPool.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../menu.html"><img alt="<" border="0" src="../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab&nbsp;<img alt=">" border="0" src="../right.png"></a></td></tr></table>-->
+
+<h1>DAQmxFunctionPool
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>For documentation on any function used in the DAQmxFunctionPool (also</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>function varargout = DAQmxFunctionPool(varargin) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment">For documentation on any function used in the DAQmxFunctionPool (also
+listed under &quot;This function calls:&quot; below), please go to the NI online link:
+
+http://search.ni.com/nisearch/app/main/p/bot/no/ap/global/lang/en/pg/1/sn/ssnav:doc/q/DAQmxCreateCICountEdgesChan/fil/nigen1:370471AM-01/
+and type in the name of the function you would like to look up
+
+For offline help on the NVC computer, browse to:
+C:\Users\Public\Documents\National Instruments\NI-DAQ\Documentation
+
+If not on the NVC computer (and if National Instruments software is installed on the computer you're using
+(e.g. LabView, NI MAX, etc.), go to Start -&gt; All Programs -&gt; National
+Intruments -&gt; NI-DAQmx -&gt; NI-DAQmx Documentation -&gt; NI-DAQmx C Reference Help</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>	For documentation on any function used in the DAQmxFunctionPool (also</li><li><a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/DigInfPulse.html" class="code" title="function [status, task] = DigInfPulse(Freq,DutyCycle)">DigInfPulse</a>	% Continuous version of DigPulseTrainCont</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCfgSampClkTiming.html" class="code" title="function [status] = DAQmxCfgSampClkTiming(task,source,rate,activeEdge,sampleMode,sampsPerChanToAcquire)">DAQmxCfgSampClkTiming</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAIVoltageChan.html" class="code" title="function status = DAQmxCreateAIVoltageChan(taskHandle, physicalChannel,nameToAssignToChannel, terminalConfig, minVal, maxVal,units, customScaleName)">DAQmxCreateAIVoltageChan</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAOVoltageChan.html" class="code" title="function [status,task,chans] = DAQmxCreateAOVoltageChan(task,chans,minVal,maxVal,Units)">DAQmxCreateAOVoltageChan</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateCICountEdgesChan.html" class="code" title="function status = DAQmxCreateCICountEdgesChan(taskHandle,counter,nameToAssignToChannel,edge, initialCount, countDirection)">DAQmxCreateCICountEdgesChan</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateDIChan.html" class="code" title="function [status] = DAQmxCreateDIChan(taskHandle, strLines,strNameToAssignToLines, lineGrouping);">DAQmxCreateDIChan</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateDOChan.html" class="code" title="function [status] = DAQmxCreateDOChan(taskHandle, strLines,strNameToAssignToLines, lineGrouping);">DAQmxCreateDOChan</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxReadAnalogF64.html" class="code" title="function [status, readArray] = DAQmxReadAnalogF64(taskHandle, numSampsPerChan, timeout, fillmode, readArray, arraySizeInSamps, sampsPerChanRead, reserved)">DAQmxReadAnalogF64</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxReadAnalogScalarF64.html" class="code" title="function [status, output] = DAQmxReadAnalogScalarF64(taskHandle)">DAQmxReadAnalogScalarF64</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxReadCounterF64.html" class="code" title="function [status, readArray]=DAQmxReadCounterF64(taskHandle, numSampsPerChan,timeout, readArray, arraySizeInSamps, sampsPerChanRead )">DAQmxReadCounterF64</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxReadDigitalLines.html" class="code" title="function [status] = DAQmxReadDigitalLines(taskHandle, numSampsPerChan,timeout, bfillMode, readArray, arraySizeInBytes, sampsPerChanRead, numBytesPerSamp);">DAQmxReadDigitalLines</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxResetDevice.html" class="code" title="function status = DAQmxResetDevice(Device)">DAQmxResetDevice</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogF64.html" class="code" title="function [status, a, b]=DAQmxWriteAnalogF64(taskHandle, numSampsPerChan, autoStart,timeout, dataLayout, writeArray, sampsPerChanWritten)">DAQmxWriteAnalogF64</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogScalarF64.html" class="code" title="function [status, task] = DAQmxWriteAnalogScalarF64(task,bAutoStart,WaitSec,Scalar)">DAQmxWriteAnalogScalarF64</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteDigitalLines.html" class="code" title="function [status] = DAQmxWriteDigitalLines(taskHandle, numSampsPerChan,bAutoStart, timeout, bDataLayout, writeArray, sampsPerChanWritten);">DAQmxWriteDigitalLines</a>	</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>	For documentation on any function used in the DAQmxFunctionPool (also</li><li><a href="ImageFunctionPool.html" class="code" title="function varargout = ImageFunctionPool(what,hObject, eventdata, handles,varargin)">ImageFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li><li><a href="RunSequence.html" class="code" title="function RunSequence(hObject, eventdata, handles)">RunSequence</a>	</li></ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function [status, task] = SetStartStopCounter(N, startstop, armstart)</a></li><li><a href="#_sub2" class="code">function [status, hCounter] = resetDAQ_StartStopSeq(N)</a></li><li><a href="#_sub3" class="code">function ReadDigitalChannel(Device, Data)</a></li><li><a href="#_sub4" class="code">function WriteDigitalChannel(Device,Data)</a></li><li><a href="#_sub5" class="code">function [meanCounts, stdCounts] = GetCounts(SamplingFreq,Samples)</a></li><li><a href="#_sub6" class="code">function [status, task] = SetCounter(N)</a></li><li><a href="#_sub7" class="code">function readArray = ReadCounter(task,N,TimeOut)</a></li><li><a href="#_sub8" class="code">function status = WriteVoltages(Devices,Voltages)</a></li><li><a href="#_sub9" class="code">function status = WriteVoltage(Device,Voltage)</a></li><li><a href="#_sub10" class="code">function [data, status] = ReadCounterScalar(task)</a></li><li><a href="#_sub11" class="code">function [status, hScan] = WriteAnalogVoltage(chan,vec, samps, freq)</a></li><li><a href="#_sub12" class="code">function [status, hRead] = CreateAIChannel(trig, samps, freq)</a></li><li><a href="#_sub13" class="code">function [status, RawData] = ReadAnalogVoltage(task, samps, timeout)</a></li><li><a href="#_sub14" class="code">function [Answer] = ReadVoltageScalar(Device)</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <span class="comment">%For documentation on any function used in the DAQmxFunctionPool (also</span>
+0002 <span class="comment">%listed under &quot;This function calls:&quot; below), please go to the NI online link:</span>
+0003 <span class="comment">%</span>
+0004 <span class="comment">%http://search.ni.com/nisearch/app/main/p/bot/no/ap/global/lang/en/pg/1/sn/ssnav:doc/q/DAQmxCreateCICountEdgesChan/fil/nigen1:370471AM-01/</span>
+0005 <span class="comment">%and type in the name of the function you would like to look up</span>
+0006 <span class="comment">%</span>
+0007 <span class="comment">%For offline help on the NVC computer, browse to:</span>
+0008 <span class="comment">%C:\Users\Public\Documents\National Instruments\NI-DAQ\Documentation</span>
+0009 <span class="comment">%</span>
+0010 <span class="comment">%If not on the NVC computer (and if National Instruments software is installed on the computer you're using</span>
+0011 <span class="comment">%(e.g. LabView, NI MAX, etc.), go to Start -&gt; All Programs -&gt; National</span>
+0012 <span class="comment">%Intruments -&gt; NI-DAQmx -&gt; NI-DAQmx Documentation -&gt; NI-DAQmx C Reference Help</span>
+0013 
+0014 
+0015 
+0016 <a name="_sub0" href="#_subfunctions" class="code">function varargout = DAQmxFunctionPool(varargin)</a>
+0017 
+0018 <span class="keyword">switch</span> varargin{1}
+0019     <span class="keyword">case</span> <span class="string">'GetCounts'</span>
+0020         <span class="comment">%[meanCounts, stdCOunts] = GetCounts(SamplingFreq,Samples);</span>
+0021         [varargout{1},varargout{2}] = <a href="#_sub5" class="code" title="subfunction [meanCounts, stdCounts] = GetCounts(SamplingFreq,Samples)">GetCounts</a>(varargin{2},varargin{3});
+0022     <span class="keyword">case</span> <span class="string">'WriteVoltage'</span>
+0023         <span class="comment">%[varargout{1}] = WriteVoltage(Device,Voltage);</span>
+0024         [varargout{1}] = <a href="#_sub9" class="code" title="subfunction status = WriteVoltage(Device,Voltage)">WriteVoltage</a>(varargin{2},varargin{3});
+0025     <span class="keyword">case</span> <span class="string">'WriteVoltages'</span>
+0026         [varargout{1}] = <a href="#_sub8" class="code" title="subfunction status = WriteVoltages(Devices,Voltages)">WriteVoltages</a>(varargin{2},varargin{3});
+0027     <span class="keyword">case</span> <span class="string">'CreateAIChannel'</span>
+0028         [varargout{1},varargout{2}] = <a href="#_sub12" class="code" title="subfunction [status, hRead] = CreateAIChannel(trig, samps, freq)">CreateAIChannel</a>(varargin{2},varargin{3},varargin{4});
+0029     <span class="keyword">case</span> <span class="string">'ReadVoltageScalar'</span>
+0030         [varargout{1}] = <a href="#_sub14" class="code" title="subfunction [Answer] = ReadVoltageScalar(Device)">ReadVoltageScalar</a>(varargin{2});
+0031     <span class="keyword">case</span> <span class="string">'WriteDigitalChannel'</span>
+0032         <a href="#_sub4" class="code" title="subfunction WriteDigitalChannel(Device,Data)">WriteDigitalChannel</a>(varargin{2},varargin{3});
+0033     <span class="keyword">case</span> <span class="string">'ReadDigitalChannel'</span>
+0034         <a href="#_sub3" class="code" title="subfunction ReadDigitalChannel(Device, Data)">ReadDigitalChannel</a>(varargin{2});
+0035     <span class="keyword">case</span> <span class="string">'SetGatedCounter'</span>
+0036         SetGatedCounter(varargin{2},varargin{3},varargin{4},varargin{5});
+0037     <span class="keyword">case</span> <span class="string">'SetGatedNCounter'</span>
+0038         [varargout{1},varargout{2}] = SetGatedNCounter(varargin{2});
+0039     <span class="keyword">case</span> <span class="string">'ReadCounterScalar'</span>
+0040         [varargout{1},varargout{2}] = <a href="#_sub10" class="code" title="subfunction [data, status] = ReadCounterScalar(task)">ReadCounterScalar</a>(varargin{2});
+0041     <span class="keyword">case</span> <span class="string">'WriteAnalogVoltage'</span>
+0042         [varargout{1},varargout{2}] = <a href="#_sub11" class="code" title="subfunction [status, hScan] = WriteAnalogVoltage(chan,vec, samps, freq)">WriteAnalogVoltage</a>(varargin{2},varargin{3},varargin{4},varargin{5});
+0043     <span class="keyword">case</span> <span class="string">'ReadAnalogVoltage'</span>
+0044         [varargout{1},varargout{2}] = <a href="#_sub13" class="code" title="subfunction [status, RawData] = ReadAnalogVoltage(task, samps, timeout)">ReadAnalogVoltage</a>(varargin{2},varargin{3},varargin{4});
+0045     <span class="keyword">case</span> <span class="string">'SetCounter'</span>
+0046         [varargout{1},varargout{2}] = <a href="#_sub6" class="code" title="subfunction [status, task] = SetCounter(N)">SetCounter</a>(varargin{2});
+0047     <span class="keyword">case</span> <span class="string">'ReadCounter'</span>
+0048         [varargout{1}] = <a href="#_sub7" class="code" title="subfunction readArray = ReadCounter(task,N,TimeOut)">ReadCounter</a>(varargin{2}, varargin{3}, varargin{4});
+0049     <span class="keyword">case</span> <span class="string">'SetStartStopCounter'</span>
+0050         <span class="keyword">switch</span> length(varargin)
+0051             <span class="keyword">case</span> 1
+0052                 N = 2;
+0053                 startstop = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'StartStop'</span>);
+0054                 armstart = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'ArmStart'</span>);
+0055             <span class="keyword">case</span> 2
+0056                 N = varargin{2};
+0057                 startstop = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'StartStop'</span>);
+0058                 armstart = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'ArmStart'</span>);
+0059             <span class="keyword">case</span> 3
+0060                 N = varargin{2};
+0061                 startstop = varargin{3};
+0062                 armstart = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'ArmStart'</span>);
+0063             <span class="keyword">case</span> 4
+0064                 N = varargin{2};
+0065                 startstop = varargin{3};
+0066                 armstart = varargin{4};
+0067         <span class="keyword">end</span>
+0068         <span class="comment">%[status, task] = SetStartStopcounter(N, sampclk, armstart)</span>
+0069         [varargout{1}, varargout{2}] = <a href="#_sub1" class="code" title="subfunction [status, task] = SetStartStopCounter(N, startstop, armstart)">SetStartStopCounter</a>(N, startstop, armstart);
+0070     <span class="keyword">case</span> <span class="string">'resetDAQ_StartStopSeq'</span>
+0071         [varargout{1}, varargout{2}, varargout{3}] = <a href="#_sub2" class="code" title="subfunction [status, hCounter] = resetDAQ_StartStopSeq(N)">resetDAQ_StartStopSeq</a>(varargin{2});
+0072     <span class="keyword">otherwise</span>
+0073         disp(<span class="string">'DAQmxFunctionPool - I dont get it!'</span>);
+0074 <span class="keyword">end</span>
+0075 
+0076 <a name="_sub1" href="#_subfunctions" class="code">function [status, task] = SetStartStopCounter(N, startstop, armstart)</a>
+0077 <span class="comment">% N = starts + stops, replacement for N gated counter</span>
+0078 <span class="comment">% Hardware triggered</span>
+0079 <span class="comment">% Added by M Chow on 6-1-19</span>
+0080     DAQmx_Val_Rising = 10280; <span class="comment">% Rising 10280</span>
+0081     DAQmx_Val_Falling =10171; <span class="comment">% Falling</span>
+0082     DAQmx_Val_FiniteSamps = 10178; <span class="comment">% Finite Samples</span>
+0083     DAQmx_Val_CountUp = 10128; <span class="comment">% Count Up</span>
+0084     DAQmx_Val_CountDown = 10124; <span class="comment">% Count Down</span>
+0085     DAQmx_Val_DigEdge = 10150;
+0086 
+0087     [ stat, ~, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+0088     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(stat);
+0089 
+0090     <span class="comment">% If you switch to a non-inverting peripheral for this channel out of</span>
+0091     <span class="comment">% the FPGA, change from falling to rising edge! ~MChow 6/6/19</span>
+0092     stat = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateCICountEdgesChan.html" class="code" title="function status = DAQmxCreateCICountEdgesChan(taskHandle,counter,nameToAssignToChannel,edge, initialCount, countDirection)">DAQmxCreateCICountEdgesChan</a>(task,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Ctr in'</span>),<span class="string">''</span>,<span class="keyword">...</span><span class="comment"> </span>
+0093         DAQmx_Val_Falling, 0, DAQmx_Val_CountUp);
+0094     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(stat);
+0095     
+0096     stat = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCfgSampClkTiming.html" class="code" title="function [status] = DAQmxCfgSampClkTiming(task,source,rate,activeEdge,sampleMode,sampsPerChanToAcquire)">DAQmxCfgSampClkTiming</a>(task,startstop,1.0,<span class="keyword">...</span><span class="comment"> </span>
+0097         DAQmx_Val_Falling,DAQmx_Val_FiniteSamps ,N); <span class="comment">%rate 1.0</span>
+0098     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(stat)
+0099 
+0100     <span class="comment">% This is the hardware trigger, called &quot;Arm Start&quot;. Ignores sampleclk</span>
+0101     <span class="comment">% edges until ArmStart goes high</span>
+0102     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(calllib(<span class="string">'mynidaqmx'</span>, <span class="string">'DAQmxSetArmStartTrigType'</span>, task, DAQmx_Val_DigEdge))
+0103     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(calllib(<span class="string">'mynidaqmx'</span>, <span class="string">'DAQmxSetDigEdgeArmStartTrigSrc'</span>, task, armstart));
+0104     status = calllib(<span class="string">'mynidaqmx'</span>, <span class="string">'DAQmxSetDigEdgeArmStartTrigEdge'</span>, task, DAQmx_Val_Rising);
+0105     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status)
+0106 
+0107     
+0108 <a name="_sub2" href="#_subfunctions" class="code">function [status, hCounter] = resetDAQ_StartStopSeq(N)</a>
+0109     <span class="comment">% Added by MChow 6-1-19</span>
+0110     <span class="keyword">global</span> gScan gConfocal
+0111     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxResetDevice.html" class="code" title="function status = DAQmxResetDevice(Device)">DAQmxResetDevice</a>(<span class="string">'Dev1'</span>)
+0112     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxResetDevice.html" class="code" title="function status = DAQmxResetDevice(Device)">DAQmxResetDevice</a>(<span class="string">'myDAQ1'</span>)
+0113     <span class="comment">%Fix Galvos in base position</span>
+0114     <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'WriteVoltage'</span>,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>), gScan.FixVx + gConfocal.XOffSet);
+0115     <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'WriteVoltage'</span>,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>), gScan.FixVy + gConfocal.YOffSet);
+0116     <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'WriteVoltage'</span>,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Obj_Piezo'</span>), gScan.FixVz);    
+0117     
+0118     [status, hCounter] = <a href="#_sub1" class="code" title="subfunction [status, task] = SetStartStopCounter(N, startstop, armstart)">SetStartStopCounter</a>(N, <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'StartStop'</span>)); <span class="comment">%Normally '/Dev1/PFI9'</span>
+0119     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status)
+0120 
+0121 
+0122 <a name="_sub3" href="#_subfunctions" class="code">function ReadDigitalChannel(Device, Data)</a>
+0123 DAQmx_Val_ChanPerLine =0; <span class="comment">% One Channel For Each Line</span>
+0124 DAQmx_Val_ChanForAllLines =1; <span class="comment">% One Channel For All Lines</span>
+0125 DAQmx_Val_GroupByChannel = 0; <span class="comment">% Group per channel</span>
+0126 
+0127 data = [0 0 0 0 0 0 0 0];
+0128 read = [0 0 0 0 0 0 0 0];
+0129 bytesPerSamp = 0;
+0130 <span class="comment">% DAQmx Configure Code</span>
+0131 [ status, ~, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+0132 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0133 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(<a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateDIChan.html" class="code" title="function [status] = DAQmxCreateDIChan(taskHandle, strLines,strNameToAssignToLines, lineGrouping);">DAQmxCreateDIChan</a>(task,<span class="string">'Dev1/port0/line0:7'</span>,<span class="string">''</span>,DAQmx_Val_ChanForAllLines));
+0134 <span class="comment">% DAQmx Start Code</span>
+0135 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(<a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(task));
+0136 <span class="comment">% DAQmx Read Code</span>
+0137 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(<a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxReadDigitalLines.html" class="code" title="function [status] = DAQmxReadDigitalLines(taskHandle, numSampsPerChan,timeout, bfillMode, readArray, arraySizeInBytes, sampsPerChanRead, numBytesPerSamp);">DAQmxReadDigitalLines</a>(task,1,10.0,DAQmx_Val_GroupByChannel,data,100,read,bytesPerSamp));
+0138 <span class="comment">% DAQmx Stop Code</span>
+0139 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(task);
+0140 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(task);
+0141 
+0142 
+0143 <a name="_sub4" href="#_subfunctions" class="code">function WriteDigitalChannel(Device,Data)</a>
+0144 DAQmx_Val_ChanPerLine =0; <span class="comment">% One Channel For Each Line</span>
+0145 DAQmx_Val_ChanForAllLines =1; <span class="comment">% One Channel For All Lines</span>
+0146 DAQmx_Val_GroupByChannel = 0; <span class="comment">% Group per channel</span>
+0147 
+0148 sampsPerChanWritten = 0;
+0149 
+0150 <span class="comment">% DAQmx Configure Code</span>
+0151 [ status, TaskName, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+0152 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0153 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(<a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateDOChan.html" class="code" title="function [status] = DAQmxCreateDOChan(taskHandle, strLines,strNameToAssignToLines, lineGrouping);">DAQmxCreateDOChan</a>(task,Device,<span class="string">''</span>,DAQmx_Val_ChanForAllLines));
+0154 <span class="comment">% DAQmx Start Code</span>
+0155 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(<a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(task));
+0156 <span class="comment">% DAQmx Write Code</span>
+0157 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(<a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteDigitalLines.html" class="code" title="function [status] = DAQmxWriteDigitalLines(taskHandle, numSampsPerChan,bAutoStart, timeout, bDataLayout, writeArray, sampsPerChanWritten);">DAQmxWriteDigitalLines</a>(task,1,1,10.0,DAQmx_Val_GroupByChannel,Data,sampsPerChanWritten));
+0158 <span class="comment">% DAQmx Stop Code</span>
+0159 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(task);
+0160 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(task);
+0161 
+0162 
+0163 <a name="_sub5" href="#_subfunctions" class="code">function [meanCounts, stdCounts] = GetCounts(SamplingFreq,Samples)</a>
+0164 
+0165     TimeOut = 1.1*Samples/SamplingFreq;
+0166     hCounter = <a href="#_sub6" class="code" title="subfunction [status, task] = SetCounter(N)">SetCounter</a>( Samples+1 );
+0167     [status, hPulse] = <a href="../MATLAB_Code_111Lab/mytoolboxes/DigInfPulse.html" class="code" title="function [status, task] = DigInfPulse(Freq,DutyCycle)">DigInfPulse</a>(SamplingFreq,0.5,Samples); <span class="comment">%Changed to Inf by MChow</span>
+0168     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status)
+0169 
+0170     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hCounter);
+0171     <span class="keyword">if</span> status ~= 0,
+0172         disp([<span class="string">'NI: Start Counter        :'</span> num2str(status)])
+0173     <span class="keyword">end</span>
+0174     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hPulse);    
+0175     <span class="keyword">if</span> status ~= 0,
+0176         disp([<span class="string">'NI: Start Pulse          :'</span> num2str(status)])
+0177     <span class="keyword">end</span>
+0178 
+0179     A = <a href="#_sub7" class="code" title="subfunction readArray = ReadCounter(task,N,TimeOut)">ReadCounter</a>( hCounter, Samples , TimeOut);
+0180 
+0181     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hPulse);
+0182     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hCounter);
+0183     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hPulse);
+0184     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hCounter);
+0185 
+0186     A = diff(A);
+0187     meanCounts = mean(A);
+0188     stdCounts = std(A);
+0189 
+0190 
+0191 <a name="_sub6" href="#_subfunctions" class="code">function [status, task] = SetCounter(N)</a>
+0192     DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+0193     DAQmx_Val_Rising = 10280; <span class="comment">% Rising</span>
+0194     DAQmx_Val_FiniteSamps = 10178; <span class="comment">% Finite Samples</span>
+0195     DAQmx_Val_CountUp = 10128; <span class="comment">% Count Up</span>
+0196     DAQmx_Val_CountDown = 10124; <span class="comment">% Count Down</span>
+0197     DAQmx_Val_GroupByChannel = 0; <span class="comment">% Group per channel</span>
+0198     DAQmx_Val_ContSamps =10123; <span class="comment">% Continuous Samples</span>
+0199 
+0200     [ status, TaskName, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+0201     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0202 
+0203     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateCICountEdgesChan.html" class="code" title="function status = DAQmxCreateCICountEdgesChan(taskHandle,counter,nameToAssignToChannel,edge, initialCount, countDirection)">DAQmxCreateCICountEdgesChan</a>(task,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Ctr in'</span>),<span class="string">''</span>,<span class="keyword">...</span><span class="comment"> %</span>
+0204         DAQmx_Val_Rising , 0, DAQmx_Val_CountUp);
+0205     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0206 
+0207     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCfgSampClkTiming.html" class="code" title="function [status] = DAQmxCfgSampClkTiming(task,source,rate,activeEdge,sampleMode,sampsPerChanToAcquire)">DAQmxCfgSampClkTiming</a>(task,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Ctr sampclk'</span>),1.0,<span class="keyword">...</span><span class="comment"> %'myDAQ1/PFI2';PortMap('Ctr Trig')</span>
+0208         DAQmx_Val_Rising,DAQmx_Val_FiniteSamps ,N);
+0209     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0210 
+0211 <a name="_sub7" href="#_subfunctions" class="code">function readArray = ReadCounter(task,N,TimeOut)</a>
+0212     numSampsPerChan = N;
+0213     <span class="comment">%readArray = libpointer('int64Ptr',zeros(1,N));</span>
+0214     readArray = zeros(1,N);
+0215     arraySizeInSamps = N;
+0216     sampsPerChanRead = libpointer(<span class="string">'int32Ptr'</span>,0);
+0217 
+0218     [status, readArray]= <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxReadCounterF64.html" class="code" title="function [status, readArray]=DAQmxReadCounterF64(taskHandle, numSampsPerChan,timeout, readArray, arraySizeInSamps, sampsPerChanRead )">DAQmxReadCounterF64</a>(task, numSampsPerChan,<span class="keyword">...</span><span class="comment">  %used to be DAQmxReadCounterF64</span>
+0219         TimeOut, readArray, arraySizeInSamps, sampsPerChanRead );
+0220     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status)
+0221 
+0222 
+0223 <a name="_sub8" href="#_subfunctions" class="code">function status = WriteVoltages(Devices,Voltages)</a>
+0224     DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+0225     status = -1;
+0226     <span class="keyword">for</span> k=1:length(Devices)
+0227         <span class="keyword">switch</span> Devices{k}
+0228             <span class="keyword">case</span> {<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>),<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>)}
+0229                 <span class="keyword">if</span> abs(Voltages(k)) &gt; 3
+0230                     disp(<span class="string">'Error in WriteVoltage (Voltage exceeds 3 volts)'</span>);
+0231                     <span class="keyword">return</span>;
+0232                 <span class="keyword">end</span>
+0233         <span class="keyword">end</span>
+0234         [ status, TaskName, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+0235         status = status + <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAOVoltageChan.html" class="code" title="function [status,task,chans] = DAQmxCreateAOVoltageChan(task,chans,minVal,maxVal,Units)">DAQmxCreateAOVoltageChan</a>(task,Devices{k},-10,10,DAQmx_Val_Volts);
+0236         status = status + <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogScalarF64.html" class="code" title="function [status, task] = DAQmxWriteAnalogScalarF64(task,bAutoStart,WaitSec,Scalar)">DAQmxWriteAnalogScalarF64</a>(task,1,0,Voltages(k));
+0237         <span class="keyword">if</span> status ~= 0
+0238             disp([<span class="string">'Error in writing voltage in Device '</span> Devices{k}]);
+0239         <span class="keyword">end</span>
+0240         <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(task);
+0241     <span class="keyword">end</span>
+0242 
+0243 <a name="_sub9" href="#_subfunctions" class="code">function status = WriteVoltage(Device,Voltage)</a>
+0244     DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+0245     status = -1;
+0246     <span class="keyword">switch</span> Device
+0247         <span class="keyword">case</span> {<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>),<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>)}
+0248             <span class="keyword">if</span> abs(Voltage) &gt; 3
+0249                 disp(<span class="string">'Error in WriteVoltage (Voltage exceeds 3 volts)'</span>);
+0250                 <span class="keyword">return</span>;
+0251             <span class="keyword">end</span>
+0252     <span class="keyword">end</span>
+0253 
+0254     [ status, TaskName, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+0255     status = status + <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAOVoltageChan.html" class="code" title="function [status,task,chans] = DAQmxCreateAOVoltageChan(task,chans,minVal,maxVal,Units)">DAQmxCreateAOVoltageChan</a>(task,Device,-10,10,DAQmx_Val_Volts);
+0256     status = status + <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogScalarF64.html" class="code" title="function [status, task] = DAQmxWriteAnalogScalarF64(task,bAutoStart,WaitSec,Scalar)">DAQmxWriteAnalogScalarF64</a>(task,1,0,Voltage);
+0257     <span class="keyword">if</span> status ~= 0
+0258         disp([<span class="string">'Error in writing voltage in Device '</span> Device]);
+0259     <span class="keyword">end</span>
+0260     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(task);
+0261 
+0262 <a name="_sub10" href="#_subfunctions" class="code">function [data, status] = ReadCounterScalar(task)</a>
+0263 <span class="comment">% added by Satcher 10/19/2016</span>
+0264 <span class="keyword">global</span> gTimeOut
+0265 data=0;
+0266 timeout=gTimeOut;
+0267 [status, data] = calllib(<span class="string">'mynidaqmx'</span>,<span class="string">'DAQmxReadCounterScalarU32'</span>,<span class="keyword">...</span>
+0268 task, timeout,data,[]); 
+0269 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0270 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(task);
+0271 <span class="comment">%DAQmxClearTask(task);</span>
+0272 
+0273 <a name="_sub11" href="#_subfunctions" class="code">function [status, hScan] = WriteAnalogVoltage(chan,vec, samps, freq)</a>
+0274 DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+0275 DAQmx_Val_Rising = 10280; <span class="comment">% Rising</span>
+0276 <span class="comment">% DAQmx_Val_Falling = 10171; % Falling</span>
+0277 DAQmx_Val_FiniteSamps = 10178; <span class="comment">% Finite Samples</span>
+0278 DAQmx_Val_GroupByChannel = 0; <span class="comment">% Group per channel</span>
+0279 
+0280 [ status, ~, hScan ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+0281 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0282 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAOVoltageChan.html" class="code" title="function [status,task,chans] = DAQmxCreateAOVoltageChan(task,chans,minVal,maxVal,Units)">DAQmxCreateAOVoltageChan</a>(hScan,chan,-5,5,DAQmx_Val_Volts);
+0283 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0284 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCfgSampClkTiming.html" class="code" title="function [status] = DAQmxCfgSampClkTiming(task,source,rate,activeEdge,sampleMode,sampsPerChanToAcquire)">DAQmxCfgSampClkTiming</a>(hScan,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Ctr Trig'</span>),freq,<span class="keyword">...</span>
+0285     DAQmx_Val_Rising,DAQmx_Val_FiniteSamps,samps);
+0286 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0287 zero_ptr = libpointer(<span class="string">'int32Ptr'</span>,zeros(1,samps));
+0288 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogF64.html" class="code" title="function [status, a, b]=DAQmxWriteAnalogF64(taskHandle, numSampsPerChan, autoStart,timeout, dataLayout, writeArray, sampsPerChanWritten)">DAQmxWriteAnalogF64</a>(hScan, samps, 0, 10,<span class="keyword">...</span>
+0289     DAQmx_Val_GroupByChannel, vec, zero_ptr);
+0290 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0291 
+0292 <a name="_sub12" href="#_subfunctions" class="code">function [status, hRead] = CreateAIChannel(trig, samps, freq)</a>
+0293 DAQmx_Val_RSE=10083;
+0294 DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+0295 DAQmx_Val_Rising = 10280; <span class="comment">% Rising</span>
+0296 <span class="comment">%DAQmx_Val_Falling = 10171; % Falling</span>
+0297 DAQmx_Val_FiniteSamps = 10178; <span class="comment">% Finite Samples</span>
+0298 
+0299 [ status, ~, hRead ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+0300 
+0301 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0302 
+0303 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAIVoltageChan.html" class="code" title="function status = DAQmxCreateAIVoltageChan(taskHandle, physicalChannel,nameToAssignToChannel, terminalConfig, minVal, maxVal,units, customScaleName)">DAQmxCreateAIVoltageChan</a>(hRead,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'APD in'</span>),<span class="string">''</span>,<span class="keyword">...</span>
+0304     DAQmx_Val_RSE, -5,5, DAQmx_Val_Volts,[]);
+0305 
+0306 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0307 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCfgSampClkTiming.html" class="code" title="function [status] = DAQmxCfgSampClkTiming(task,source,rate,activeEdge,sampleMode,sampsPerChanToAcquire)">DAQmxCfgSampClkTiming</a>(hRead,trig,freq,DAQmx_Val_Rising,DAQmx_Val_FiniteSamps,samps); <span class="comment">%ctr1 out</span>
+0308 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0309 
+0310 <a name="_sub13" href="#_subfunctions" class="code">function [status, RawData] = ReadAnalogVoltage(task, samps, timeout)</a>
+0311 DAQmx_Val_GroupByChannel = 0; <span class="comment">% Group per channel</span>
+0312 sampsPerChanRead = libpointer(<span class="string">'int32Ptr'</span>,0);
+0313 RawData = zeros(1,samps);
+0314 [status, RawData]=<a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxReadAnalogF64.html" class="code" title="function [status, readArray] = DAQmxReadAnalogF64(taskHandle, numSampsPerChan, timeout, fillmode, readArray, arraySizeInSamps, sampsPerChanRead, reserved)">DAQmxReadAnalogF64</a>(task,samps,timeout,DAQmx_Val_GroupByChannel,RawData,samps,sampsPerChanRead,[]);
+0315 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0316 
+0317 <a name="_sub14" href="#_subfunctions" class="code">function [Answer] = ReadVoltageScalar(Device)</a>
+0318 <span class="comment">%This does not work</span>
+0319 DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+0320 [ status, TaskName, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+0321 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAOVoltageChan.html" class="code" title="function [status,task,chans] = DAQmxCreateAOVoltageChan(task,chans,minVal,maxVal,Units)">DAQmxCreateAOVoltageChan</a>(task,Device,-10,10,DAQmx_Val_Volts);
+0322 [status, output] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxReadAnalogScalarF64.html" class="code" title="function [status, output] = DAQmxReadAnalogScalarF64(taskHandle)">DAQmxReadAnalogScalarF64</a>(task);
+0323 <span class="keyword">if</span> status ~= 0
+0324     disp([<span class="string">'Error while reading voltage in Device '</span> Device]);
+0325     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0326 <span class="keyword">end</span>
+0327 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(task);
+0328 
+0329 Answer.status = status;
+0330 Answer.Voltage = output;</pre></div>
+<hr><address>Generated on Tue 06-Aug-2019 11:02:24 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

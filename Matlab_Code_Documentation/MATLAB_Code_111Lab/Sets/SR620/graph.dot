@@ -1,0 +1,8 @@
+/* Created by mdot for Matlab */
+digraph m2html {
+  SR620 -> SR620;
+  g2UI -> SR620;
+
+  SR620 [URL="SR620.html"];
+  g2UI [URL="g2UI.html"];
+}

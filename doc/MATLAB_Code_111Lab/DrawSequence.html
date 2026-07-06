@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of DrawSequence</title>
+  <meta name="keywords" content="DrawSequence">
+  <meta name="description" content="%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../menu.html">Home</a> &gt;  <a href="menu.html">MATLAB_Code_111Lab</a> &gt; DrawSequence.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../menu.html"><img alt="<" border="0" src="../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab&nbsp;<img alt=">" border="0" src="../right.png"></a></td></tr></table>-->
+
+<h1>DrawSequence
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>function DrawSequence(SEQ, hObject, eventdata, ax) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% Written by Jeronimo Maze, July 2007 %%%%%%%%%%%%%%%%%%
+%%%%%%%%% Harvard University, Cambridge, USA  %%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+</ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li></ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function PlotCHN(ax,SEQ,ichn,Color,tmin,tmax,ScaleT, ScaleStr)</a></li><li><a href="#_sub2" class="code">function [ScaleT, ScaleStr] = GetScale(tmax)</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function DrawSequence(SEQ, hObject, eventdata, ax)</a>
+0002 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0003 <span class="comment">%%%%%%%%%% Written by Jeronimo Maze, July 2007 %%%%%%%%%%%%%%%%%%</span>
+0004 <span class="comment">%%%%%%%%%% Harvard University, Cambridge, USA  %%%%%%%%%%%%%%%%%%</span>
+0005 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0006 
+0007 <span class="comment">%%Needs to be updated for FPGA pulse blaster encodings!!</span>
+0008 
+0009 <span class="keyword">global</span> tmin tmax ScaleT bShowTimes bShowTypes ScaleStr Color;
+0010 
+0011 <span class="keyword">if</span> isempty(bShowTypes)
+0012     bShowTypes = false;
+0013 <span class="keyword">end</span>
+0014 <span class="keyword">if</span> isempty(bShowTimes)
+0015     bShowTimes = false;
+0016 <span class="keyword">end</span>
+0017 
+0018 
+0019 Color = {<span class="string">'r'</span>,<span class="string">'b'</span>,<span class="string">'g'</span>,<span class="string">'k'</span>,<span class="string">'m'</span>,<span class="string">'c'</span>,<span class="string">'y'</span>,<span class="string">'g'</span>,<span class="string">'r'</span>,<span class="string">'b'</span>,<span class="string">'k'</span>,<span class="string">'m'</span>,<span class="string">'c'</span>,<span class="string">'y'</span>};
+0020 
+0021 <span class="keyword">if</span> (~isfield(SEQ, <span class="string">'CHN'</span>)) <span class="comment">%Added by M Chow</span>
+0022     <span class="keyword">return</span>
+0023 <span class="keyword">end</span>
+0024 <span class="keyword">if</span> numel(SEQ.CHN)== 0
+0025     <span class="keyword">return</span> 
+0026 <span class="keyword">end</span>
+0027 cla(ax,<span class="string">'reset'</span>)
+0028 <span class="keyword">for</span> ichn = 1 :numel(SEQ.CHN)
+0029     atmin(ichn) = min(SEQ.CHN(ichn).T);
+0030     atmax(ichn) = max(SEQ.CHN(ichn).T + SEQ.CHN(ichn).DT);
+0031 <span class="keyword">end</span>
+0032 tmin = min(atmin);
+0033 tmax = max(atmax);
+0034 
+0035 [ScaleT ScaleStr] = <a href="#_sub2" class="code" title="subfunction [ScaleT, ScaleStr] = GetScale(tmax)">GetScale</a>(tmax);
+0036 
+0037 ymin = -0.5;
+0038 ymax = (size(SEQ.CHN,2) -1)*1.5 + 1 + 0.5;
+0039 
+0040 <span class="comment">%axes(ax); cla;</span>
+0041 <span class="keyword">for</span> ichn = size(SEQ.CHN,2):-1:1
+0042     <a href="#_sub1" class="code" title="subfunction PlotCHN(ax,SEQ,ichn,Color,tmin,tmax,ScaleT, ScaleStr)">PlotCHN</a>(ax,SEQ,ichn,Color, tmin,tmax,ScaleT,ScaleStr);
+0043 <span class="keyword">end</span>
+0044 
+0045 xlim(ax,ScaleT*[tmin (tmax + 1000)]);
+0046 ylim(ax,[ymin ymax]);
+0047 
+0048 <a name="_sub1" href="#_subfunctions" class="code">function PlotCHN(ax,SEQ,ichn,Color,tmin,tmax,ScaleT, ScaleStr)</a>
+0049 <span class="keyword">global</span> bShowTimes bShowTypes;
+0050 
+0051 yLow = (ichn -1)*1.5;
+0052 yHigh = (ichn -1)*1.5 + 1;
+0053 s = 0:1/99:1;
+0054 one = ones(size(s));
+0055 t0 = tmin;
+0056 hold(ax,<span class="string">'on'</span>);
+0057 <span class="keyword">for</span> irise = 1:SEQ.CHN(ichn).NRise <span class="comment">%PLOT each rise</span>
+0058     t1 = SEQ.CHN(ichn).T(irise);
+0059     dt = SEQ.CHN(ichn).DT(irise);
+0060     t2 = t1 + dt;
+0061     xL = t0 + (t1-t0)*s;
+0062     yL = yLow*one;
+0063     xLH = t1*one;
+0064     yLH = yLow + (yHigh - yLow)*s;
+0065     xH = t1 + (t2-t1)*s;
+0066     yH = yHigh*one;
+0067     xHL = t2*one;
+0068     yHL = yHigh + (yLow - yHigh)*s;
+0069     plot(ax,ScaleT*[xL xLH xH xHL],[yL yLH yH yHL],Color{ichn});
+0070     t0 = t2;
+0071     <span class="keyword">if</span> bShowTimes
+0072         text(ax,ScaleT*xLH,(yL+yH)/2,<span class="keyword">...</span>
+0073             [<span class="string">' ('</span> NiceNotation(xHL(1)-xLH(1)) <span class="string">', '</span> NiceNotation(xLH(1)) <span class="string">')'</span>],<span class="string">'FontSize'</span>,8);
+0074     <span class="keyword">end</span>
+0075     <span class="keyword">if</span> bShowTypes
+0076         text(ax,ScaleT*xLH,yH+0.2, SEQ.CHN(ichn).Type(irise),<span class="string">'FontSize'</span>,8);
+0077     <span class="keyword">end</span>
+0078 <span class="keyword">end</span>
+0079 xL = t2 + (tmax-t2)*s;
+0080 yL = yLow*one;
+0081 plot(ax, ScaleT*xL,yL,Color{ichn});
+0082 hold(ax,<span class="string">'off'</span>);
+0083 text(ax, ScaleT*(tmin+0.01*(tmax-tmin)),yLow+0.5,sprintf(<span class="string">'PB%.0f'</span>,SEQ.CHN(ichn).PBN),<span class="string">'Color'</span>,Color{ichn});
+0084 xlabel(ax, ScaleStr)
+0085 set(ax,<span class="string">'FontSize'</span>,8);
+0086 
+0087 <a name="_sub2" href="#_subfunctions" class="code">function [ScaleT, ScaleStr] = GetScale(tmax)</a>
+0088 <span class="keyword">if</span> tmax &gt; 0 &amp;&amp; tmax &lt;= 100e-3
+0089     ScaleT = 1e3;
+0090     ScaleStr = <span class="string">'ps'</span>;
+0091 <span class="keyword">elseif</span> tmax &gt; 100e-3 &amp;&amp; tmax &lt;= 100
+0092     ScaleT = 1;
+0093     ScaleStr = <span class="string">'ns'</span>;
+0094 <span class="keyword">elseif</span> tmax &gt; 100 &amp;&amp; tmax &lt;= 100e3
+0095     ScaleT = 1e-3;
+0096     ScaleStr = <span class="string">'{\mu}s'</span>;
+0097 <span class="keyword">elseif</span> tmax &gt; 100e3 &amp;&amp; tmax &lt;= 100e6
+0098     ScaleT = 1e-6;
+0099     ScaleStr = <span class="string">'ms'</span>;
+0100 <span class="keyword">elseif</span> tmax &gt; 100e6 &amp;&amp; tmax &lt;= 100e9
+0101     ScaleT = 1e-9;
+0102     ScaleStr = <span class="string">'s'</span>;
+0103 <span class="keyword">end</span>
+0104</pre></div>
+<hr><address>Generated on Tue 06-Aug-2019 11:02:24 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of ProcessImageESR</title>
+  <meta name="keywords" content="ProcessImageESR">
+  <meta name="description" content="">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../menu.html">Home</a> &gt;  <a href="menu.html">MATLAB_Code_111Lab</a> &gt; ProcessImageESR.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../menu.html"><img alt="<" border="0" src="../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab&nbsp;<img alt=">" border="0" src="../right.png"></a></td></tr></table>-->
+
+<h1>ProcessImageESR
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong></strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>This is a script file. </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment"></pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+</ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+</ul>
+<!-- crossreference -->
+
+
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <span class="keyword">global</span> gESR
+0002 <span class="comment">%test2=squeeze(yellowData2(:,1,:));</span>
+0003 test=gESR.data(:,:);
+0004 test=squeeze(test);
+0005 xstart=2.78;
+0006 xend=3.3;
+0007 ystart=0;
+0008 yend=200;
+0009 
+0010 
+0011 leng=size(test,1);
+0012 sweep=size(test,2);
+0013 
+0014 
+0015 <span class="keyword">for</span> i=1:leng
+0016     test(i,:)=test(i,:)-mean(test(i,:));
+0017     test(i,:)=test(i,:)/std(test(i,:));
+0018 <span class="keyword">end</span>
+0019 
+0020 xaxis=xstart:(xend-xstart)/(sweep-1):xend;
+0021 yaxis=ystart:(yend/(leng-1)):yend;
+0022 
+0023 figure; imagesc(xaxis,yaxis, test)
+0024 xlabel(<span class="string">'Frequency (GHz)'</span>);
+0025 ylabel(<span class="string">'Position (um)'</span>);
+0026 <span class="comment">%ylim([0 200])</span>
+0027 <span class="comment">%xticks([2.85:.005:2.89])</span>
+0028 set(gcf, <span class="string">'Position'</span>, [100, 100, 400, 250])</pre></div>
+<hr><address>Generated on Tue 06-Aug-2019 11:02:24 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of Cyc10FunctionPool</title>
+  <meta name="keywords" content="Cyc10FunctionPool">
+  <meta name="description" content="Control script for custom FPGA Pulse Generator.">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../menu.html">Home</a> &gt;  <a href="menu.html">MATLAB_Code_111Lab</a> &gt; Cyc10FunctionPool.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../menu.html"><img alt="<" border="0" src="../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab&nbsp;<img alt=">" border="0" src="../right.png"></a></td></tr></table>-->
+
+<h1>Cyc10FunctionPool
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>Control script for custom FPGA Pulse Generator.</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>function varargout = Cyc10FunctionPool(varargin) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment"> Control script for custom FPGA Pulse Generator. 
+ 8 channel output, (only 4 supported with line drivers at the moment)
+ Programmable initial state
+ Up to 32 'Edges' that invert a channel's output
+ Hardware: Cyclone 10 LP Evaluation Kit with peripherals for:
+                   line driving (IL711)
+                   RS232 to UART level translation (MAX232)
+               Pulse clock: 100 MHz -&gt; can be faster if replace IL711's
+                   Times in Matlab in seconds, converted here to clock
+                   cycles
+ Written by Matt Chow 5/26/19. matthewnchow@berkeley.edu</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>	Control script for custom FPGA Pulse Generator.</li><li><a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>	</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>	Control script for custom FPGA Pulse Generator.</li><li><a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li><li><a href="ImageNVC.html" class="code" title="function varargout = ImageNVC(varargin)">ImageNVC</a>	IMAGENVC M-file for ImageNVC.fig</li></ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function status = CWChannels(onchannels)</a></li><li><a href="#_sub2" class="code">function [status] = LoadSequence(seq)</a></li><li><a href="#_sub3" class="code">function [status] = LoadYaoSequence(SEQ)</a></li><li><a href="#_sub4" class="code">function ohand = ObjHand()</a></li><li><a href="#_sub5" class="code">function stat = SetPeriod(period)</a></li><li><a href="#_sub6" class="code">function stat = SetDPeriod(dperiod)</a></li><li><a href="#_sub7" class="code">function stat = SetOuterPeriod(period)</a></li><li><a href="#_sub8" class="code">function stat = SetState0(state)</a></li><li><a href="#_sub9" class="code">function stat = SetEdge(edID, enable, chID, x, dx)</a></li><li><a href="#_sub10" class="code">function stat = ClearAll()</a></li><li><a href="#_sub11" class="code">function stat = SoftTrig()</a></li><li><a href="#_sub12" class="code">function stat = CWESR(steps, counttime, pumptime)</a></li><li><a href="#_sub13" class="code">function stat = DarkVaryConfigC10(steps, dt, counttime, pumptime, cushion, AOMdelay)</a></li><li><a href="#_sub14" class="code">function stat = RabiConfigC10(steps, dt, counttime, pumptime, AOMrisefall, AOMdelay, MWdelay)</a></li><li><a href="#_sub15" class="code">function cycles = sec2clk(sec)</a></li><li><a href="#_sub16" class="code">function const = C10Const(what)</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <span class="comment">% Control script for custom FPGA Pulse Generator.</span>
+0002 <span class="comment">% 8 channel output, (only 4 supported with line drivers at the moment)</span>
+0003 <span class="comment">% Programmable initial state</span>
+0004 <span class="comment">% Up to 32 'Edges' that invert a channel's output</span>
+0005 <span class="comment">% Hardware: Cyclone 10 LP Evaluation Kit with peripherals for:</span>
+0006 <span class="comment">%                   line driving (IL711)</span>
+0007 <span class="comment">%                   RS232 to UART level translation (MAX232)</span>
+0008 <span class="comment">%               Pulse clock: 100 MHz -&gt; can be faster if replace IL711's</span>
+0009 <span class="comment">%                   Times in Matlab in seconds, converted here to clock</span>
+0010 <span class="comment">%                   cycles</span>
+0011 <span class="comment">% Written by Matt Chow 5/26/19. matthewnchow@berkeley.edu</span>
+0012 <span class="comment">%</span>
+0013 
+0014 <a name="_sub0" href="#_subfunctions" class="code">function varargout = Cyc10FunctionPool(varargin)</a>
+0015     <span class="keyword">switch</span> varargin{1}
+0016         <span class="keyword">case</span> <span class="string">'ObjHand'</span> <span class="comment">% global C10 ?? Handle this as any other instrument,</span>
+0017                         <span class="comment">% will want init and stuff later</span>
+0018             [varargout{1}] = <a href="#_sub4" class="code" title="subfunction ohand = ObjHand()">ObjHand</a>();
+0019 <span class="comment">%% Primitive functions of FPGA</span>
+0020         <span class="keyword">case</span> <span class="string">'SetPeriod'</span>
+0021             [varargout{1}] = <a href="#_sub5" class="code" title="subfunction stat = SetPeriod(period)">SetPeriod</a>(varargin{2});
+0022         <span class="keyword">case</span> <span class="string">'SetOuterPeriod'</span>
+0023             [varargout{1}] = <a href="#_sub7" class="code" title="subfunction stat = SetOuterPeriod(period)">SetOuterPeriod</a>(varargin{2});
+0024         <span class="keyword">case</span> <span class="string">'SetState0'</span>
+0025             [varargout{1}] = <a href="#_sub8" class="code" title="subfunction stat = SetState0(state)">SetState0</a>(varargin{2});
+0026         <span class="keyword">case</span> <span class="string">'SetEdge'</span>
+0027             [varargout{1}] = <a href="#_sub9" class="code" title="subfunction stat = SetEdge(edID, enable, chID, x, dx)">SetEdge</a>(varargin{2}, varargin{3}, <span class="keyword">...</span>
+0028                     varargin{4}, varargin{5}, varargin{6});            
+0029         <span class="keyword">case</span> <span class="string">'ClearAll'</span>
+0030             [varargout{1}] = <a href="#_sub10" class="code" title="subfunction stat = ClearAll() ">ClearAll</a>();
+0031         <span class="keyword">case</span> <span class="string">'SoftTrig'</span>
+0032             [varargout{1}] = <a href="#_sub11" class="code" title="subfunction stat = SoftTrig()">SoftTrig</a>();
+0033         <span class="keyword">case</span> <span class="string">'SetDPeriod'</span>
+0034             [varargout{1}] = <a href="#_sub6" class="code" title="subfunction stat = SetDPeriod(dperiod)">SetDPeriod</a>(varargin{2});            
+0035 <span class="comment">%         case 'Print' %Extensions</span>
+0036 <span class="comment">%         case 'WriteSPI'</span>
+0037 
+0038 <span class="comment">%% Functions built of primitives</span>
+0039         <span class="keyword">case</span> <span class="string">'CWChannels'</span>
+0040             [varargout{1}] =  <a href="#_sub1" class="code" title="subfunction status = CWChannels(onchannels)">CWChannels</a>(varargin{2});
+0041         <span class="keyword">case</span> <span class="string">'RabiConfigC10'</span>
+0042             [varargout{1}] = <a href="#_sub14" class="code" title="subfunction stat = RabiConfigC10(steps, dt, counttime, pumptime, AOMrisefall, AOMdelay, MWdelay)">RabiConfigC10</a>(varargin{2}, varargin{3},<span class="keyword">...</span>
+0043                 varargin{4}, varargin{5}, varargin{6}, varargin{7}, varargin{8});
+0044         <span class="keyword">case</span> <span class="string">'PumpTime'</span>
+0045             [varargout{1}] = PumpTime(varargin{2}, varargin{3},<span class="keyword">...</span><span class="comment"> % steps, dt, AOMdelay, counttime, depump time, longpump</span>
+0046                 varargin{4}, varargin{5}, varargin{6}, varargin{7});    
+0047         <span class="keyword">case</span> <span class="string">'CWESR'</span>
+0048             [varargout{1}] = <a href="#_sub12" class="code" title="subfunction stat = CWESR(steps, counttime, pumptime)">CWESR</a>(varargin{2}, varargin{3}, varargin{4});
+0049       
+0050         <span class="keyword">case</span> <span class="string">'LoadSequence'</span>
+0051             [varargout{1}] = <a href="#_sub2" class="code" title="subfunction [status] = LoadSequence(seq)">LoadSequence</a>(varargin{2});
+0052         <span class="keyword">otherwise</span>
+0053             [varargout{1}] = <span class="string">'I do not get it, Cyc10'</span>;
+0054     <span class="keyword">end</span>
+0055 <span class="keyword">end</span>
+0056 
+0057 <a name="_sub1" href="#_subfunctions" class="code">function status = CWChannels(onchannels)</a>
+0058 
+0059     status = <a href="#_sub10" class="code" title="subfunction stat = ClearAll() ">ClearAll</a>();
+0060     status = status + <a href="#_sub5" class="code" title="subfunction stat = SetPeriod(period)">SetPeriod</a>(0.001);
+0061     status = status + <a href="#_sub8" class="code" title="subfunction stat = SetState0(state)">SetState0</a>(onchannels);
+0062 
+0063 <span class="keyword">end</span>
+0064 
+0065 <a name="_sub2" href="#_subfunctions" class="code">function [status] = LoadSequence(seq)</a>
+0066 disp(<span class="string">'Commencing LoadSequence function ...'</span>);
+0067     
+0068     status = <a href="#_sub10" class="code" title="subfunction stat = ClearAll() ">ClearAll</a>();
+0069     status = status + <a href="#_sub8" class="code" title="subfunction stat = SetState0(state)">SetState0</a>(seq.state0);
+0070 
+0071     edID = 0;
+0072     <span class="comment">% loop through all the channels and program each edge</span>
+0073     period = 0;
+0074     <span class="keyword">for</span> i=1:numel(seq.ch)
+0075         chID = seq.ch(i).ID;
+0076         <span class="keyword">for</span> j=1:length(seq.ch(i).x)
+0077             <span class="comment">%tic;</span>
+0078             x = seq.ch(i).x(j) * 10^-9; <span class="comment">%Convert to seconds</span>
+0079             dx = seq.ch(i).dx(j) * 10^-9;
+0080             period = max(period, x + max(seq.N * dx, 0));
+0081             <span class="comment">%SetEdge(edID, enable, chID, x, dx)</span>
+0082             status = status + <a href="#_sub9" class="code" title="subfunction stat = SetEdge(edID, enable, chID, x, dx)">SetEdge</a>(edID, 1, chID, x, dx);
+0083             fprintf(<span class="string">'Loading channel %d, edge %d \n'</span>, chID, j);
+0084             <span class="comment">%toc;</span>
+0085             edID = edID + 1;
+0086             <span class="keyword">if</span> status &lt; 0
+0087                 <span class="keyword">return</span>
+0088             <span class="keyword">end</span>
+0089         <span class="keyword">end</span>
+0090     <span class="keyword">end</span>
+0091     cushion = 500 * 10^-9;
+0092     status = status + <a href="#_sub5" class="code" title="subfunction stat = SetPeriod(period)">SetPeriod</a>(period + cushion);
+0093     status = status + <a href="#_sub7" class="code" title="subfunction stat = SetOuterPeriod(period)">SetOuterPeriod</a>(seq.N);
+0094     <span class="keyword">global</span> gmSEQ
+0095     gmSEQ.period = period + cushion;
+0096     <span class="comment">% Add status = status + SetDPeriod(dperiod)?</span>
+0097     disp(<span class="string">'LoadSequence function: Done'</span>);
+0098 <span class="keyword">end</span>
+0099 
+0100 <span class="comment">%% LoadYaoSequence Abandoned by MChow 6/6/19</span>
+0101 <a name="_sub3" href="#_subfunctions" class="code">function [status] = LoadYaoSequence(SEQ)</a>
+0102     <span class="keyword">global</span> gmSEQ;
+0103     
+0104     status = <a href="#_sub10" class="code" title="subfunction stat = ClearAll() ">ClearAll</a>();
+0105     status = status + <a href="#_sub8" class="code" title="subfunction stat = SetState0(state)">SetState0</a>(0);
+0106     <span class="comment">% Given a SEQ structure, this function computes the delay times for all PB</span>
+0107     <span class="comment">% channels and sends the instructions to Cyclone 10 FPGA board</span>
+0108     edID = 0;
+0109     <span class="comment">% loop through all the channels and program each edge</span>
+0110     period = 0;
+0111     <span class="keyword">for</span> i=1:numel(SEQ.CHN)
+0112         chID = SEQ.CHN(i).PBN;
+0113         risefallidx = 0;
+0114         <span class="keyword">for</span> j=1:SEQ.CHN(i).NRise
+0115             x = (SEQ.CHN(i).T(j) + SEQ.CHN(i).Delays(risefallidx + 1)) * 10^-9; <span class="comment">%Delays is 2 element array... rise and fall?</span>
+0116             dx = SEQ.CHN(i).DT(j) / SEQ.NSweepParam * 10^-9;
+0117 <span class="comment">%             steps =</span>
+0118             period = max(period, x + max(SEQ.NSweepParam * dx, 0));
+0119             <span class="comment">%SetEdge(edID, enable, chID, x, dx)</span>
+0120             status = status + <a href="#_sub9" class="code" title="subfunction stat = SetEdge(edID, enable, chID, x, dx)">SetEdge</a>(edID, 1, chID, x, dx);
+0121             edID = edID + 1;
+0122             risefallidx = ~risefallidx;
+0123         <span class="keyword">end</span>
+0124     <span class="keyword">end</span>
+0125     pad = 500 * 10^-9;
+0126     status = status + <a href="#_sub5" class="code" title="subfunction stat = SetPeriod(period)">SetPeriod</a>(period + pad);
+0127     status = status + <a href="#_sub7" class="code" title="subfunction stat = SetOuterPeriod(period)">SetOuterPeriod</a>(SEQ.Repeat);
+0128     <span class="comment">% Add status = status + SetDPeriod(dperiod)?</span>
+0129 <span class="keyword">end</span>
+0130 
+0131 <a name="_sub4" href="#_subfunctions" class="code">function ohand = ObjHand()</a>
+0132 
+0133     ohand = instrfind(<span class="string">'Type'</span>, <span class="string">'serial'</span>, <span class="string">'Port'</span>, <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'C10'</span>), <span class="string">'Tag'</span>, <span class="string">''</span>);
+0134     <span class="keyword">if</span> isempty(ohand)
+0135         ohand = serial(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'C10'</span>));
+0136         ohand.BaudRate = 210600; <span class="comment">%9600</span>
+0137         ohand.Timeout = 2.0; <span class="comment">%2.0</span>
+0138         set(ohand, <span class="string">'DataTerminalReady'</span>, <span class="string">'off'</span>);
+0139         set(ohand, <span class="string">'RequestToSend'</span>, <span class="string">'off'</span>);
+0140         set(ohand, <span class="string">'DataBits'</span>, 8);
+0141         <span class="comment">%set(ohand, 'Terminator', {'','CR/LF'}); %doesn't seem to make a</span>
+0142         <span class="comment">%difference whether it's commented or not</span>
+0143         ohand.StopBits = 1;
+0144     <span class="keyword">else</span>
+0145         fclose(ohand);
+0146         <span class="comment">%ohand = ohand(1);</span>
+0147     <span class="keyword">end</span>
+0148     fopen(ohand);
+0149 <span class="keyword">end</span>
+0150 
+0151 <a name="_sub5" href="#_subfunctions" class="code">function stat = SetPeriod(period)</a>
+0152 
+0153     C10 = instrfind(<span class="string">'Type'</span>, <span class="string">'serial'</span>, <span class="string">'Port'</span>, <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'C10'</span>), <span class="string">'Tag'</span>, <span class="string">''</span>);
+0154     <span class="keyword">for</span> i = 1:<a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'write_attempts'</span>)
+0155         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'period'</span>), <span class="string">'uint8'</span>)
+0156         fwrite(C10, int32(<a href="#_sub15" class="code" title="subfunction cycles = sec2clk(sec)">sec2clk</a>(period)), <span class="string">'int32'</span>);
+0157         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'CR'</span>));
+0158         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'NL'</span>));
+0159         ping = fread(C10, 1);   
+0160         <span class="keyword">if</span> isempty(ping)
+0161             disp(<span class="string">'Empty Byte!'</span>); <span class="comment">% empty readout</span>
+0162         <span class="keyword">end</span>
+0163         <span class="keyword">if</span> ping == <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'period'</span>)
+0164             stat = 0;
+0165             <span class="keyword">return</span>
+0166         <span class="keyword">else</span> 
+0167             fprintf(<span class="string">'Incorrect buffer readout! %d \n'</span>, ping);
+0168         <span class="keyword">end</span>
+0169     <span class="keyword">end</span>
+0170     stat = -1;
+0171 <span class="keyword">end</span>
+0172 
+0173 <a name="_sub6" href="#_subfunctions" class="code">function stat = SetDPeriod(dperiod)</a>
+0174     
+0175     C10 = instrfind(<span class="string">'Type'</span>, <span class="string">'serial'</span>, <span class="string">'Port'</span>, <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'C10'</span>), <span class="string">'Tag'</span>, <span class="string">''</span>);
+0176     <span class="keyword">for</span> i = 1:<a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'write_attempts'</span>)
+0177         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'dperiod'</span>), <span class="string">'uint8'</span>)
+0178         fwrite(C10, int32(<a href="#_sub15" class="code" title="subfunction cycles = sec2clk(sec)">sec2clk</a>(dperiod)), <span class="string">'int32'</span>);
+0179         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'CR'</span>));
+0180         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'NL'</span>));
+0181         ping = fread(C10, 1);
+0182 
+0183         <span class="keyword">if</span> isempty(ping)
+0184             disp(<span class="string">'Empty Byte!'</span>); <span class="comment">% empty readout</span>
+0185         <span class="keyword">end</span>
+0186         <span class="keyword">if</span> ping == <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'period'</span>)
+0187             stat = 0;
+0188             <span class="keyword">return</span>
+0189             <span class="keyword">else</span> 
+0190             fprintf(<span class="string">'Incorrect buffer readout! %d \n'</span>, ping);
+0191         <span class="keyword">end</span>
+0192     <span class="keyword">end</span>
+0193     stat = -1;
+0194 <span class="keyword">end</span>
+0195 
+0196 <a name="_sub7" href="#_subfunctions" class="code">function stat = SetOuterPeriod(period)</a>
+0197     C10 = instrfind(<span class="string">'Type'</span>, <span class="string">'serial'</span>, <span class="string">'Port'</span>, <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'C10'</span>), <span class="string">'Tag'</span>, <span class="string">''</span>);
+0198     <span class="keyword">for</span> i = 1:<a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'write_attempts'</span>)
+0199         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'outer_period'</span>), <span class="string">'uint8'</span>)
+0200         fwrite(C10, int32(period), <span class="string">'int32'</span>);
+0201         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'CR'</span>));
+0202         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'NL'</span>));
+0203         
+0204         ping = fread(C10, 1);
+0205         <span class="keyword">if</span> isempty(ping)
+0206             disp(<span class="string">'Empty Byte!'</span>); <span class="comment">% empty readout</span>
+0207         <span class="keyword">end</span>
+0208         <span class="keyword">if</span> ping == <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'outer_period'</span>)
+0209             stat = 0;
+0210             <span class="keyword">return</span>
+0211             <span class="keyword">else</span> 
+0212             fprintf(<span class="string">'Incorrect buffer readout! %d \n'</span>, ping);
+0213         <span class="keyword">end</span>
+0214     <span class="keyword">end</span>
+0215     stat = -1;
+0216 <span class="keyword">end</span>
+0217 
+0218 <a name="_sub8" href="#_subfunctions" class="code">function stat = SetState0(state)</a>
+0219     C10 = instrfind(<span class="string">'Type'</span>, <span class="string">'serial'</span>, <span class="string">'Port'</span>, <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'C10'</span>), <span class="string">'Tag'</span>, <span class="string">''</span>);
+0220     <span class="keyword">for</span> i = 1:<a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'write_attempts'</span>)
+0221         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'state0'</span>), <span class="string">'uint8'</span>)
+0222         fwrite(C10, uint8(state), <span class="string">'uint8'</span>);
+0223         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'CR'</span>));
+0224         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'NL'</span>));
+0225         
+0226         ping = fread(C10, 1);
+0227         <span class="keyword">if</span> isempty(ping)
+0228             disp(<span class="string">'Empty Byte!'</span>); <span class="comment">% empty readout</span>
+0229         <span class="keyword">end</span>
+0230         <span class="keyword">if</span> ping == <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'state0'</span>)
+0231             stat = 0;
+0232             <span class="keyword">return</span>
+0233             <span class="keyword">else</span> 
+0234             fprintf(<span class="string">'Incorrect buffer readout! %d \n'</span>, ping);
+0235         <span class="keyword">end</span>
+0236     <span class="keyword">end</span>
+0237     stat = -1;
+0238 <span class="keyword">end</span>
+0239 
+0240 <a name="_sub9" href="#_subfunctions" class="code">function stat = SetEdge(edID, enable, chID, x, dx)</a>
+0241 
+0242     C10 = instrfind(<span class="string">'Type'</span>, <span class="string">'serial'</span>, <span class="string">'Port'</span>, <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'C10'</span>), <span class="string">'Tag'</span>, <span class="string">''</span>);<span class="comment">%C10 = ObjHand();</span>
+0243     lastbyte = uint8(enable * 8 + chID);
+0244     <span class="keyword">for</span> i = 1:<a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'write_attempts'</span>)
+0245         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'ed'</span>), <span class="string">'uint8'</span>)
+0246         fwrite(C10, uint8(edID), <span class="string">'uint8'</span>); <span class="comment">% Edge ID</span>
+0247         fwrite(C10, int32(<a href="#_sub15" class="code" title="subfunction cycles = sec2clk(sec)">sec2clk</a>(x)), <span class="string">'int32'</span>); <span class="comment">% x</span>
+0248         fwrite(C10, int32(<a href="#_sub15" class="code" title="subfunction cycles = sec2clk(sec)">sec2clk</a>(dx)), <span class="string">'int32'</span>); <span class="comment">% dx</span>
+0249         fwrite(C10, uint8(lastbyte), <span class="string">'uint8'</span>); <span class="comment">% Channel 0, enabled on</span>
+0250         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'CR'</span>));
+0251         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'NL'</span>));
+0252         ping = fread(C10,1);
+0253         <span class="keyword">if</span> isempty(ping)
+0254             disp(<span class="string">'Empty Byte!'</span>); <span class="comment">% empty readout</span>
+0255         <span class="keyword">end</span>
+0256         <span class="keyword">if</span> ping == <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'ed'</span>)
+0257             stat = 0;
+0258             <span class="keyword">return</span> 
+0259             <span class="keyword">else</span> 
+0260             fprintf(<span class="string">'Incorrect buffer readout! %d \n'</span>, ping);
+0261         <span class="keyword">end</span>
+0262     <span class="keyword">end</span>
+0263     stat = -1;
+0264 <span class="keyword">end</span>
+0265 
+0266 <a name="_sub10" href="#_subfunctions" class="code">function stat = ClearAll() </a><span class="comment">%first function to be called; instr not yet created</span>
+0267     C10 = <a href="#_sub4" class="code" title="subfunction ohand = ObjHand()">ObjHand</a>(); 
+0268     <span class="keyword">for</span> i = 1:<a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'write_attempts'</span>)
+0269         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'clr'</span>), <span class="string">'uint8'</span>)
+0270         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'CR'</span>));
+0271         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'NL'</span>));
+0272         
+0273         ping = fread(C10, 1);
+0274         <span class="keyword">if</span> isempty(ping)
+0275             disp(<span class="string">'Empty Byte!'</span>); <span class="comment">% empty readout</span>
+0276         <span class="keyword">end</span>   
+0277         <span class="keyword">if</span> ping == <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'clr'</span>)
+0278             stat = 0;
+0279             <span class="keyword">return</span>
+0280             <span class="keyword">else</span> 
+0281             fprintf(<span class="string">'Incorrect buffer readout! %d \n'</span>, ping);
+0282         <span class="keyword">end</span>
+0283     <span class="keyword">end</span>
+0284     stat = -1;    
+0285 <span class="keyword">end</span> 
+0286 
+0287 <a name="_sub11" href="#_subfunctions" class="code">function stat = SoftTrig()</a>
+0288     C10 = <a href="#_sub4" class="code" title="subfunction ohand = ObjHand()">ObjHand</a>();
+0289     <span class="keyword">for</span> i = 1:<a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'write_attempts'</span>)
+0290         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'soft_trig'</span>), <span class="string">'uint8'</span>)
+0291         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'CR'</span>));
+0292         fwrite(C10, <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'NL'</span>));
+0293         
+0294         ping = fread(C10, 1); <span class="comment">% fread(C10, 1)</span>
+0295         <span class="keyword">if</span> isempty(ping)
+0296             disp(<span class="string">'Empty Byte!'</span>); <span class="comment">% empty readout</span>
+0297         <span class="keyword">end</span>
+0298         <span class="keyword">if</span> ping == <a href="#_sub16" class="code" title="subfunction const = C10Const(what)">C10Const</a>(<span class="string">'soft_trig'</span>)
+0299             stat = 0;
+0300             <span class="keyword">return</span>
+0301             <span class="keyword">else</span> 
+0302             fprintf(<span class="string">'Incorrect buffer readout! %d \n'</span>, ping);
+0303         <span class="keyword">end</span>
+0304     <span class="keyword">end</span>
+0305     stat = -1;    
+0306 <span class="keyword">end</span> 
+0307 
+0308 <span class="comment">%% Sequences</span>
+0309 
+0310 
+0311 <span class="comment">%%Simple Rabi seq</span>
+0312 <a name="_sub12" href="#_subfunctions" class="code">function stat = CWESR(steps, counttime, pumptime)</a>
+0313     <span class="comment">% Note that counttime must be &gt;= 5us</span>
+0314     <span class="comment">% trig in own channel</span>
+0315     <span class="comment">% Chan 0 = laser</span>
+0316     <span class="comment">% Chan 1 = MW switch</span>
+0317     <span class="comment">% Chan 2 = Gates for counters 1 &amp; 2 (signal and reference)</span>
+0318 
+0319     <span class="comment">%% Rabi Parameters</span>
+0320     counterpw = 30 * 10^-9; <span class="comment">%30 ns pulse time for counter edges</span>
+0321     trigwait = 5*10^-6;
+0322     minperiod = trigwait + 2 * counttime + pumptime + counterpw;
+0323     
+0324     <span class="comment">%% Set up FPGA</span>
+0325     stat = <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'ClearAll'</span>);
+0326     stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetPeriod'</span>, minperiod);
+0327     stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetOuterPeriod'</span>, steps);
+0328 
+0329 <span class="comment">% Note, DAQ counter uses only the rising edges, so 2 rising edges for start</span>
+0330 <span class="comment">% and stop must be used</span>
+0331 <span class="comment">%     Cyc10FunctionPool('SetEdge', edID, enable, chID, x, dx)</span>
+0332 
+0333     state0 = uint8(3); <span class="comment">%0000_0000 start laser and MW on</span>
+0334     stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetState0'</span>, state0);
+0335     edges = {{1, 1, trigwait + counttime + counterpw, 0}, <span class="keyword">...</span><span class="comment"> %Turn MW off</span>
+0336              {1, 2, trigwait, 0},<span class="keyword">...</span><span class="comment">  %Turn on data counter</span>
+0337              {1, 2, trigwait + counterpw, 0},<span class="keyword">...</span><span class="comment">%Falling edge for ^^</span>
+0338              {1, 2, trigwait + counttime, 0},<span class="keyword">...</span><span class="comment">  %Turn off data counter</span>
+0339              {1, 2, trigwait + counttime + counterpw, 0},<span class="keyword">...</span><span class="comment"> % Falling edge for ^^</span>
+0340              {1, 2, trigwait + counttime + pumptime, 0},<span class="keyword">...</span><span class="comment">  %Turn on ref counter</span>
+0341              {1, 2, trigwait + counttime + pumptime + counterpw, 0},<span class="keyword">...</span><span class="comment"> % Falling edge for ^^</span>
+0342              {1, 2, trigwait + 2 * counttime + pumptime, 0},<span class="keyword">...</span><span class="comment">  %Turn off ref counter</span>
+0343              {1, 2, trigwait + 2 * counttime + pumptime + counterpw, 0} <span class="comment">% Falling edge for ^^</span>
+0344              };
+0345    
+0346     <span class="keyword">for</span> i = 1:(length(edges))
+0347         ed = edges{i};
+0348         stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetEdge'</span>, i-1,ed{1}, ed{2}, ed{3}, ed{4});
+0349     <span class="keyword">end</span>
+0350 <span class="keyword">end</span>    
+0351 
+0352 <span class="comment">%%Simple Rabi seq</span>
+0353 <a name="_sub13" href="#_subfunctions" class="code">function stat = DarkVaryConfigC10(steps, dt, counttime, pumptime, cushion, AOMdelay)</a>
+0354     <span class="comment">% Note that pumptime must be greater than counttime</span>
+0355     <span class="comment">% Chan 0 = trig</span>
+0356     <span class="comment">% Chan 1 = laser</span>
+0357     <span class="comment">% Chan 2 = MW</span>
+0358     <span class="comment">% Chan 3 = Gates for counters 1 &amp; 2 (signal and reference)</span>
+0359 
+0360     <span class="comment">%% Rabi Parameters</span>
+0361     counterpw = 30 * 10^-9; <span class="comment">%30 ns pulse time for counter edges</span>
+0362     AOMrisefall = 500*10^-9; <span class="comment">%Measured as 400, 500 just to be safe</span>
+0363 <span class="comment">%     trigwait = 0.75*10^-3;</span>
+0364     trigwait = 2*10^-6; <span class="comment">%Testing HW trigger</span>
+0365     minperiod = trigwait + cushion + steps * dt + pumptime + AOMrisefall<span class="keyword">...</span>
+0366         + counttime + counterpw + cushion * 2 + AOMdelay; <span class="comment">% This is really slow, but it has to be for slowTrig</span>
+0367 
+0368     <span class="comment">%% Set up FPGA</span>
+0369     stat = <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'ClearAll'</span>);
+0370     stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetPeriod'</span>, minperiod);
+0371     stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetOuterPeriod'</span>, steps);
+0372 
+0373     state0 = uint8(1); <span class="comment">%0000_0000 start laser on</span>
+0374     stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetState0'</span>, state0);
+0375     edges = {{1, 0, trigwait, 0}, <span class="keyword">...</span><span class="comment"> % Turn Laser off</span>
+0376              {1, 1, trigwait + cushion / 2, 0}, <span class="keyword">...</span><span class="comment"> %Turn MW on</span>
+0377              {1, 1, trigwait + cushion / 2, dt}, <span class="keyword">...</span><span class="comment"> %Turn MW off, grows by dt each time</span>
+0378              {1, 0, trigwait + cushion + steps * dt, 0}, <span class="keyword">...</span><span class="comment"> % Turn Laser on</span>
+0379              {1, 2, trigwait + cushion + steps * dt + AOMdelay, 0},<span class="keyword">...</span><span class="comment">  %Turn on data counter</span>
+0380              {1, 2, trigwait + cushion + steps * dt + AOMdelay + counterpw, 0},<span class="keyword">...</span><span class="comment">%Falling edge for ^^</span>
+0381              {1, 2, trigwait + cushion + steps * dt + AOMdelay + counttime, 0},<span class="keyword">...</span><span class="comment">  %Turn off data counter</span>
+0382              {1, 2, trigwait + cushion + steps * dt + AOMdelay + counttime + counterpw, 0},<span class="keyword">...</span><span class="comment"> % Falling edge for ^^</span>
+0383              {1, 0, trigwait + cushion + steps * dt + pumptime, 0}, <span class="keyword">...</span><span class="comment"> % Turn Laser off</span>
+0384              {1, 0, trigwait + cushion + steps * dt + pumptime + AOMrisefall, 0}, <span class="keyword">...</span><span class="comment"> % Turn Laser back on             </span>
+0385              {1, 2, trigwait + cushion + steps * dt + AOMdelay + pumptime + AOMrisefall, 0},<span class="keyword">...</span><span class="comment">  %Turn on ref counter</span>
+0386              {1, 2, trigwait + cushion + steps * dt + AOMdelay + pumptime + AOMrisefall + counterpw, 0},<span class="keyword">...</span><span class="comment"> % Falling edge for ^^</span>
+0387              {1, 2, trigwait + cushion + steps * dt + AOMdelay + pumptime + AOMrisefall + counttime, 0},<span class="keyword">...</span><span class="comment">  %Turn off ref counter</span>
+0388              {1, 2, trigwait + cushion + steps * dt + AOMdelay + pumptime + AOMrisefall + counttime + counterpw, 0} <span class="comment">% Falling edge for ^^</span>
+0389              };
+0390     
+0391     <span class="keyword">for</span> i = 1:(length(edges))
+0392         ed = edges{i};
+0393         stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetEdge'</span>, i-1,ed{1}, ed{2}, ed{3}, ed{4}); <span class="comment">%i-1+badedcount</span>
+0394     <span class="keyword">end</span>
+0395 <span class="keyword">end</span>    
+0396 
+0397 
+0398 
+0399 <span class="comment">%%Simple Rabi seq</span>
+0400 <a name="_sub14" href="#_subfunctions" class="code">function stat = RabiConfigC10(steps, dt, counttime, pumptime, AOMrisefall, AOMdelay, MWdelay)</a>
+0401     <span class="comment">% Note that pumptime must be greater than counttime</span>
+0402     <span class="comment">% Chan 0 = trig</span>
+0403     <span class="comment">% Chan 1 = laser</span>
+0404     <span class="comment">% Chan 2 = MW</span>
+0405     <span class="comment">% Chan 3 = Gates for counters 1 &amp; 2 (signal and reference)</span>
+0406 
+0407     <span class="comment">%% Rabi Parameters</span>
+0408     counterpw = 30 * 10^-9; <span class="comment">%30 ns pulse time for counter edges</span>
+0409 <span class="comment">%     AOMrisefall = 800*10^-9; %Measured as 400, 800 just to be safe</span>
+0410 <span class="comment">%     trigwait = 0.75*10^-3;</span>
+0411 <span class="comment">%     MWdelay = 100 *10^-9;</span>
+0412     pad = 1 * 10^-6;
+0413     trigwait = 2*10^-6; <span class="comment">%Testing HW trigger</span>
+0414     minperiod = trigwait + AOMrisefall + steps * dt + pumptime + AOMrisefall<span class="keyword">...</span>
+0415         + counttime + counterpw + pad;
+0416 
+0417     <span class="comment">%% Set up FPGA</span>
+0418     stat = <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'ClearAll'</span>);
+0419     stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetPeriod'</span>, minperiod);
+0420     stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetOuterPeriod'</span>, steps);
+0421 
+0422 <span class="comment">% Note, DAQ counter uses only the rising edges, so 2 rising edges for start</span>
+0423 <span class="comment">% and stop must be used</span>
+0424 <span class="comment">%     Cyc10FunctionPool('SetEdge', edID, enable, chID, x, dx)</span>
+0425 <span class="comment">%     Should do this from file later</span>
+0426 
+0427     state0 = uint8(1); <span class="comment">%0000_0000 start laser on</span>
+0428     stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetState0'</span>, state0);
+0429     edges = {{1, 0, trigwait, 0}, <span class="keyword">...</span><span class="comment"> % Turn Laser off</span>
+0430              {1, 1, trigwait + AOMrisefall, 0}, <span class="keyword">...</span><span class="comment"> %Turn MW on</span>
+0431              {1, 1, trigwait + AOMrisefall, dt}, <span class="keyword">...</span><span class="comment"> %Turn MW off, grows by dt each time</span>
+0432              {1, 0, trigwait + AOMrisefall + steps * dt + MWdelay, 0}, <span class="keyword">...</span><span class="comment"> % Turn Laser on</span>
+0433              {1, 2, trigwait + AOMrisefall + steps * dt + MWdelay + AOMdelay, 0},<span class="keyword">...</span><span class="comment">  %Turn on data counter</span>
+0434              {1, 2, trigwait + AOMrisefall + steps * dt + MWdelay + AOMdelay + counterpw, 0},<span class="keyword">...</span><span class="comment">%Falling edge for ^^</span>
+0435              {1, 2, trigwait + AOMrisefall + steps * dt + MWdelay + AOMdelay + counttime, 0},<span class="keyword">...</span><span class="comment">  %Turn off data counter</span>
+0436              {1, 2, trigwait + AOMrisefall + steps * dt + MWdelay + AOMdelay + counttime + counterpw, 0},<span class="keyword">...</span><span class="comment"> % Falling edge for ^^</span>
+0437              {1, 0, trigwait + AOMrisefall + steps * dt + pumptime, 0}, <span class="keyword">...</span><span class="comment"> % Turn Laser off</span>
+0438              {1, 0, trigwait + AOMrisefall + steps * dt + pumptime + AOMrisefall, 0}, <span class="keyword">...</span><span class="comment"> % Turn Laser back on             </span>
+0439              {1, 2, trigwait + AOMrisefall + steps * dt + AOMdelay + pumptime + AOMrisefall, 0},<span class="keyword">...</span><span class="comment">  %Turn on ref counter</span>
+0440              {1, 2, trigwait + AOMrisefall + steps * dt + AOMdelay + pumptime + AOMrisefall + counterpw, 0},<span class="keyword">...</span><span class="comment"> % Falling edge for ^^</span>
+0441              {1, 2, trigwait + AOMrisefall + steps * dt + AOMdelay + pumptime + AOMrisefall + counttime, 0},<span class="keyword">...</span><span class="comment">  %Turn off ref counter</span>
+0442              {1, 2, trigwait + AOMrisefall + steps * dt + AOMdelay + pumptime + AOMrisefall + counttime + counterpw, 0} <span class="comment">% Falling edge for ^^</span>
+0443              };
+0444     
+0445     <span class="keyword">for</span> i = 1:(length(edges))
+0446         ed = edges{i};
+0447         stat = stat + <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'SetEdge'</span>, i-1,ed{1}, ed{2}, ed{3}, ed{4}); <span class="comment">%i-1+badedcount</span>
+0448     <span class="keyword">end</span>
+0449 <span class="keyword">end</span>    
+0450 
+0451 
+0452 <span class="comment">%% Internals</span>
+0453 <a name="_sub15" href="#_subfunctions" class="code">function cycles = sec2clk(sec)</a>
+0454     clk_rate = 100 * 10 ^ 6; <span class="comment">%pulse generator clock</span>
+0455     cycles = int32(sec * clk_rate);
+0456 <span class="keyword">end</span>
+0457 
+0458 <a name="_sub16" href="#_subfunctions" class="code">function const = C10Const(what)</a>
+0459     <span class="keyword">switch</span> what
+0460         <span class="keyword">case</span> <span class="string">'state0'</span>
+0461             const = uint8(1);
+0462         <span class="keyword">case</span> <span class="string">'period'</span>
+0463             const = uint8(2);
+0464         <span class="keyword">case</span> <span class="string">'outer_period'</span>
+0465             const = uint8(3);
+0466         <span class="keyword">case</span> <span class="string">'ed'</span>
+0467             const = uint8(4);
+0468         <span class="keyword">case</span> <span class="string">'clr'</span>
+0469             const = uint8(5);
+0470         <span class="keyword">case</span> <span class="string">'print'</span>
+0471             const = uint8(6);
+0472         <span class="keyword">case</span> <span class="string">'soft_trig'</span>
+0473             const = uint8(7);
+0474         <span class="keyword">case</span> <span class="string">'dperiod'</span>
+0475             const = uint8(8); <span class="comment">%Not functional yet</span>
+0476         <span class="keyword">case</span> <span class="string">'CR'</span>
+0477             const = 13; <span class="comment">%does this need to ne uint8 ??</span>
+0478         <span class="keyword">case</span> <span class="string">'NL'</span>
+0479             const = 10;
+0480         <span class="keyword">case</span> <span class="string">'write_attempts'</span>
+0481             const = 3;
+0482     <span class="keyword">end</span>
+0483 <span class="keyword">end</span></pre></div>
+<hr><address>Generated on Tue 30-Jul-2019 13:57:32 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of SignalGeneratorFunctionPool</title>
+  <meta name="keywords" content="SignalGeneratorFunctionPool">
+  <meta name="description" content="">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../../../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../../../menu.html">Home</a> &gt;  <a href="../../menu.html">MATLAB_Code_111Lab</a> &gt; <a href="#">Sets</a> &gt; <a href="menu.html">SignalGenerator</a> &gt; SignalGeneratorFunctionPool.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../../../menu.html"><img alt="<" border="0" src="../../../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab\Sets\SignalGenerator&nbsp;<img alt=">" border="0" src="../../../right.png"></a></td></tr></table>-->
+
+<h1>SignalGeneratorFunctionPool
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="box"><strong></strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="box"><strong>function SignalGeneratorFunctionPool(varargin) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="fragment"><pre class="comment"></pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../../../matlabicon.gif)">
+</ul>
+This function is called by:
+<ul style="list-style-image:url(../../../matlabicon.gif)">
+<li><a href="../../../MATLAB_Code_111Lab/ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li><li><a href="../../../MATLAB_Code_111Lab/RunSequence.html" class="code" title="function RunSequence(hObject, eventdata, handles)">RunSequence</a>	</li><li><a href="SignalGenerator.html" class="code" title="function varargout = SignalGenerator(varargin)">SignalGenerator</a>	SIGNALGENERATOR MATLAB code file for SignalGenerator.fig</li></ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<ul style="list-style-image:url(../../../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function InitGUI(port, handles)</a></li><li><a href="#_sub2" class="code">function Init(port)</a></li><li><a href="#_sub3" class="code">function IDN()</a></li><li><a href="#_sub4" class="code">function Query()</a></li><li><a href="#_sub5" class="code">function WritePow()</a></li><li><a href="#_sub6" class="code">function WriteFreq()</a></li><li><a href="#_sub7" class="code">function SetMod()</a></li><li><a href="#_sub8" class="code">function RFOnOff()</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function SignalGeneratorFunctionPool(varargin)</a>
+0002 
+0003 <span class="keyword">switch</span> varargin{1}
+0004     <span class="keyword">case</span> <span class="string">'Init'</span>                            
+0005         <a href="#_sub2" class="code" title="subfunction Init(port)">Init</a>(varargin{2}); 
+0006     <span class="keyword">case</span> <span class="string">'InitGUI'</span>
+0007         <a href="#_sub1" class="code" title="subfunction InitGUI(port, handles)">InitGUI</a>(varargin{2},varargin{3});
+0008     <span class="keyword">case</span> <span class="string">'IDN'</span>
+0009         <a href="#_sub3" class="code" title="subfunction IDN()">IDN</a>();
+0010     <span class="keyword">case</span> <span class="string">'Query'</span>                            
+0011         <a href="#_sub4" class="code" title="subfunction Query()">Query</a>(); 
+0012     <span class="keyword">case</span> <span class="string">'WritePow'</span>                            
+0013         <a href="#_sub5" class="code" title="subfunction WritePow()">WritePow</a>();
+0014     <span class="keyword">case</span> <span class="string">'WriteFreq'</span>
+0015         <a href="#_sub6" class="code" title="subfunction WriteFreq()">WriteFreq</a>();
+0016     <span class="keyword">case</span> <span class="string">'SetMod'</span>
+0017         <a href="#_sub7" class="code" title="subfunction SetMod()">SetMod</a>();
+0018     <span class="keyword">case</span> <span class="string">'RFOnOff'</span>
+0019         <a href="#_sub8" class="code" title="subfunction RFOnOff()">RFOnOff</a>();
+0020 <span class="keyword">end</span>
+0021 
+0022 <a name="_sub1" href="#_subfunctions" class="code">function InitGUI(port, handles)</a>
+0023     <a href="#_sub2" class="code" title="subfunction Init(port)">Init</a>(port);
+0024     StrL{1}=<span class="string">'External'</span>;
+0025     StrL{numel(StrL)+1}=<span class="string">'Triangle'</span>;
+0026     StrL{numel(StrL)+1}=<span class="string">'Ramp'</span>;
+0027     StrL{numel(StrL)+1}=<span class="string">'Sine'</span>;
+0028     StrL{numel(StrL)+1}=<span class="string">'Noise'</span>;
+0029     set(handles.puModSrc,<span class="string">'String'</span>,StrL);
+0030     clear StrL
+0031     StrL{1}=<span class="string">'None'</span>;
+0032     StrL{numel(StrL)+1}=<span class="string">'IQ'</span>;
+0033     StrL{numel(StrL)+1}=<span class="string">'Sweep'</span>;
+0034     set(handles.puMod,<span class="string">'String'</span>,StrL);
+0035     clear StrL
+0036 
+0037 <a name="_sub2" href="#_subfunctions" class="code">function Init(port)</a>
+0038 <span class="comment">% This function initializes the SRS SG384 to the serial object gSG (a</span>
+0039 <span class="comment">% global serial). You specify PORT with a string such as 'com4'. It sets</span>
+0040 <span class="comment">% the baud rate and fcloses the device to prevent the possibility of</span>
+0041 <span class="comment">% fopening twice.</span>
+0042 <span class="keyword">global</span> gSG;  
+0043 
+0044 <span class="comment">% Find a serial port object.</span>
+0045 gSG.serial = instrfind(<span class="string">'Type'</span>, <span class="string">'serial'</span>, <span class="string">'Port'</span>, port, <span class="string">'Tag'</span>, <span class="string">''</span>);
+0046 
+0047 <span class="comment">% Create the serial port object if it does not exist</span>
+0048 <span class="comment">% otherwise use the object that was found.</span>
+0049 <span class="keyword">if</span> isempty(gSG.serial)
+0050     gSG.serial = serial(port);
+0051 <span class="keyword">else</span>
+0052     fclose(gSG.serial);
+0053     gSG.serial = gSG.serial(1);
+0054 <span class="keyword">end</span>
+0055 set(gSG.serial,<span class="string">'BaudRate'</span>,115200);
+0056 gSG.qErr=zeros(1,2);
+0057 <a href="#_sub3" class="code" title="subfunction IDN()">IDN</a>();
+0058 
+0059 <a name="_sub3" href="#_subfunctions" class="code">function IDN()</a>
+0060 <span class="keyword">global</span> gSG
+0061 fopen(gSG.serial);
+0062 fprintf(gSG.serial,<span class="string">'*IDN?'</span>);
+0063 A=fscanf(gSG.serial);
+0064 <span class="keyword">if</span> isempty(A)
+0065     warning(<span class="string">'SRS384 was not properly initialized.'</span>);
+0066 <span class="keyword">else</span>
+0067     disp(A);
+0068 <span class="keyword">end</span>
+0069 fclose(gSG.serial);
+0070 
+0071 <a name="_sub4" href="#_subfunctions" class="code">function Query()</a>
+0072 <span class="keyword">global</span> gSG
+0073 fopen(gSG.serial);
+0074 <span class="keyword">try</span> 
+0075     fprintf(gSG.serial,<span class="string">'AMPR?'</span>); gSG.qPow = str2double(fscanf(gSG.serial));
+0076     fprintf(gSG.serial,<span class="string">'FREQ?'</span>); gSG.qFreq = str2double(fscanf(gSG.serial));
+0077     fprintf(gSG.serial,<span class="string">'ENBR?'</span>); gSG.qbOn = str2double(fscanf(gSG.serial));
+0078     fprintf(gSG.serial,<span class="string">'MODL?'</span>);
+0079     <span class="keyword">if</span> str2double(fscanf(gSG.serial))
+0080         fprintf(gSG.serial,<span class="string">'TYPE?'</span>);
+0081         <span class="keyword">switch</span> str2double(fscanf(gSG.serial))
+0082             <span class="keyword">case</span> 0
+0083                 gSG.qbMod=<span class="string">'AM'</span>;
+0084             <span class="keyword">case</span> 1
+0085                 gSG.qbMod=<span class="string">'FM'</span>;
+0086             <span class="keyword">case</span> 2
+0087                 gSG.qbMod=<span class="string">'Phase'</span>;
+0088             <span class="keyword">case</span> 3
+0089                 gSG.qbMod=<span class="string">'Sweep'</span>;
+0090                 fprintf(gSG.serial,<span class="string">'SRAT?'</span>); gSG.qSweepRate = str2double(fscanf(gSG.serial));
+0091                 fprintf(gSG.serial,<span class="string">'SDEV?'</span>); gSG.qSweepDev = str2double(fscanf(gSG.serial));
+0092                 fprintf(gSG.serial,<span class="string">'SFNC?'</span>); 
+0093                 <span class="keyword">switch</span> str2double(fscanf(gSG.serial))
+0094                     <span class="keyword">case</span> 0
+0095                         gSG.qModSrc = <span class="string">'Sine'</span>;
+0096                     <span class="keyword">case</span> 1
+0097                         gSG.qModSrc = <span class="string">'Ramp'</span>;
+0098                     <span class="keyword">case</span> 2
+0099                         gSG.qModSrc = <span class="string">'Triangle'</span>;
+0100                     <span class="keyword">case</span> 5
+0101                         gSG.qModSrc = <span class="string">'External'</span>;
+0102                 <span class="keyword">end</span>
+0103             <span class="keyword">case</span> 4
+0104                 gSG.qbMod=<span class="string">'Pulse'</span>;
+0105             <span class="keyword">case</span> 5
+0106                 gSG.qbMod=<span class="string">'Blank'</span>;
+0107             <span class="keyword">case</span> 6
+0108                 gSG.qbMod=<span class="string">'IQ'</span>;
+0109                 fprintf(gSG.serial,<span class="string">'QFNC?'</span>); 
+0110                 <span class="keyword">switch</span> str2double(fscanf(gSG.serial))
+0111                     <span class="keyword">case</span> 4
+0112                         gSG.qModSrc = <span class="string">'Noise'</span>;
+0113                     <span class="keyword">case</span> 5
+0114                         gSG.qModSrc = <span class="string">'External'</span>;
+0115                 <span class="keyword">end</span>
+0116         <span class="keyword">end</span>
+0117     <span class="keyword">else</span>
+0118         gSG.qbMod=<span class="string">'None'</span>;
+0119     <span class="keyword">end</span>
+0120     fprintf(gSG.serial,<span class="string">'*ESR?'</span>); gSG.qErr(1) = str2double(fscanf(gSG.serial));
+0121     fprintf(gSG.serial,<span class="string">'INSR?'</span>); gSG.qErr(2) = str2double(fscanf(gSG.serial));
+0122     fprintf(gSG.serial,<span class="string">'*CLS'</span>);
+0123 <span class="keyword">catch</span> ME
+0124     fclose(gSG.serial);
+0125     rethrow(ME);
+0126 <span class="keyword">end</span>
+0127 fclose(gSG.serial);
+0128 
+0129 <a name="_sub5" href="#_subfunctions" class="code">function WritePow()</a>
+0130 <span class="keyword">global</span> gSG
+0131 fopen(gSG.serial);
+0132 <span class="keyword">if</span> gSG.Pow &gt;= 9
+0133     fclose(gSG.serial);
+0134     error(<span class="string">'Microwave amplitude is probably too large'</span>)
+0135 <span class="keyword">end</span>    
+0136 <span class="keyword">try</span>
+0137     fprintf(gSG.serial,strcat(<span class="string">'AMPR '</span>, num2str(gSG.Pow))); 
+0138 <span class="keyword">catch</span> ME
+0139     fclose(gSG.serial);
+0140     rethrow(ME);
+0141 <span class="keyword">end</span>
+0142 fclose(gSG.serial);
+0143 
+0144 <a name="_sub6" href="#_subfunctions" class="code">function WriteFreq()</a>
+0145 <span class="keyword">global</span> gSG
+0146 fopen(gSG.serial);
+0147 
+0148 <span class="keyword">if</span> or(gSG.Freq&lt;950000,gSG.Freq&gt;4050000000) <span class="comment">% hardware limit of the N-type output</span>
+0149     fclose(gSG.serial);
+0150     error(<span class="string">'Microwave frequency is out of bounds'</span>);
+0151 <span class="keyword">end</span>
+0152 <span class="keyword">try</span>
+0153     fprintf(gSG.serial,strcat(<span class="string">'FREQ '</span>,num2str(gSG.Freq)));
+0154 <span class="keyword">catch</span> ME
+0155     fclose(gSG.serial);
+0156     rethrow(ME);
+0157 <span class="keyword">end</span>
+0158 
+0159 fclose(gSG.serial);
+0160 
+0161 <a name="_sub7" href="#_subfunctions" class="code">function SetMod()</a>
+0162 <span class="keyword">global</span> gSG
+0163 fopen(gSG.serial);
+0164 <span class="keyword">try</span>
+0165     <span class="keyword">switch</span> gSG.bMod
+0166         <span class="keyword">case</span> <span class="string">'IQ'</span>
+0167             fprintf(gSG.serial,<span class="string">'MODL 1'</span>);
+0168             fprintf(gSG.serial,<span class="string">'TYPE 6'</span>);
+0169             <span class="keyword">switch</span> gSG.bModSrc
+0170                 <span class="keyword">case</span> <span class="string">'External'</span>
+0171                     fprintf(gSG.serial,<span class="string">'QFNC 5'</span>);
+0172                     fprintf(gSG.serial,<span class="string">'COUP 1'</span>);
+0173                 <span class="keyword">case</span> <span class="string">'Noise'</span>
+0174                     fprintf(gSG.serial,<span class="string">'QFNC 4'</span>);
+0175                 <span class="keyword">otherwise</span>
+0176                     error(<span class="string">'Modulation source is not supported by IQ.'</span>)
+0177             <span class="keyword">end</span>
+0178         <span class="keyword">case</span> <span class="string">'Sweep'</span>
+0179             fprintf(gSG.serial,<span class="string">'TYPE 3'</span>);
+0180             fprintf(gSG.serial,<span class="string">'MODL 1'</span>);
+0181             
+0182             <span class="keyword">switch</span> gSG.bModSrc
+0183                 <span class="keyword">case</span> <span class="string">'External'</span>
+0184                     fprintf(gSG.serial,<span class="string">'SFNC 5'</span>);
+0185                     fprintf(gSG.serial,<span class="string">'COUP 1'</span>);
+0186                 <span class="keyword">case</span> <span class="string">'Sine'</span>
+0187                     fprintf(gSG.serial,<span class="string">'SFNC 0'</span>);
+0188                 <span class="keyword">case</span> <span class="string">'Ramp'</span>
+0189                     fprintf(gSG.serial,<span class="string">'SFNC 1'</span>);
+0190                 <span class="keyword">case</span> <span class="string">'Triangle'</span>
+0191                     fprintf(gSG.serial,<span class="string">'SFNC 2'</span>);
+0192                 <span class="keyword">otherwise</span>
+0193                     error(<span class="string">'Modulation source is not supported by Sweep.'</span>)
+0194             <span class="keyword">end</span>
+0195             fprintf(gSG.serial,strcat(<span class="string">'SDEV '</span>,num2str(gSG.sweepDev)));
+0196             fprintf(gSG.serial,strcat(<span class="string">'SRAT '</span>,num2str(gSG.sweepRate)));
+0197         <span class="keyword">otherwise</span>
+0198             fprintf(gSG.serial,<span class="string">'MODL 0'</span>);
+0199     <span class="keyword">end</span>
+0200 <span class="keyword">catch</span> ME
+0201     fclose(gSG.serial);
+0202     rethrow(ME);
+0203 <span class="keyword">end</span>
+0204 fclose(gSG.serial);
+0205 
+0206 
+0207 <a name="_sub8" href="#_subfunctions" class="code">function RFOnOff()</a>
+0208 <span class="keyword">global</span> gSG
+0209 fopen(gSG.serial);
+0210 <span class="keyword">if</span> (gSG.Pow&gt;6 &amp;&amp; ~strcmp(gSG.bMod,<span class="string">'IQ'</span>)) || (strcmp(gSG.bMod,<span class="string">'IQ'</span>) &amp;&amp; strcmp(gSG.bModSrc,<span class="string">'Noise'</span>))
+0211     fclose(gSG.serial);
+0212     error(<span class="string">'TOO MUCH POWER OUT OF MW SIGNAL GENERATOR'</span>)
+0213 <span class="keyword">end</span>
+0214 <span class="keyword">try</span>
+0215     fprintf(gSG.serial,strcat(<span class="string">'ENBR '</span>,num2str(gSG.bOn)));
+0216 <span class="keyword">catch</span> ME
+0217     fclose(gSG.serial);
+0218     rethrow(ME);
+0219 <span class="keyword">end</span>
+0220 fclose(gSG.serial);</pre></div>
+<hr><address>Generated on Tue 30-Jul-2019 13:57:32 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

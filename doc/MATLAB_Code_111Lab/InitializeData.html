@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of InitializeData</title>
+  <meta name="keywords" content="InitializeData">
+  <meta name="description" content="">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../menu.html">Home</a> &gt;  <a href="menu.html">MATLAB_Code_111Lab</a> &gt; InitializeData.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../menu.html"><img alt="<" border="0" src="../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab&nbsp;<img alt=">" border="0" src="../right.png"></a></td></tr></table>-->
+
+<h1>InitializeData
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong></strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>function InitializeData(handles) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment"></pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="SequencePool.html" class="code" title="function varargout = SequencePool(varargin)">SequencePool</a>	</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="RunSequence.html" class="code" title="function RunSequence(hObject, eventdata, handles)">RunSequence</a>	</li></ul>
+<!-- crossreference -->
+
+
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function InitializeData(handles)</a>
+0002 
+0003 <span class="keyword">global</span> gmSEQ
+0004 
+0005 gmSEQ.Repeat=str2double(get(handles.Repeat,<span class="string">'String'</span>));
+0006 gmSEQ.Passes=str2double(get(handles.Passes,<span class="string">'String'</span>));
+0007 
+0008 <span class="keyword">if</span> get(handles.bAverage,<span class="string">'Value'</span>)
+0009     gmSEQ.Average=str2double(get(handles.Average,<span class="string">'String'</span>));
+0010 <span class="keyword">else</span>
+0011     gmSEQ.Average=1;
+0012 <span class="keyword">end</span>
+0013 
+0014 gmSEQ.SweepParam=gmSEQ.From:(gmSEQ.To-gmSEQ.From)/(gmSEQ.N-1):gmSEQ.To;
+0015 gmSEQ.NSweepParam=length(gmSEQ.SweepParam);
+0016 
+0017 
+0018 gmSEQ.bGo=1;
+0019 gmSEQ.bGoAfterAvg=1;
+0020 <span class="keyword">for</span> i=1:numel(gmSEQ.ch)
+0021     <span class="keyword">if</span> gmSEQ.ch(i).ID==<a href="SequencePool.html" class="code" title="function varargout = SequencePool(varargin)">SequencePool</a>(<span class="string">'PBDictionary'</span>,<span class="string">'ctr0'</span>)
+0022         gmSEQ.ctrN=int32(length(gmSEQ.ch(i).x)/4); <span class="comment">%number of startstop counters per sequence</span>
+0023     <span class="keyword">end</span>
+0024 <span class="keyword">end</span>
+0025 gmSEQ.signal=NaN(gmSEQ.NSweepParam, gmSEQ.ctrN);</pre></div>
+<hr><address>Generated on Tue 06-Aug-2019 11:02:24 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

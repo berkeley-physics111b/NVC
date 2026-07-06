@@ -1,0 +1,1199 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of g2UI</title>
+  <meta name="keywords" content="g2UI">
+  <meta name="description" content="g2UI MATLAB code for g2UI.fig">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../../../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../../../menu.html">Home</a> &gt;  <a href="../../menu.html">MATLAB_Code_111Lab</a> &gt; <a href="#">Sets</a> &gt; <a href="menu.html">SR620</a> &gt; g2UI.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../../../menu.html"><img alt="<" border="0" src="../../../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab\Sets\SR620&nbsp;<img alt=">" border="0" src="../../../right.png"></a></td></tr></table>-->
+
+<h1>g2UI
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="box"><strong>g2UI MATLAB code for g2UI.fig</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="box"><strong>function varargout = g2UI(varargin) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="fragment"><pre class="comment"> g2UI MATLAB code for g2UI.fig
+      g2UI, by itself, creates a new g2UI or raises the existing
+      singleton*.
+
+      H = g2UI returns the handle to a new g2UI or the handle to
+      the existing singleton*.
+
+      g2UI('CALLBACK',hObject,eventData,handles,...) calls the local
+      function named CALLBACK in g2UI.M with the given input arguments.
+
+      g2UI('Property','Value',...) creates a new g2UI or raises the
+      existing singleton*.  Starting from the left, property value pairs are
+      applied to the GUI before g2UI_OpeningFcn gets called.  An
+      unrecognized property name or invalid value makes property application
+      stop.  All inputs are passed to g2UI_OpeningFcn via varargin.
+
+      *See GUI Options on GUIDE's Tools menu.  Choose &quot;GUI allows only one
+      instance to run (singleton)&quot;.
+
+ See also: GUIDE, GUIDATA, GUIHANDLES</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../../../matlabicon.gif)">
+<li><a href="SR620.html" class="code" title="">SR620</a>	</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../../../matlabicon.gif)">
+</ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<ul style="list-style-image:url(../../../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function g2UI_OpeningFcn(hObject, eventdata, handles, varargin)</a></li><li><a href="#_sub2" class="code">function varargout = g2UI_OutputFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub3" class="code">function edit1_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub4" class="code">function takedata_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub5" class="code">function numSampleBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub6" class="code">function numSampleBox_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub7" class="code">function testBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub8" class="code">function plotButton_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub9" class="code">function queryBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub10" class="code">function queryBox_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub11" class="code">function submitQueryButton_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub12" class="code">function submitWriteButton_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub13" class="code">function writeBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub14" class="code">function writeBox_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub15" class="code">function idnBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub16" class="code">function autoscaleButton_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub17" class="code">function axisMinBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub18" class="code">function axisMinBox_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub19" class="code">function axisMaxBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub20" class="code">function axisMaxBox_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub21" class="code">function binSizeBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub22" class="code">function binSizeBox_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub23" class="code">function countsBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub24" class="code">function defaultButton_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub25" class="code">function slopeSelect1_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub26" class="code">function slopeSelect1_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub27" class="code">function voltBox1_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub28" class="code">function voltBox1_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub29" class="code">function voltBox2_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub30" class="code">function voltBox2_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub31" class="code">function slopeSelect2_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub32" class="code">function slopeSelect2_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub33" class="code">function select0_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub34" class="code">function select1_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub35" class="code">function select2_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub36" class="code">function select3_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub37" class="code">function select4_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub38" class="code">function select5_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub39" class="code">function select6_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub40" class="code">function select7_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub41" class="code">function select8_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub42" class="code">function select9_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub43" class="code">function select10_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub44" class="code">function select11_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub45" class="code">function select12_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub46" class="code">function cableTestButton_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub47" class="code">function countsButton_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub48" class="code">function mode0_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub49" class="code">function mode1_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub50" class="code">function mode2_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub51" class="code">function mode3_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub52" class="code">function mode4_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub53" class="code">function mode5_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub54" class="code">function mode6_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub55" class="code">function measureAtOnceBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub56" class="code">function measureAtOnceBox_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub57" class="code">function minTimeBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub58" class="code">function minTimeBox_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub59" class="code">function minTrackBox_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub60" class="code">function minTrackBox_CreateFcn(hObject, eventdata, handles)</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function varargout = g2UI(varargin)</a>
+0002 <span class="comment">% g2UI MATLAB code for g2UI.fig</span>
+0003 <span class="comment">%      g2UI, by itself, creates a new g2UI or raises the existing</span>
+0004 <span class="comment">%      singleton*.</span>
+0005 <span class="comment">%</span>
+0006 <span class="comment">%      H = g2UI returns the handle to a new g2UI or the handle to</span>
+0007 <span class="comment">%      the existing singleton*.</span>
+0008 <span class="comment">%</span>
+0009 <span class="comment">%      g2UI('CALLBACK',hObject,eventData,handles,...) calls the local</span>
+0010 <span class="comment">%      function named CALLBACK in g2UI.M with the given input arguments.</span>
+0011 <span class="comment">%</span>
+0012 <span class="comment">%      g2UI('Property','Value',...) creates a new g2UI or raises the</span>
+0013 <span class="comment">%      existing singleton*.  Starting from the left, property value pairs are</span>
+0014 <span class="comment">%      applied to the GUI before g2UI_OpeningFcn gets called.  An</span>
+0015 <span class="comment">%      unrecognized property name or invalid value makes property application</span>
+0016 <span class="comment">%      stop.  All inputs are passed to g2UI_OpeningFcn via varargin.</span>
+0017 <span class="comment">%</span>
+0018 <span class="comment">%      *See GUI Options on GUIDE's Tools menu.  Choose &quot;GUI allows only one</span>
+0019 <span class="comment">%      instance to run (singleton)&quot;.</span>
+0020 <span class="comment">%</span>
+0021 <span class="comment">% See also: GUIDE, GUIDATA, GUIHANDLES</span>
+0022 
+0023 <span class="comment">% Edit the above text to modify the response to help g2UI</span>
+0024 
+0025 <span class="comment">% Last Modified by GUIDE v2.5 04-Jun-2018 18:47:56</span>
+0026 
+0027 <span class="comment">% Begin initialization code - DO NOT EDIT</span>
+0028 gui_Singleton = 1;
+0029 gui_State = struct(<span class="string">'gui_Name'</span>,       mfilename, <span class="keyword">...</span>
+0030                    <span class="string">'gui_Singleton'</span>,  gui_Singleton, <span class="keyword">...</span>
+0031                    <span class="string">'gui_OpeningFcn'</span>, @<a href="#_sub1" class="code" title="subfunction g2UI_OpeningFcn(hObject, eventdata, handles, varargin)">g2UI_OpeningFcn</a>, <span class="keyword">...</span>
+0032                    <span class="string">'gui_OutputFcn'</span>,  @<a href="#_sub2" class="code" title="subfunction varargout = g2UI_OutputFcn(hObject, eventdata, handles)">g2UI_OutputFcn</a>, <span class="keyword">...</span>
+0033                    <span class="string">'gui_LayoutFcn'</span>,  [] , <span class="keyword">...</span>
+0034                    <span class="string">'gui_Callback'</span>,   []);
+0035 <span class="keyword">if</span> nargin &amp;&amp; ischar(varargin{1})
+0036     gui_State.gui_Callback = str2func(varargin{1});
+0037 <span class="keyword">end</span>
+0038 
+0039 <span class="keyword">if</span> nargout
+0040     [varargout{1:nargout}] = gui_mainfcn(gui_State, varargin{:});
+0041 <span class="keyword">else</span>
+0042     gui_mainfcn(gui_State, varargin{:});
+0043 <span class="keyword">end</span>
+0044 <span class="comment">% End initialization code - DO NOT EDIT</span>
+0045 
+0046 
+0047 <span class="comment">% --- Executes just before g2UI is made visible.</span>
+0048 <a name="_sub1" href="#_subfunctions" class="code">function g2UI_OpeningFcn(hObject, eventdata, handles, varargin)</a>
+0049 <span class="comment">% This function has no output args, see OutputFcn.</span>
+0050 <span class="comment">% hObject    handle to figure</span>
+0051 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0052 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0053 <span class="comment">% varargin   command line arguments to g2UI (see VARARGIN)</span>
+0054 
+0055 <span class="comment">% Choose default command line output for g2UI</span>
+0056 handles.output = hObject;
+0057 
+0058 <span class="comment">% Update handles structure</span>
+0059 guidata(hObject, handles);
+0060 
+0061 <span class="comment">% UIWAIT makes g2UI wait for user response (see UIRESUME)</span>
+0062 <span class="comment">% uiwait(handles.figure1);</span>
+0063 
+0064 <span class="comment">% Initialize SR620 object</span>
+0065 <span class="keyword">global</span> device
+0066 device = <a href="SR620.html" class="code" title="">SR620</a>(<span class="string">'GPIB0::16::INSTR'</span>);
+0067 
+0068 <span class="comment">% Set plotting defaults</span>
+0069 xlabel(<span class="string">'Time (s)'</span>);
+0070 ylabel(<span class="string">'Count'</span>);
+0071 
+0072 <span class="comment">% Set display defaults</span>
+0073 handles.axisMinBox.String = device.minInterval;
+0074 handles.axisMaxBox.String = device.maxInterval;
+0075 handles.binSizeBox.String = device.binSize;
+0076 handles.measureAtOnceBox.String = device.measureAtOnce;
+0077 handles.minTrackBox.String = device.minTrack;
+0078 handles.minTimeBox.String = device.minTime;
+0079 handles.voltBox1.String = <span class="string">'3.3'</span>;
+0080 handles.voltBox2.String = <span class="string">'3.3'</span>;
+0081 set(handles.slopeSelect1,<span class="string">'Value'</span>,1);
+0082 set(handles.slopeSelect2,<span class="string">'Value'</span>,1);
+0083 
+0084 
+0085 <span class="comment">% --- Outputs from this function are returned to the command line.</span>
+0086 <a name="_sub2" href="#_subfunctions" class="code">function varargout = g2UI_OutputFcn(hObject, eventdata, handles) </a>
+0087 <span class="comment">% varargout  cell array for returning output args (see VARARGOUT);</span>
+0088 <span class="comment">% hObject    handle to figure</span>
+0089 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0090 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0091 
+0092 <span class="comment">% Get default command line output from handles structure</span>
+0093 varargout{1} = handles.output;
+0094 
+0095 <a name="_sub3" href="#_subfunctions" class="code">function edit1_Callback(hObject, eventdata, handles)</a>
+0096 <span class="comment">% hObject    handle to edit1 (see GCBO)</span>
+0097 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0098 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0099 
+0100 <span class="comment">% Hints: get(hObject,'String') returns contents of edit1 as text</span>
+0101 <span class="comment">%        str2double(get(hObject,'String')) returns contents of edit1 as a double</span>
+0102 
+0103 <span class="comment">% --- Executes on button press in takedata.</span>
+0104 <a name="_sub4" href="#_subfunctions" class="code">function takedata_Callback(hObject, eventdata, handles)</a>
+0105 <span class="comment">% hObject    handle to takedata (see GCBO)</span>
+0106 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0107 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0108 <span class="keyword">global</span> device
+0109 
+0110 device.g2Measure(num2str(device.numSample));<span class="comment">%,device.cabletest);</span>
+0111 handles.filenameDisplayBox.String = strcat(<span class="string">'Wrote measurement to:'</span>, <span class="string">''</span>);
+0112 
+0113 <a name="_sub5" href="#_subfunctions" class="code">function numSampleBox_Callback(hObject, eventdata, handles)</a>
+0114 <span class="comment">% hObject    handle to numSampleBox (see GCBO)</span>
+0115 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0116 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0117 
+0118 <span class="comment">% Hints: get(hObject,'String') returns contents of numSampleBox as text</span>
+0119 <span class="comment">%        str2double(get(hObject,'String')) returns contents of numSampleBox as a double</span>
+0120 <span class="keyword">global</span> device
+0121 
+0122 device.set_numSamples(get(hObject,<span class="string">'String'</span>))
+0123 
+0124 
+0125 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0126 <a name="_sub6" href="#_subfunctions" class="code">function numSampleBox_CreateFcn(hObject, eventdata, handles)</a>
+0127 <span class="comment">% hObject    handle to numSampleBox (see GCBO)</span>
+0128 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0129 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0130 
+0131 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0132 <span class="comment">%       See ISPC and COMPUTER.</span>
+0133 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0134     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0135 <span class="keyword">end</span>
+0136 
+0137 <span class="comment">% --- Executes on button press in testBox.</span>
+0138 <a name="_sub7" href="#_subfunctions" class="code">function testBox_Callback(hObject, eventdata, handles)</a>
+0139 <span class="comment">% hObject    handle to testBox (see GCBO)</span>
+0140 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0141 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0142 
+0143 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of testBox</span>
+0144 <span class="keyword">global</span> device
+0145 
+0146 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>)
+0147     device.cabletest = true;
+0148 <span class="keyword">else</span>
+0149     device.cabletest = false;
+0150 <span class="keyword">end</span>
+0151 
+0152 
+0153 <span class="comment">% --- Executes on button press in plotButton.</span>
+0154 <a name="_sub8" href="#_subfunctions" class="code">function plotButton_Callback(hObject, eventdata, handles)</a>
+0155 <span class="comment">% hObject    handle to plotButton (see GCBO)</span>
+0156 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0157 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0158 <span class="keyword">global</span> device
+0159 
+0160 histDisplay = device.g2Calculate();
+0161 
+0162 
+0163 
+0164 <a name="_sub9" href="#_subfunctions" class="code">function queryBox_Callback(hObject, eventdata, handles)</a>
+0165 <span class="comment">% hObject    handle to queryBox (see GCBO)</span>
+0166 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0167 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0168 
+0169 <span class="comment">% Hints: get(hObject,'String') returns contents of queryBox as text</span>
+0170 <span class="comment">%        str2double(get(hObject,'String')) returns contents of queryBox as a double</span>
+0171 <span class="keyword">global</span> query_to_send
+0172 query_to_send = get(hObject,<span class="string">'String'</span>);
+0173 
+0174 
+0175 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0176 <a name="_sub10" href="#_subfunctions" class="code">function queryBox_CreateFcn(hObject, eventdata, handles)</a>
+0177 <span class="comment">% hObject    handle to queryBox (see GCBO)</span>
+0178 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0179 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0180 
+0181 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0182 <span class="comment">%       See ISPC and COMPUTER.</span>
+0183 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0184     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0185 <span class="keyword">end</span>
+0186 
+0187 <span class="comment">% --- Executes on button press in submitQueryButton.</span>
+0188 <a name="_sub11" href="#_subfunctions" class="code">function submitQueryButton_Callback(hObject, eventdata, handles)</a>
+0189 <span class="comment">% hObject    handle to submitQueryButton (see GCBO)</span>
+0190 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0191 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0192 <span class="keyword">global</span> device
+0193 <span class="keyword">global</span> query_to_send
+0194 
+0195 device.open();
+0196 handles.queryResponseText.String = query(device.visa, query_to_send);
+0197 device.close();
+0198 <span class="comment">%set(handles.queryResponseText, 'String', query(device.visa, query_to_send));</span>
+0199 
+0200 
+0201 <span class="comment">% --- Executes on button press in submitWriteButton.</span>
+0202 <a name="_sub12" href="#_subfunctions" class="code">function submitWriteButton_Callback(hObject, eventdata, handles)</a>
+0203 <span class="comment">% hObject    handle to submitWriteButton (see GCBO)</span>
+0204 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0205 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0206 <span class="keyword">global</span> device
+0207 <span class="keyword">global</span> write_to_send
+0208 
+0209 device.open();
+0210 device.write(write_to_send)
+0211 device.close();
+0212 
+0213 
+0214 <a name="_sub13" href="#_subfunctions" class="code">function writeBox_Callback(hObject, eventdata, handles)</a>
+0215 <span class="comment">% hObject    handle to writeBox (see GCBO)</span>
+0216 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0217 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0218 
+0219 <span class="comment">% Hints: get(hObject,'String') returns contents of writeBox as text</span>
+0220 <span class="comment">%        str2double(get(hObject,'String')) returns contents of writeBox as a double</span>
+0221 
+0222 <span class="keyword">global</span> write_to_send
+0223 write_to_send = get(hObject,<span class="string">'String'</span>);
+0224 
+0225 
+0226 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0227 <a name="_sub14" href="#_subfunctions" class="code">function writeBox_CreateFcn(hObject, eventdata, handles)</a>
+0228 <span class="comment">% hObject    handle to writeBox (see GCBO)</span>
+0229 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0230 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0231 
+0232 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0233 <span class="comment">%       See ISPC and COMPUTER.</span>
+0234 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0235     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0236 <span class="keyword">end</span>
+0237 
+0238 
+0239 <span class="comment">% --- Executes on button press in idnBox.</span>
+0240 <a name="_sub15" href="#_subfunctions" class="code">function idnBox_Callback(hObject, eventdata, handles)</a>
+0241 <span class="comment">% hObject    handle to idnBox (see GCBO)</span>
+0242 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0243 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0244 <span class="keyword">global</span> device
+0245 
+0246 device.open();
+0247 handles.idnText.String = query(device.visa, <span class="string">'*IDN?'</span>);
+0248 device.close();
+0249 pause(1);
+0250 device.open();
+0251 handles.idnText.String = <span class="string">'...'</span>;
+0252 device.close();
+0253 
+0254 
+0255 <span class="comment">% --- Executes on button press in autoscaleButton.</span>
+0256 <a name="_sub16" href="#_subfunctions" class="code">function autoscaleButton_Callback(hObject, eventdata, handles)</a>
+0257 <span class="comment">% hObject    handle to autoscaleButton (see GCBO)</span>
+0258 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0259 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0260 
+0261 <span class="comment">% Try to adjust axis to range from 0.1st percentile to 99.9th with N/300</span>
+0262 <span class="comment">% bins where N is number of data points. If doesn't work, revert.</span>
+0263 <span class="comment">% Dynamically update plot.</span>
+0264 <span class="keyword">global</span> device
+0265 
+0266 oldSettingMin = device.minInterval;
+0267 oldSettingMax = device.maxInterval;
+0268 oldSettingWidth = device.binSize;
+0269 
+0270 <span class="keyword">try</span>
+0271     <span class="comment">% Determine bin size using Freedman-Diaconis rule</span>
+0272     IQR = prctile(device.currentData,75) - prctile(device.currentData,25);
+0273     
+0274     <span class="keyword">if</span> device.measureCounts
+0275         device.binSize = 2 * IQR * length(device.currentData)^(-1/3); <span class="comment">% How many bins we want</span>
+0276 
+0277         device.minInterval = prctile(device.currentData,0.1);
+0278         device.maxInterval = prctile(device.currentData,99.9);
+0279     <span class="keyword">else</span>
+0280         device.binSize = 2 * IQR * length(device.currentData)^(-1/3) / 1e-9; <span class="comment">% How many bins we want</span>
+0281 
+0282         device.minInterval = prctile(device.currentData,0.1) / 1e-9;
+0283         device.maxInterval = prctile(device.currentData,99.9) / 1e-9;
+0284     <span class="keyword">end</span>
+0285     
+0286     device.edges = device.minInterval:device.binSize:device.maxInterval-device.binSize;
+0287     device.g2Hist(device.currentData);
+0288 <span class="keyword">catch</span> ME
+0289     device.minInterval = oldSettingMin;
+0290     device.maxInterval = oldSettingMax;
+0291     device.binSize = oldSettingWidth;
+0292     device.edges = device.minInterval:device.binSize:device.maxInterval-device.binSize;
+0293 <span class="keyword">end</span>
+0294 
+0295 <span class="comment">% Edit input text boxes to match autoscaling</span>
+0296 handles.axisMinBox.String = device.minInterval;
+0297 handles.axisMaxBox.String = device.maxInterval;
+0298 handles.binSizeBox.String = device.binSize;
+0299 
+0300 
+0301 
+0302 <a name="_sub17" href="#_subfunctions" class="code">function axisMinBox_Callback(hObject, eventdata, handles)</a>
+0303 <span class="comment">% hObject    handle to axisMinBox (see GCBO)</span>
+0304 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0305 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0306 
+0307 <span class="comment">% Hints: get(hObject,'String') returns contents of axisMinBox as text</span>
+0308 <span class="comment">%        str2double(get(hObject,'String')) returns contents of axisMinBox as a double</span>
+0309 
+0310 <span class="comment">% Try to change t min to new one. If it's an invalid choice, revert to</span>
+0311 <span class="comment">% the old one. Also dynamically update plot.</span>
+0312 <span class="keyword">global</span> device
+0313 oldSetting = device.minInterval;
+0314 
+0315 <span class="keyword">try</span>
+0316     device.minInterval = str2double(get(hObject,<span class="string">'String'</span>));
+0317     device.edges = device.minInterval:device.binSize:device.maxInterval-device.binSize;
+0318     device.g2Hist(device.currentData);
+0319 <span class="keyword">catch</span> ME
+0320     device.minInterval = oldSetting;
+0321     handles.axisMinBox.String = device.minInterval;
+0322     <span class="keyword">return</span>;
+0323 <span class="keyword">end</span>
+0324 
+0325 
+0326 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0327 <a name="_sub18" href="#_subfunctions" class="code">function axisMinBox_CreateFcn(hObject, eventdata, handles)</a>
+0328 <span class="comment">% hObject    handle to axisMinBox (see GCBO)</span>
+0329 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0330 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0331 
+0332 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0333 <span class="comment">%       See ISPC and COMPUTER.</span>
+0334 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0335     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0336 <span class="keyword">end</span>
+0337 
+0338 
+0339 <a name="_sub19" href="#_subfunctions" class="code">function axisMaxBox_Callback(hObject, eventdata, handles)</a>
+0340 <span class="comment">% hObject    handle to axisMaxBox (see GCBO)</span>
+0341 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0342 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0343 
+0344 <span class="comment">% Hints: get(hObject,'String') returns contents of axisMaxBox as text</span>
+0345 <span class="comment">%        str2double(get(hObject,'String')) returns contents of axisMaxBox as a double</span>
+0346 <span class="keyword">global</span> device
+0347 
+0348 <span class="comment">% Try to change t max to new one. If it's an invalid choice, revert to</span>
+0349 <span class="comment">% the old one. Also dynamically update plot.</span>
+0350 oldSetting = device.maxInterval;
+0351 
+0352 <span class="keyword">try</span>
+0353     device.maxInterval = str2double(get(hObject,<span class="string">'String'</span>));
+0354     device.edges = device.minInterval:device.binSize:device.maxInterval-device.binSize;
+0355     device.g2Hist(device.currentData);
+0356 <span class="keyword">catch</span> ME
+0357     device.maxInterval = oldSetting;
+0358     handles.axisMaxBox.String = device.maxInterval;
+0359     <span class="keyword">return</span>;
+0360 <span class="keyword">end</span>
+0361 
+0362 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0363 <a name="_sub20" href="#_subfunctions" class="code">function axisMaxBox_CreateFcn(hObject, eventdata, handles)</a>
+0364 <span class="comment">% hObject    handle to axisMaxBox (see GCBO)</span>
+0365 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0366 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0367 
+0368 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0369 <span class="comment">%       See ISPC and COMPUTER.</span>
+0370 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0371     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0372 <span class="keyword">end</span>
+0373 
+0374 
+0375 
+0376 <a name="_sub21" href="#_subfunctions" class="code">function binSizeBox_Callback(hObject, eventdata, handles)</a>
+0377 <span class="comment">% hObject    handle to binSizeBox (see GCBO)</span>
+0378 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0379 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0380 
+0381 <span class="comment">% Hints: get(hObject,'String') returns contents of binSizeBox as text</span>
+0382 <span class="comment">%        str2double(get(hObject,'String')) returns contents of binSizeBox as a double</span>
+0383 <span class="keyword">global</span> device
+0384 
+0385 <span class="comment">% Try to change bin width to new one. If it's an invalid choice, revert to</span>
+0386 <span class="comment">% the old one. Also dynamically update plot.</span>
+0387 oldSetting = device.binSize;
+0388 
+0389 <span class="keyword">try</span>
+0390     device.binSize = str2double(get(hObject,<span class="string">'String'</span>));
+0391     device.edges = device.minInterval:device.binSize:device.maxInterval-device.binSize;
+0392     device.g2Hist(device.currentData);
+0393 <span class="keyword">catch</span> ME
+0394     device.binSize = oldSetting;
+0395     handles.binSizeBox.String = device.binSize;
+0396     <span class="keyword">return</span>;
+0397 <span class="keyword">end</span>
+0398 
+0399 
+0400 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0401 <a name="_sub22" href="#_subfunctions" class="code">function binSizeBox_CreateFcn(hObject, eventdata, handles)</a>
+0402 <span class="comment">% hObject    handle to binSizeBox (see GCBO)</span>
+0403 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0404 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0405 
+0406 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0407 <span class="comment">%       See ISPC and COMPUTER.</span>
+0408 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0409     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0410 <span class="keyword">end</span>
+0411 
+0412 
+0413 <span class="comment">% --- Executes on button press in countsBox.</span>
+0414 <a name="_sub23" href="#_subfunctions" class="code">function countsBox_Callback(hObject, eventdata, handles)</a>
+0415 <span class="comment">% hObject    handle to countsBox (see GCBO)</span>
+0416 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0417 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0418 
+0419 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of countsBox</span>
+0420 <span class="keyword">global</span> device
+0421 
+0422 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>)
+0423     device.countsMeasure = true;
+0424     xlabel(<span class="string">'Measured Counts'</span>);
+0425     ylabel(<span class="string">'Count'</span>);
+0426 <span class="keyword">else</span>
+0427     device.countsMeasure = false;
+0428     xlabel(<span class="string">'Time (s)'</span>);
+0429     ylabel(<span class="string">'Count'</span>);
+0430 <span class="keyword">end</span>
+0431 
+0432 
+0433 <span class="comment">% --- Executes on button press in defaultButton.</span>
+0434 <a name="_sub24" href="#_subfunctions" class="code">function defaultButton_Callback(hObject, eventdata, handles)</a>
+0435 <span class="comment">% hObject    handle to defaultButton (see GCBO)</span>
+0436 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0437 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0438 <span class="keyword">global</span> device
+0439 
+0440 handles.voltBox1.String = <span class="string">'3.3'</span>;
+0441 handles.voltBox2.String = <span class="string">'3.3'</span>;
+0442 set(handles.slopeSelect1,<span class="string">'Value'</span>,1);
+0443 set(handles.slopeSelect2,<span class="string">'Value'</span>,1);
+0444 set(handles.slopeSelect1,<span class="string">'Value'</span>,1);
+0445 set(handles.slopeSelect2,<span class="string">'Value'</span>,1);
+0446 set(handles.select0,<span class="string">'Value'</span>, 1);
+0447 set(handles.select1,<span class="string">'Value'</span>, 0);
+0448 set(handles.select2,<span class="string">'Value'</span>, 0);
+0449 set(handles.select3,<span class="string">'Value'</span>, 0);
+0450 set(handles.select4,<span class="string">'Value'</span>, 0);
+0451 set(handles.select5,<span class="string">'Value'</span>, 0);
+0452 set(handles.select6,<span class="string">'Value'</span>, 0);
+0453 set(handles.select7,<span class="string">'Value'</span>, 0);
+0454 set(handles.select8,<span class="string">'Value'</span>, 0);
+0455 set(handles.select9,<span class="string">'Value'</span>, 0);
+0456 set(handles.select10,<span class="string">'Value'</span>, 0);
+0457 set(handles.select11,<span class="string">'Value'</span>, 0);
+0458 set(handles.select12,<span class="string">'Value'</span>, 0);
+0459 set(handles.mode0,<span class="string">'Value'</span>, 1);
+0460 set(handles.mode1,<span class="string">'Value'</span>, 0);
+0461 set(handles.mode2,<span class="string">'Value'</span>, 0);
+0462 set(handles.mode3,<span class="string">'Value'</span>, 0);
+0463 set(handles.mode4,<span class="string">'Value'</span>, 0);
+0464 set(handles.mode5,<span class="string">'Value'</span>, 0);
+0465 set(handles.mode6,<span class="string">'Value'</span>, 0);
+0466 
+0467 device.open();
+0468 fprintf(device.visa, <span class="string">'LEVL 1,3.3'</span>);
+0469 fprintf(device.visa, <span class="string">'LEVL 2,3.3'</span>);
+0470 fprintf(device.visa, <span class="string">'TSLP 1,0'</span>);
+0471 fprintf(device.visa, <span class="string">'TSLP 2,0'</span>);
+0472 
+0473 fprintf(device.visa, <span class="string">'MODE 0'</span>);
+0474 fprintf(device.visa, <span class="string">'ARMM 0'</span>);
+0475 
+0476 device.countsMeasure = false;
+0477 device.close()
+0478 
+0479 
+0480 <span class="comment">% --- Executes on selection change in slopeSelect1.</span>
+0481 <a name="_sub25" href="#_subfunctions" class="code">function slopeSelect1_Callback(hObject, eventdata, handles)</a>
+0482 <span class="comment">% hObject    handle to slopeSelect1 (see GCBO)</span>
+0483 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0484 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0485 
+0486 <span class="comment">% Hints: contents = cellstr(get(hObject,'String')) returns slopeSelect1 contents as cell array</span>
+0487 <span class="comment">%        contents{get(hObject,'Value')} returns selected item from slopeSelect1</span>
+0488 <span class="keyword">global</span> device
+0489 
+0490 <span class="comment">% Determine the selected data set.</span>
+0491 str = get(hObject, <span class="string">'String'</span>);
+0492 val = get(hObject,<span class="string">'Value'</span>);
+0493 
+0494 <span class="comment">% Set current data to the selected data set.</span>
+0495 <span class="keyword">switch</span> str{val}
+0496     <span class="keyword">case</span> <span class="string">'Positive'</span> <span class="comment">% User selects peaks.</span>
+0497        device.write(<span class="string">'TSLP 1,0'</span>);
+0498     <span class="keyword">case</span> <span class="string">'Negative'</span> <span class="comment">% User selects membrane.</span>
+0499        device.write(<span class="string">'TSLP 1,1'</span>);
+0500 <span class="keyword">end</span>
+0501 
+0502 <span class="comment">% Save the handles structure.</span>
+0503 guidata(hObject,handles)
+0504 
+0505 
+0506 
+0507 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0508 <a name="_sub26" href="#_subfunctions" class="code">function slopeSelect1_CreateFcn(hObject, eventdata, handles)</a>
+0509 <span class="comment">% hObject    handle to slopeSelect1 (see GCBO)</span>
+0510 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0511 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0512 
+0513 <span class="comment">% Hint: popupmenu controls usually have a white background on Windows.</span>
+0514 <span class="comment">%       See ISPC and COMPUTER.</span>
+0515 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0516     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0517 <span class="keyword">end</span>
+0518 
+0519 
+0520 
+0521 <a name="_sub27" href="#_subfunctions" class="code">function voltBox1_Callback(hObject, eventdata, handles)</a>
+0522 <span class="comment">% hObject    handle to voltBox1 (see GCBO)</span>
+0523 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0524 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0525 
+0526 <span class="comment">% Hints: get(hObject,'String') returns contents of voltBox1 as text</span>
+0527 <span class="comment">%        str2double(get(hObject,'String')) returns contents of voltBox1 as a double</span>
+0528 <span class="keyword">global</span> device
+0529 
+0530 <span class="keyword">try</span>
+0531     newVolt = str2double(get(hObject,<span class="string">'String'</span>));
+0532     command = strcat(<span class="string">'LEVL 1,'</span>,get(hObject,<span class="string">'String'</span>));
+0533     device.write(command);
+0534 <span class="keyword">catch</span> ME
+0535     <span class="keyword">return</span>;
+0536 <span class="keyword">end</span>
+0537 
+0538 
+0539 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0540 <a name="_sub28" href="#_subfunctions" class="code">function voltBox1_CreateFcn(hObject, eventdata, handles)</a>
+0541 <span class="comment">% hObject    handle to voltBox1 (see GCBO)</span>
+0542 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0543 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0544 
+0545 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0546 <span class="comment">%       See ISPC and COMPUTER.</span>
+0547 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0548     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0549 <span class="keyword">end</span>
+0550 
+0551 
+0552 
+0553 <a name="_sub29" href="#_subfunctions" class="code">function voltBox2_Callback(hObject, eventdata, handles)</a>
+0554 <span class="comment">% hObject    handle to voltBox2 (see GCBO)</span>
+0555 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0556 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0557 
+0558 <span class="comment">% Hints: get(hObject,'String') returns contents of voltBox2 as text</span>
+0559 <span class="comment">%        str2double(get(hObject,'String')) returns contents of voltBox2 as a double</span>
+0560 <span class="keyword">global</span> device
+0561 
+0562 <span class="keyword">try</span>
+0563     newVolt = str2double(get(hObject,<span class="string">'String'</span>));
+0564     command = strcat(<span class="string">'LEVL 2,'</span>,get(hObject,<span class="string">'String'</span>));
+0565     device.write(command);
+0566 <span class="keyword">catch</span> ME
+0567     <span class="keyword">return</span>;
+0568 <span class="keyword">end</span>
+0569 
+0570 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0571 <a name="_sub30" href="#_subfunctions" class="code">function voltBox2_CreateFcn(hObject, eventdata, handles)</a>
+0572 <span class="comment">% hObject    handle to voltBox2 (see GCBO)</span>
+0573 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0574 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0575 
+0576 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0577 <span class="comment">%       See ISPC and COMPUTER.</span>
+0578 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0579     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0580 <span class="keyword">end</span>
+0581 
+0582 
+0583 <span class="comment">% --- Executes on selection change in slopeSelect2.</span>
+0584 <a name="_sub31" href="#_subfunctions" class="code">function slopeSelect2_Callback(hObject, eventdata, handles)</a>
+0585 <span class="comment">% hObject    handle to slopeSelect2 (see GCBO)</span>
+0586 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0587 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0588 
+0589 <span class="comment">% Hints: contents = cellstr(get(hObject,'String')) returns slopeSelect2 contents as cell array</span>
+0590 <span class="comment">%        contents{get(hObject,'Value')} returns selected item from slopeSelect2</span>
+0591 <span class="keyword">global</span> device
+0592 
+0593 <span class="comment">% Determine the selected data set.</span>
+0594 str = get(hObject, <span class="string">'String'</span>);
+0595 val = get(hObject,<span class="string">'Value'</span>);
+0596 
+0597 <span class="comment">% Set current data to the selected data set.</span>
+0598 <span class="keyword">switch</span> str{val}
+0599     <span class="keyword">case</span> <span class="string">'Positive'</span> <span class="comment">% User selects peaks.</span>
+0600        device.write(<span class="string">'TSLP 2,0'</span>);
+0601     <span class="keyword">case</span> <span class="string">'Negative'</span> <span class="comment">% User selects membrane.</span>
+0602        device.write(<span class="string">'TSLP 2,1'</span>);
+0603 <span class="keyword">end</span>
+0604 
+0605 <span class="comment">% Save the handles structure.</span>
+0606 guidata(hObject,handles)
+0607 
+0608 
+0609 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0610 <a name="_sub32" href="#_subfunctions" class="code">function slopeSelect2_CreateFcn(hObject, eventdata, handles)</a>
+0611 <span class="comment">% hObject    handle to slopeSelect2 (see GCBO)</span>
+0612 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0613 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0614 
+0615 <span class="comment">% Hint: popupmenu controls usually have a white background on Windows.</span>
+0616 <span class="comment">%       See ISPC and COMPUTER.</span>
+0617 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0618     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0619 <span class="keyword">end</span>
+0620 
+0621 
+0622 <span class="comment">% --- Executes on button press in select0.</span>
+0623 <a name="_sub33" href="#_subfunctions" class="code">function select0_Callback(hObject, eventdata, handles)</a>
+0624 <span class="comment">% hObject    handle to select0 (see GCBO)</span>
+0625 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0626 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0627 
+0628 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select0</span>
+0629 <span class="keyword">global</span> device
+0630 
+0631 device.open();
+0632 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0633     device.write(<span class="string">'ARMM 0'</span>);
+0634 <span class="keyword">end</span>
+0635 device.close();
+0636 
+0637 
+0638 <span class="comment">% --- Executes on button press in select1.</span>
+0639 <a name="_sub34" href="#_subfunctions" class="code">function select1_Callback(hObject, eventdata, handles)</a>
+0640 <span class="comment">% hObject    handle to select1 (see GCBO)</span>
+0641 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0642 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0643 
+0644 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select1</span>
+0645 <span class="keyword">global</span> device
+0646 
+0647 device.open();
+0648 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0649     device.write(<span class="string">'ARMM 1'</span>);
+0650 <span class="keyword">end</span>
+0651 device.close();
+0652 
+0653 <span class="comment">% --- Executes on button press in select2.</span>
+0654 <a name="_sub35" href="#_subfunctions" class="code">function select2_Callback(hObject, eventdata, handles)</a>
+0655 <span class="comment">% hObject    handle to select2 (see GCBO)</span>
+0656 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0657 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0658 
+0659 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select2</span>
+0660 <span class="keyword">global</span> device
+0661 
+0662 device.open();
+0663 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0664     device.write(<span class="string">'ARMM 2'</span>);
+0665 <span class="keyword">end</span>
+0666 device.close();
+0667 
+0668 <span class="comment">% --- Executes on button press in select3.</span>
+0669 <a name="_sub36" href="#_subfunctions" class="code">function select3_Callback(hObject, eventdata, handles)</a>
+0670 <span class="comment">% hObject    handle to select3 (see GCBO)</span>
+0671 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0672 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0673 
+0674 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select3</span>
+0675 <span class="keyword">global</span> device
+0676 
+0677 device.open();
+0678 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0679     device.write(<span class="string">'ARMM 3'</span>);
+0680 <span class="keyword">end</span>
+0681 device.close();
+0682 
+0683 
+0684 <span class="comment">% --- Executes on button press in select4.</span>
+0685 <a name="_sub37" href="#_subfunctions" class="code">function select4_Callback(hObject, eventdata, handles)</a>
+0686 <span class="comment">% hObject    handle to select4 (see GCBO)</span>
+0687 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0688 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0689 
+0690 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select4</span>
+0691 <span class="keyword">global</span> device
+0692 
+0693 device.open();
+0694 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0695     device.write(<span class="string">'ARMM 4'</span>);
+0696 <span class="keyword">end</span>
+0697 device.close();
+0698 
+0699 
+0700 <span class="comment">% --- Executes on button press in select5.</span>
+0701 <a name="_sub38" href="#_subfunctions" class="code">function select5_Callback(hObject, eventdata, handles)</a>
+0702 <span class="comment">% hObject    handle to select5 (see GCBO)</span>
+0703 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0704 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0705 
+0706 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select5</span>
+0707 <span class="keyword">global</span> device
+0708 
+0709 device.open();
+0710 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0711     device.write(<span class="string">'ARMM 5'</span>);
+0712 <span class="keyword">end</span>
+0713 device.close();
+0714 
+0715 
+0716 <span class="comment">% --- Executes on button press in select6.</span>
+0717 <a name="_sub39" href="#_subfunctions" class="code">function select6_Callback(hObject, eventdata, handles)</a>
+0718 <span class="comment">% hObject    handle to select6 (see GCBO)</span>
+0719 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0720 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0721 
+0722 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select6</span>
+0723 <span class="keyword">global</span> device
+0724 
+0725 device.open();
+0726 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0727     device.write(<span class="string">'ARMM 6'</span>);
+0728 <span class="keyword">end</span>
+0729 device.close();
+0730 
+0731 
+0732 <span class="comment">% --- Executes on button press in select7.</span>
+0733 <a name="_sub40" href="#_subfunctions" class="code">function select7_Callback(hObject, eventdata, handles)</a>
+0734 <span class="comment">% hObject    handle to select7 (see GCBO)</span>
+0735 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0736 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0737 
+0738 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select7</span>
+0739 <span class="keyword">global</span> device
+0740 
+0741 device.open();
+0742 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0743     device.write(<span class="string">'ARMM 7'</span>);
+0744 <span class="keyword">end</span>
+0745 device.close();
+0746 
+0747 <span class="comment">% --- Executes on button press in select8.</span>
+0748 <a name="_sub41" href="#_subfunctions" class="code">function select8_Callback(hObject, eventdata, handles)</a>
+0749 <span class="comment">% hObject    handle to select8 (see GCBO)</span>
+0750 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0751 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0752 
+0753 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select8</span>
+0754 <span class="keyword">global</span> device
+0755 
+0756 device.open();
+0757 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0758     device.write(<span class="string">'ARMM 8'</span>);
+0759 <span class="keyword">end</span>
+0760 device.close();
+0761 
+0762 <span class="comment">% --- Executes on button press in select9.</span>
+0763 <a name="_sub42" href="#_subfunctions" class="code">function select9_Callback(hObject, eventdata, handles)</a>
+0764 <span class="comment">% hObject    handle to select9 (see GCBO)</span>
+0765 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0766 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0767 
+0768 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select9</span>
+0769 <span class="keyword">global</span> device
+0770 
+0771 device.open();
+0772 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0773     device.write(<span class="string">'ARMM 9'</span>);
+0774 <span class="keyword">end</span>
+0775 device.close();
+0776 
+0777 <span class="comment">% --- Executes on button press in select10.</span>
+0778 <a name="_sub43" href="#_subfunctions" class="code">function select10_Callback(hObject, eventdata, handles)</a>
+0779 <span class="comment">% hObject    handle to select10 (see GCBO)</span>
+0780 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0781 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0782 
+0783 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select10</span>
+0784 <span class="keyword">global</span> device
+0785 
+0786 device.open();
+0787 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0788     device.write(<span class="string">'ARMM 10'</span>);
+0789 <span class="keyword">end</span>
+0790 device.close();
+0791 
+0792 <span class="comment">% --- Executes on button press in select11.</span>
+0793 <a name="_sub44" href="#_subfunctions" class="code">function select11_Callback(hObject, eventdata, handles)</a>
+0794 <span class="comment">% hObject    handle to select11 (see GCBO)</span>
+0795 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0796 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0797 
+0798 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select11</span>
+0799 <span class="keyword">global</span> device
+0800 
+0801 device.open();
+0802 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0803     device.write(<span class="string">'ARMM 11'</span>);
+0804 <span class="keyword">end</span>
+0805 device.close();
+0806 
+0807 <span class="comment">% --- Executes on button press in select12.</span>
+0808 <a name="_sub45" href="#_subfunctions" class="code">function select12_Callback(hObject, eventdata, handles)</a>
+0809 <span class="comment">% hObject    handle to select12 (see GCBO)</span>
+0810 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0811 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0812 
+0813 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of select12</span>
+0814 <span class="keyword">global</span> device
+0815 
+0816 device.open();
+0817 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0818     device.write(<span class="string">'ARMM 12'</span>);
+0819 <span class="keyword">end</span>
+0820 device.close();
+0821 
+0822 
+0823 <span class="comment">% --- Executes on button press in cableTestButton.</span>
+0824 <a name="_sub46" href="#_subfunctions" class="code">function cableTestButton_Callback(hObject, eventdata, handles)</a>
+0825 <span class="comment">% hObject    handle to cableTestButton (see GCBO)</span>
+0826 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0827 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0828 <span class="keyword">global</span> device
+0829 
+0830 handles.voltBox1.String = <span class="string">'3.3'</span>;
+0831 handles.voltBox2.String = <span class="string">'3.3'</span>;
+0832 set(handles.slopeSelect1,<span class="string">'Value'</span>,1);
+0833 set(handles.slopeSelect2,<span class="string">'Value'</span>,1);
+0834 set(handles.select0,<span class="string">'Value'</span>, 0);
+0835 set(handles.select1,<span class="string">'Value'</span>, 1);
+0836 set(handles.select2,<span class="string">'Value'</span>, 0);
+0837 set(handles.select3,<span class="string">'Value'</span>, 0);
+0838 set(handles.select4,<span class="string">'Value'</span>, 0);
+0839 set(handles.select5,<span class="string">'Value'</span>, 0);
+0840 set(handles.select6,<span class="string">'Value'</span>, 0);
+0841 set(handles.select7,<span class="string">'Value'</span>, 0);
+0842 set(handles.select8,<span class="string">'Value'</span>, 0);
+0843 set(handles.select9,<span class="string">'Value'</span>, 0);
+0844 set(handles.select10,<span class="string">'Value'</span>, 0);
+0845 set(handles.select11,<span class="string">'Value'</span>, 0);
+0846 set(handles.select12,<span class="string">'Value'</span>, 0);
+0847 set(handles.mode0,<span class="string">'Value'</span>, 1);
+0848 set(handles.mode1,<span class="string">'Value'</span>, 0);
+0849 set(handles.mode2,<span class="string">'Value'</span>, 0);
+0850 set(handles.mode3,<span class="string">'Value'</span>, 0);
+0851 set(handles.mode4,<span class="string">'Value'</span>, 0);
+0852 set(handles.mode5,<span class="string">'Value'</span>, 0);
+0853 set(handles.mode6,<span class="string">'Value'</span>, 0);
+0854 
+0855 device.open();
+0856 fprintf(device.visa, <span class="string">'LEVL 1,3.3'</span>);
+0857 fprintf(device.visa, <span class="string">'LEVL 2,3.3'</span>);
+0858 fprintf(device.visa, <span class="string">'TSLP 1,0'</span>);
+0859 fprintf(device.visa, <span class="string">'TSLP 2,0'</span>);
+0860 
+0861 fprintf(device.visa, <span class="string">'MODE 0'</span>);
+0862 fprintf(device.visa, <span class="string">'ARMM 1'</span>);
+0863 
+0864 device.countsMeasure = false;
+0865 device.close();
+0866 
+0867 
+0868 <span class="comment">% --- Executes on button press in countsButton.</span>
+0869 <a name="_sub47" href="#_subfunctions" class="code">function countsButton_Callback(hObject, eventdata, handles)</a>
+0870 <span class="comment">% hObject    handle to countsButton (see GCBO)</span>
+0871 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0872 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0873 <span class="keyword">global</span> device
+0874 
+0875 handles.voltBox1.String = <span class="string">'3.3'</span>;
+0876 handles.voltBox2.String = <span class="string">'3.3'</span>;
+0877 set(handles.slopeSelect1,<span class="string">'Value'</span>,1);
+0878 set(handles.slopeSelect2,<span class="string">'Value'</span>,1);
+0879 set(handles.select0,<span class="string">'Value'</span>, 1);
+0880 set(handles.select1,<span class="string">'Value'</span>, 0);
+0881 set(handles.select2,<span class="string">'Value'</span>, 0);
+0882 set(handles.select3,<span class="string">'Value'</span>, 0);
+0883 set(handles.select4,<span class="string">'Value'</span>, 0);
+0884 set(handles.select5,<span class="string">'Value'</span>, 0);
+0885 set(handles.select6,<span class="string">'Value'</span>, 0);
+0886 set(handles.select7,<span class="string">'Value'</span>, 0);
+0887 set(handles.select8,<span class="string">'Value'</span>, 0);
+0888 set(handles.select9,<span class="string">'Value'</span>, 0);
+0889 set(handles.select10,<span class="string">'Value'</span>, 0);
+0890 set(handles.select11,<span class="string">'Value'</span>, 0);
+0891 set(handles.select12,<span class="string">'Value'</span>, 0);
+0892 set(handles.mode0,<span class="string">'Value'</span>, 0);
+0893 set(handles.mode1,<span class="string">'Value'</span>, 0);
+0894 set(handles.mode2,<span class="string">'Value'</span>, 0);
+0895 set(handles.mode3,<span class="string">'Value'</span>, 0);
+0896 set(handles.mode4,<span class="string">'Value'</span>, 0);
+0897 set(handles.mode5,<span class="string">'Value'</span>, 0);
+0898 set(handles.mode6,<span class="string">'Value'</span>, 1);
+0899 
+0900 device.open();
+0901 fprintf(device.visa, <span class="string">'LEVL 1,3.3'</span>);
+0902 fprintf(device.visa, <span class="string">'LEVL 2,3.3'</span>);
+0903 fprintf(device.visa, <span class="string">'TSLP 1,0'</span>);
+0904 fprintf(device.visa, <span class="string">'TSLP 2,0'</span>);
+0905 
+0906 fprintf(device.visa, <span class="string">'MODE 6'</span>);
+0907 fprintf(device.visa, <span class="string">'ARMM 0'</span>);
+0908 
+0909 device.countsMeasure = true;
+0910 device.close();
+0911 
+0912 
+0913 <span class="comment">% --- Executes on button press in mode0.</span>
+0914 <a name="_sub48" href="#_subfunctions" class="code">function mode0_Callback(hObject, eventdata, handles)</a>
+0915 <span class="comment">% hObject    handle to mode0 (see GCBO)</span>
+0916 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0917 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0918 
+0919 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of mode0</span>
+0920 <span class="keyword">global</span> device
+0921 
+0922 device.open();
+0923 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0924     device.write(<span class="string">'MODE 0'</span>);
+0925 <span class="keyword">end</span>
+0926 device.close();
+0927 
+0928 
+0929 <span class="comment">% --- Executes on button press in mode1.</span>
+0930 <a name="_sub49" href="#_subfunctions" class="code">function mode1_Callback(hObject, eventdata, handles)</a>
+0931 <span class="comment">% hObject    handle to mode1 (see GCBO)</span>
+0932 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0933 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0934 
+0935 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of mode1</span>
+0936 <span class="keyword">global</span> device
+0937 
+0938 device.open();
+0939 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0940     device.write(<span class="string">'MODE 1'</span>);
+0941 <span class="keyword">end</span>
+0942 device.close();
+0943 
+0944 
+0945 <span class="comment">% --- Executes on button press in mode2.</span>
+0946 <a name="_sub50" href="#_subfunctions" class="code">function mode2_Callback(hObject, eventdata, handles)</a>
+0947 <span class="comment">% hObject    handle to mode2 (see GCBO)</span>
+0948 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0949 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0950 
+0951 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of mode2</span>
+0952 <span class="keyword">global</span> device
+0953 
+0954 device.open();
+0955 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0956     device.write(<span class="string">'MODE 2'</span>);
+0957 <span class="keyword">end</span>
+0958 device.close();
+0959 
+0960 
+0961 <span class="comment">% --- Executes on button press in mode3.</span>
+0962 <a name="_sub51" href="#_subfunctions" class="code">function mode3_Callback(hObject, eventdata, handles)</a>
+0963 <span class="comment">% hObject    handle to mode3 (see GCBO)</span>
+0964 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0965 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0966 
+0967 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of mode3</span>
+0968 <span class="keyword">global</span> device
+0969 
+0970 device.open();
+0971 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0972     device.write(<span class="string">'MODE 3'</span>);
+0973 <span class="keyword">end</span>
+0974 device.close();
+0975 
+0976 
+0977 <span class="comment">% --- Executes on button press in mode4.</span>
+0978 <a name="_sub52" href="#_subfunctions" class="code">function mode4_Callback(hObject, eventdata, handles)</a>
+0979 <span class="comment">% hObject    handle to mode4 (see GCBO)</span>
+0980 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0981 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0982 
+0983 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of mode4</span>
+0984 <span class="keyword">global</span> device
+0985 
+0986 device.open();
+0987 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+0988     device.write(<span class="string">'MODE 4'</span>);
+0989 <span class="keyword">end</span>
+0990 device.close();
+0991 
+0992 
+0993 <span class="comment">% --- Executes on button press in mode5.</span>
+0994 <a name="_sub53" href="#_subfunctions" class="code">function mode5_Callback(hObject, eventdata, handles)</a>
+0995 <span class="comment">% hObject    handle to mode5 (see GCBO)</span>
+0996 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0997 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0998 
+0999 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of mode5</span>
+1000 <span class="keyword">global</span> device
+1001 
+1002 device.open();
+1003 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+1004     device.write(<span class="string">'MODE 5'</span>);
+1005 <span class="keyword">end</span>
+1006 device.close();
+1007 
+1008 
+1009 <span class="comment">% --- Executes on button press in mode6.</span>
+1010 <a name="_sub54" href="#_subfunctions" class="code">function mode6_Callback(hObject, eventdata, handles)</a>
+1011 <span class="comment">% hObject    handle to mode6 (see GCBO)</span>
+1012 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+1013 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+1014 
+1015 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of mode6</span>
+1016 <span class="keyword">global</span> device
+1017 
+1018 device.open();
+1019 <span class="keyword">if</span> get(hObject,<span class="string">'Value'</span>) == 1
+1020     device.write(<span class="string">'MODE 6'</span>);
+1021 <span class="keyword">end</span>
+1022 device.close();
+1023 
+1024 
+1025 
+1026 <a name="_sub55" href="#_subfunctions" class="code">function measureAtOnceBox_Callback(hObject, eventdata, handles)</a>
+1027 <span class="comment">% hObject    handle to measureAtOnceBox (see GCBO)</span>
+1028 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+1029 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+1030 
+1031 <span class="comment">% Hints: get(hObject,'String') returns contents of measureAtOnceBox as text</span>
+1032 <span class="comment">%        str2double(get(hObject,'String')) returns contents of measureAtOnceBox as a double</span>
+1033 <span class="keyword">global</span> device
+1034 oldSetting = device.measureAtOnce;
+1035 
+1036 <span class="keyword">try</span>
+1037     device.measureAtOnce = str2double(get(hObject,<span class="string">'String'</span>));
+1038     <span class="keyword">if</span> ~(device.measureAtOnce &gt; 0)
+1039         error(<span class="string">'Nonpositive number detected'</span>)
+1040     <span class="keyword">end</span>
+1041 <span class="keyword">catch</span> ME
+1042     device.measureAtOnce = oldSetting;
+1043     handles.measureAtOnceBox.String = device.measureAtOnce;
+1044     <span class="keyword">return</span>;
+1045 <span class="keyword">end</span>
+1046 
+1047 
+1048 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+1049 <a name="_sub56" href="#_subfunctions" class="code">function measureAtOnceBox_CreateFcn(hObject, eventdata, handles)</a>
+1050 <span class="comment">% hObject    handle to measureAtOnceBox (see GCBO)</span>
+1051 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+1052 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+1053 
+1054 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+1055 <span class="comment">%       See ISPC and COMPUTER.</span>
+1056 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+1057     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+1058 <span class="keyword">end</span>
+1059 
+1060 
+1061 
+1062 <a name="_sub57" href="#_subfunctions" class="code">function minTimeBox_Callback(hObject, eventdata, handles)</a>
+1063 <span class="comment">% hObject    handle to minTimeBox (see GCBO)</span>
+1064 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+1065 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+1066 
+1067 <span class="comment">% Hints: get(hObject,'String') returns contents of minTimeBox as text</span>
+1068 <span class="comment">%        str2double(get(hObject,'String')) returns contents of minTimeBox as a double</span>
+1069 <span class="keyword">global</span> device
+1070 oldSetting = device.minTime;
+1071 
+1072 <span class="keyword">try</span>
+1073     device.minTime = str2double(get(hObject,<span class="string">'String'</span>));
+1074     <span class="keyword">if</span> ~(device.minTime &gt; 0)
+1075         error(<span class="string">'Nonpositive number detected'</span>)
+1076     <span class="keyword">end</span>
+1077 <span class="keyword">catch</span> ME
+1078     device.minTime = oldSetting;
+1079     handles.minTimeBox.String = device.minTime;
+1080     <span class="keyword">return</span>;
+1081 <span class="keyword">end</span>
+1082 
+1083 
+1084 
+1085 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+1086 <a name="_sub58" href="#_subfunctions" class="code">function minTimeBox_CreateFcn(hObject, eventdata, handles)</a>
+1087 <span class="comment">% hObject    handle to minTimeBox (see GCBO)</span>
+1088 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+1089 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+1090 
+1091 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+1092 <span class="comment">%       See ISPC and COMPUTER.</span>
+1093 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+1094     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+1095 <span class="keyword">end</span>
+1096 
+1097 
+1098 
+1099 <a name="_sub59" href="#_subfunctions" class="code">function minTrackBox_Callback(hObject, eventdata, handles)</a>
+1100 <span class="comment">% hObject    handle to minTrackBox (see GCBO)</span>
+1101 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+1102 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+1103 
+1104 <span class="comment">% Hints: get(hObject,'String') returns contents of minTrackBox as text</span>
+1105 <span class="comment">%        str2double(get(hObject,'String')) returns contents of minTrackBox as a double</span>
+1106 <span class="keyword">global</span> device
+1107 oldSetting = device.minTrack;
+1108 
+1109 <span class="keyword">try</span>
+1110     device.minTrack = str2double(get(hObject,<span class="string">'String'</span>));
+1111     <span class="keyword">if</span> ~(device.minTrack &gt; 0)
+1112         error(<span class="string">'Nonpositive number detected'</span>)
+1113     <span class="keyword">end</span>
+1114 <span class="keyword">catch</span> ME
+1115     device.minTrack = oldSetting;
+1116     handles.minTrackBox.String = device.minTrack;
+1117     <span class="keyword">return</span>;
+1118 <span class="keyword">end</span>
+1119 
+1120 
+1121 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+1122 <a name="_sub60" href="#_subfunctions" class="code">function minTrackBox_CreateFcn(hObject, eventdata, handles)</a>
+1123 <span class="comment">% hObject    handle to minTrackBox (see GCBO)</span>
+1124 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+1125 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+1126 
+1127 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+1128 <span class="comment">%       See ISPC and COMPUTER.</span>
+1129 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+1130     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+1131 <span class="keyword">end</span></pre></div>
+<hr><address>Generated on Tue 30-Jul-2019 13:57:32 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

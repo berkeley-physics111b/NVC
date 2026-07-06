@@ -1,0 +1,98 @@
+X//SEQUENCE PARAMETERS
+X//meas
+X//SPCM
+X//bGo
+X//0
+X//m
+X//0
+X//name
+X//Rabi
+X//From
+X//0
+X//To
+X//200
+X//N
+X//21
+X//pi
+X//2000
+X//pidark
+X//2000
+X//readout
+X//20000
+X//integrate
+X//1000
+X//Passes
+X//1000
+X//CtrGateDur
+X//800
+X//AOMCounterDelay
+X//300
+X//PumpT
+X//50000
+X//MWSwitchDelay
+X//50
+X//bWarmUpAOM
+X//0
+X//bTrack
+X//0
+X//bFixDuty
+X//1
+X//period
+X//5.585e-05
+X//Repeat
+X//1000000
+X//Average
+X//100000
+X//NSweepParam
+X//21
+X//bGoAfterAvg
+X//1
+X//ctrN
+X//2
+X//refCounts
+X//0
+X//iAverage
+X//211
+X//normalize
+X//sig(:,1)./sig(:,2);
+X//iSweep
+X//109
+X//SIGNAL GENERATOR PARAMETERS
+X//Pow
+X//0
+X//VDark
+X//1
+X//Freq
+X//2952000000
+X//FreqDark
+X//5000000
+X//bfixedPow
+X//1
+X//bfixedFreq
+X//1
+X//bMod
+X//0
+X//bOn
+X//0
+0 1.555820e+00 1.544351e+00
+10 1.557583e+00 1.548389e+00
+20 1.549991e+00 1.543294e+00
+30 1.544351e+00 1.539403e+00
+40 1.539152e+00 1.544450e+00
+50 1.530711e+00 1.542289e+00
+60 1.529237e+00 1.543209e+00
+70 1.524872e+00 1.542744e+00
+80 1.518498e+00 1.545242e+00
+90 1.519953e+00 1.542536e+00
+100 1.518275e+00 1.538194e+00
+110 1.513905e+00 1.538716e+00
+120 1.523479e+00 1.538483e+00
+130 1.525474e+00 1.539957e+00
+140 1.529365e+00 1.536938e+00
+150 1.527578e+00 1.542185e+00
+160 1.534697e+00 1.538720e+00
+170 1.537422e+00 1.548190e+00
+180 1.533488e+00 1.546763e+00
+190 1.539161e+00 1.545194e+00
+200 1.535919e+00 1.542701e+00
+

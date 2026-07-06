@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of DigInfPulse</title>
+  <meta name="keywords" content="DigInfPulse">
+  <meta name="description" content="% Continuous version of DigPulseTrainCont">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../../menu.html">Home</a> &gt;  <a href="../menu.html">MATLAB_Code_111Lab</a> &gt; <a href="menu.html">mytoolboxes</a> &gt; DigInfPulse.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../../menu.html"><img alt="<" border="0" src="../../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab\mytoolboxes&nbsp;<img alt=">" border="0" src="../../right.png"></a></td></tr></table>-->
+
+<h1>DigInfPulse
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>% Continuous version of DigPulseTrainCont</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>function [status, task] = DigInfPulse(Freq,DutyCycle) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre class="comment">% Continuous version of DigPulseTrainCont
+  Creates task to put out pulses at freq and duty cycle continuously
+  Written by Matthew Chow 5/24/19 to patch compatibility 
+    with 2 counter, M series devices (NI 6251)</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+<li><a href="../../MATLAB_Code_111Lab/PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>	</li><li><a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCfgImplicitTiming.html" class="code" title="function [status] = DAQmxCfgImplicitTiming(taskHandle, sampleMode, sampsPerChanToAcquire)">DAQmxCfgImplicitTiming</a>	</li><li><a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>	</li><li><a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateCOPulseChanFreq.html" class="code" title="function status = DAQmxCreateCOPulseChanFreq(taskHandle, counter, nameToAssignToChannel,units, idleState, initialDelay, freq, dutyCycle)">DAQmxCreateCOPulseChanFreq</a>	</li><li><a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>	</li><li><a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>	</li><li><a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>	</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+<li><a href="../../MATLAB_Code_111Lab/DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>	For documentation on any function used in the DAQmxFunctionPool (also</li><li><a href="../../MATLAB_Code_111Lab/ImageFunctionPool.html" class="code" title="function varargout = ImageFunctionPool(what,hObject, eventdata, handles,varargin)">ImageFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li></ul>
+<!-- crossreference -->
+
+
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre>0001 <span class="comment">%% Continuous version of DigPulseTrainCont</span>
+0002 <span class="comment">%  Creates task to put out pulses at freq and duty cycle continuously</span>
+0003 <span class="comment">%  Written by Matthew Chow 5/24/19 to patch compatibility</span>
+0004 <span class="comment">%    with 2 counter, M series devices (NI 6251)</span>
+0005 <a name="_sub0" href="#_subfunctions" class="code">function [status, task] = DigInfPulse(Freq,DutyCycle)</a>
+0006 
+0007 DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+0008 DAQmx_Val_Rising = 10280; <span class="comment">% Rising</span>
+0009 DAQmx_Val_FiniteSamps = 10178; <span class="comment">% Finite Samples</span>
+0010 DAQmx_Val_CountUp = 10128; <span class="comment">% Count Up</span>
+0011 DAQmx_Val_CountDown = 10124; <span class="comment">% Count Down</span>
+0012 DAQmx_Val_GroupByChannel = 0; <span class="comment">% Group per channel</span>
+0013 DAQmx_Val_ContSamps =10123; <span class="comment">% Continuous Samples</span>
+0014 DAQmx_Val_Hz = 10373; <span class="comment">% Hz</span>
+0015 DAQmx_Val_Low = 10214; <span class="comment">% Low</span>
+0016 
+0017 [status,~,task] = <a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>(<span class="string">''</span>);
+0018 <a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0019 <span class="keyword">try</span>
+0020     status = <a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateCOPulseChanFreq.html" class="code" title="function status = DAQmxCreateCOPulseChanFreq(taskHandle, counter, nameToAssignToChannel,units, idleState, initialDelay, freq, dutyCycle)">DAQmxCreateCOPulseChanFreq</a>(task,<a href="../../MATLAB_Code_111Lab/PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Ctr out'</span>),<span class="string">''</span>,DAQmx_Val_Hz,DAQmx_Val_Low,0.0,Freq, DutyCycle);
+0021     <a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0022     status = <a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCfgImplicitTiming.html" class="code" title="function [status] = DAQmxCfgImplicitTiming(taskHandle, sampleMode, sampsPerChanToAcquire)">DAQmxCfgImplicitTiming</a>(task,DAQmx_Val_ContSamps,0);
+0023     <a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0024 <span class="keyword">catch</span> ME
+0025     <a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(task);
+0026     <a href="../../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(task);
+0027     rethrow(ME);
+0028 <span class="keyword">end</span>
+0029 
+0030 <span class="keyword">end</span></pre></div>
+<hr><address>Generated on Tue 06-Aug-2019 11:02:24 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

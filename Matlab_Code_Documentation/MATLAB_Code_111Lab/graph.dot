@@ -1,0 +1,47 @@
+/* Created by mdot for Matlab */
+digraph m2html {
+  Cyc10FunctionPool -> Cyc10FunctionPool;
+  Cyc10FunctionPool -> PortMap;
+  DAQmxFunctionPool -> DAQmxFunctionPool;
+  DAQmxFunctionPool -> PortMap;
+  ExperimentFunctionPool -> Cyc10FunctionPool;
+  ExperimentFunctionPool -> DrawSequence;
+  ExperimentFunctionPool -> ExperimentFunctionPool;
+  ExperimentFunctionPool -> PortMap;
+  ExperimentFunctionPool -> RunSequence;
+  ExperimentFunctionPool -> SaveIgorText;
+  ExperimentFunctionPool -> SequencePool;
+  Experiment_PB_DAQ -> ExperimentFunctionPool;
+  ImageFunctionPool -> DAQmxFunctionPool;
+  ImageFunctionPool -> KillAllTasks;
+  ImageFunctionPool -> PortMap;
+  ImageFunctionPool -> sfigure;
+  ImageNVC -> Cyc10FunctionPool;
+  ImageNVC -> ImageFunctionPool;
+  InitializeData -> SequencePool;
+  PortMap -> PortMap;
+  RunSequence -> DAQmxFunctionPool;
+  RunSequence -> ExperimentFunctionPool;
+  RunSequence -> ImageFunctionPool;
+  RunSequence -> InitializeData;
+  RunSequence -> KillAllTasks;
+  RunSequence -> PortMap;
+  RunSequence -> SequencePool;
+  SaveIgorText -> PortMap;
+
+  Cyc10FunctionPool [URL="Cyc10FunctionPool.html"];
+  DAQmxFunctionPool [URL="DAQmxFunctionPool.html"];
+  DrawSequence [URL="DrawSequence.html"];
+  ExperimentFunctionPool [URL="ExperimentFunctionPool.html"];
+  Experiment_PB_DAQ [URL="Experiment_PB_DAQ.html"];
+  ImageFunctionPool [URL="ImageFunctionPool.html"];
+  ImageNVC [URL="ImageNVC.html"];
+  InitializeData [URL="InitializeData.html"];
+  KillAllTasks [URL="KillAllTasks.html"];
+  PortMap [URL="PortMap.html"];
+  ProcessImageESR [URL="ProcessImageESR.html"];
+  RunSequence [URL="RunSequence.html"];
+  SaveIgorText [URL="SaveIgorText.html"];
+  SequencePool [URL="SequencePool.html"];
+  sfigure [URL="sfigure.html"];
+}

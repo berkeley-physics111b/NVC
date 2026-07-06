@@ -1,0 +1,47 @@
+/* Created by mdot for Matlab */
+digraph m2html {
+  DAQmxGet -> DAQmxErr;
+  DAQmxSet -> DAQmxErr;
+
+  DAQmxCfgAnlgEdgeStartTrig [URL="DAQmxCfgAnlgEdgeStartTrig.html"];
+  DAQmxCfgDigEdgeStartTrig [URL="DAQmxCfgDigEdgeStartTrig.html"];
+  DAQmxCfgImplicitTiming [URL="DAQmxCfgImplicitTiming.html"];
+  DAQmxCfgSampClkTiming [URL="DAQmxCfgSampClkTiming.html"];
+  DAQmxClearTask [URL="DAQmxClearTask.html"];
+  DAQmxConnectTerms [URL="DAQmxConnectTerms.html"];
+  DAQmxCreateAIVoltageChan [URL="DAQmxCreateAIVoltageChan.html"];
+  DAQmxCreateAOVoltageChan [URL="DAQmxCreateAOVoltageChan.html"];
+  DAQmxCreateCICountEdgesChan [URL="DAQmxCreateCICountEdgesChan.html"];
+  DAQmxCreateCIPulseWidthChan [URL="DAQmxCreateCIPulseWidthChan.html"];
+  DAQmxCreateCOPulseChanFreq [URL="DAQmxCreateCOPulseChanFreq.html"];
+  DAQmxCreateDIChan [URL="DAQmxCreateDIChan.html"];
+  DAQmxCreateDOChan [URL="DAQmxCreateDOChan.html"];
+  DAQmxCreateTask [URL="DAQmxCreateTask.html"];
+  DAQmxDeleteSavedTask [URL="DAQmxDeleteSavedTask.html"];
+  DAQmxDisconnectTerms [URL="DAQmxDisconnectTerms.html"];
+  DAQmxErr [URL="DAQmxErr.html"];
+  DAQmxGet [URL="DAQmxGet.html"];
+  DAQmxGetErrorString [URL="DAQmxGetErrorString.html"];
+  DAQmxGetSampClkRate [URL="DAQmxGetSampClkRate.html"];
+  DAQmxGetSysTasks [URL="DAQmxGetSysTasks.html"];
+  DAQmxReadAnalogF64 [URL="DAQmxReadAnalogF64.html"];
+  DAQmxReadAnalogScalarF64 [URL="DAQmxReadAnalogScalarF64.html"];
+  DAQmxReadCounterF64 [URL="DAQmxReadCounterF64.html"];
+  DAQmxReadCounterU32 [URL="DAQmxReadCounterU32.html"];
+  DAQmxReadDigitalLines [URL="DAQmxReadDigitalLines.html"];
+  DAQmxResetDevice [URL="DAQmxResetDevice.html"];
+  DAQmxSet [URL="DAQmxSet.html"];
+  DAQmxSetAnlgEdgeStartTrigHyst [URL="DAQmxSetAnlgEdgeStartTrigHyst.html"];
+  DAQmxSetDigEdgeArmStartTrigEdge [URL="DAQmxSetDigEdgeArmStartTrigEdge.html"];
+  DAQmxSetDigEdgeArmStartTrigSrc [URL="DAQmxSetDigEdgeArmStartTrigSrc.html"];
+  DAQmxSetSampClkRate [URL="DAQmxSetSampClkRate.html"];
+  DAQmxStartTask [URL="DAQmxStartTask.html"];
+  DAQmxStopTask [URL="DAQmxStopTask.html"];
+  DAQmxWaitUntilTaskDone [URL="DAQmxWaitUntilTaskDone.html"];
+  DAQmxWriteAnalogF64 [URL="DAQmxWriteAnalogF64.html"];
+  DAQmxWriteAnalogScalarF64 [URL="DAQmxWriteAnalogScalarF64.html"];
+  DAQmxWriteDigitalLines [URL="DAQmxWriteDigitalLines.html"];
+  DAQmxWriteDigitalU32 [URL="DAQmxWriteDigitalU32.html"];
+  LoadNIDAQmx [URL="LoadNIDAQmx.html"];
+  NIconstants [URL="NIconstants.html"];
+}

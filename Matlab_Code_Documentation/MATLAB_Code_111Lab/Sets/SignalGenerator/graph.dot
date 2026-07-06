@@ -1,0 +1,9 @@
+/* Created by mdot for Matlab */
+digraph m2html {
+  SignalGenerator -> SignalGeneratorFunctionPool;
+
+  InitSG [URL="InitSG.html"];
+  SignalGenerator [URL="SignalGenerator.html"];
+  SignalGeneratorFunctionPool [URL="SignalGeneratorFunctionPool.html"];
+  WriteSG [URL="WriteSG.html"];
+}

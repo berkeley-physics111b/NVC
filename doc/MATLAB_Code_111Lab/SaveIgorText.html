@@ -1,0 +1,160 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of SaveIgorText</title>
+  <meta name="keywords" content="SaveIgorText">
+  <meta name="description" content="">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../menu.html">Home</a> &gt;  <a href="menu.html">MATLAB_Code_111Lab</a> &gt; SaveIgorText.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../menu.html"><img alt="<" border="0" src="../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab&nbsp;<img alt=">" border="0" src="../right.png"></a></td></tr></table>-->
+
+<h1>SaveIgorText
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong></strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>function SaveIgorText(handles) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment"></pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>	</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li></ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function outStr = comment(inStr)</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function SaveIgorText(handles)</a>
+0002 <span class="keyword">global</span> gSaveData gmSEQ  gSG
+0003 <span class="comment">%global gScan</span>
+0004 now = clock;
+0005 date = [num2str(now(1)),<span class="string">'-'</span>,num2str(now(2)),<span class="string">'-'</span>,num2str(round(now(3)))];
+0006 fullPath=fullfile(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Data'</span>),date,<span class="string">'\'</span>);
+0007 <span class="keyword">if</span> ~exist(fullPath,<span class="string">'dir'</span>)
+0008     mkdir(fullPath);
+0009 <span class="keyword">end</span>
+0010 gSaveData.path = fullPath;
+0011 
+0012 
+0013 gSaveData.file = [<span class="string">'_'</span> date <span class="string">'.txt'</span>];
+0014 name=regexprep(gmSEQ.name,<span class="string">'\W'</span>,<span class="string">''</span>); <span class="comment">% rewrite the sequence name without spaces/weird characters</span>
+0015 <span class="comment">%File name and prompt</span>
+0016 B=fullfile(gSaveData.path, strcat(name, gSaveData.file));
+0017 file = strcat(name, gSaveData.file);
+0018 
+0019 <span class="comment">%Prevent overwriting</span>
+0020 mfile = strrep(B,<span class="string">'.txt'</span>,<span class="string">'*'</span>);
+0021 mfilename = strrep(gSaveData.file,<span class="string">'.txt'</span>,<span class="string">''</span>);
+0022 
+0023 A = ls(char(mfile));
+0024 ImgN = 0;
+0025 <span class="keyword">for</span> f = 1:size(A,1)
+0026     sImgN = sscanf(A(f,:),strcat(name, string(mfilename), <span class="string">'_%d.txt'</span>));
+0027     <span class="keyword">if</span> ~isempty(sImgN)
+0028         <span class="keyword">if</span> sImgN &gt; ImgN
+0029             ImgN = sImgN;
+0030         <span class="keyword">end</span>
+0031     <span class="keyword">end</span>
+0032 <span class="keyword">end</span>
+0033 ImgN = ImgN + 1;
+0034 file = strrep(file,<span class="string">'.txt'</span>,sprintf(<span class="string">'_%03d.txt'</span>,ImgN));
+0035 final= fullfile(gSaveData.path, file);
+0036 <span class="comment">%Save File as Data</span>
+0037 fnSEQ=fieldnames(gmSEQ);
+0038 fnSG=fieldnames(gSG);
+0039 fid = fopen(string(final),<span class="string">'wt'</span>);
+0040 <span class="comment">%%%%%%%%%%%%%%%%%%%Parameters%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0041 fprintf(fid,<a href="#_sub1" class="code" title="subfunction outStr = comment(inStr)">comment</a>(<span class="string">'SEQUENCE PARAMETERS'</span>));
+0042 
+0043 <span class="keyword">for</span> i=1:length(fnSEQ)
+0044     st=fnSEQ(i);
+0045     <span class="keyword">if</span> ~strcmp(st,<span class="string">'CHN'</span>)&amp;&amp; ~strcmp(st,<span class="string">'ch'</span>) &amp;&amp;~strcmp(st,<span class="string">'SweepParam'</span>)&amp;&amp;~strcmp(st,<span class="string">'reference'</span>)&amp;&amp;~strcmp(st,<span class="string">'signal'</span>)&amp;&amp;~strcmp(st,<span class="string">'reference2'</span>)&amp;&amp;~strcmp(st,<span class="string">'trackCoords'</span>)
+0046         fprintf(fid,<a href="#_sub1" class="code" title="subfunction outStr = comment(inStr)">comment</a>(string(st)));
+0047         fprintf(fid,<a href="#_sub1" class="code" title="subfunction outStr = comment(inStr)">comment</a>(string(gmSEQ.(char(st)))));
+0048     <span class="keyword">end</span>
+0049 <span class="keyword">end</span>
+0050 
+0051 fprintf(fid,<a href="#_sub1" class="code" title="subfunction outStr = comment(inStr)">comment</a>(<span class="string">'SIGNAL GENERATOR PARAMETERS'</span>));
+0052 
+0053 <span class="keyword">for</span> i=1:length(fnSG)
+0054     st=fnSG(i);
+0055     <span class="keyword">if</span> ~strcmp(st,<span class="string">'serial'</span>)&amp;&amp;~strcmp(st,<span class="string">'qErr'</span>)
+0056         fprintf(fid,<a href="#_sub1" class="code" title="subfunction outStr = comment(inStr)">comment</a>(string(st)));
+0057         fprintf(fid,<a href="#_sub1" class="code" title="subfunction outStr = comment(inStr)">comment</a>(string(gSG.(char(st)))));
+0058     <span class="keyword">end</span>
+0059 <span class="keyword">end</span>
+0060 <span class="comment">%%%%%%%%%%%%%%%%%%%Data%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0061 <span class="comment">%Remove NaNs from signal so that they don't interfere with arithemetic.</span>
+0062     <span class="keyword">if</span>(gmSEQ.iAverage==1)
+0063         sig=NaN(gmSEQ.iSweep,gmSEQ.ctrN);
+0064     <span class="keyword">else</span>
+0065         sig=NaN(gmSEQ.NSweepParam,gmSEQ.ctrN);
+0066     <span class="keyword">end</span>
+0067     
+0068     <span class="keyword">if</span> gmSEQ.ctrN==1
+0069         sig=gmSEQ.signal(~isnan(gmSEQ.signal));
+0070         sweep=gmSEQ.SweepParam(1:length(sig));
+0071         organized=[sweep; sig.'];
+0072     <span class="keyword">else</span>
+0073         <span class="keyword">for</span> i=1:gmSEQ.ctrN
+0074             sig0=gmSEQ.signal(:, i);
+0075             sig(:,i)=sig0(~isnan(sig0));
+0076         <span class="keyword">end</span>
+0077         sweep=gmSEQ.SweepParam(1:length(sig(:,1)));
+0078         organized=[sweep; sig.'];
+0079     <span class="keyword">end</span>
+0080     
+0081 
+0082 <span class="comment">% if gmSEQ.ctrN==3</span>
+0083 <span class="comment">%     fprintf(fid,'IGOR\nWAVES/D/O sweep,sig,ref,ref2\nBEGIN\n');</span>
+0084 <span class="comment">% elseif gmSEQ.ctrN==2</span>
+0085 <span class="comment">%     fprintf(fid,'IGOR\nWAVES/D/O sweep,sig,ref\nBEGIN\n');</span>
+0086 <span class="comment">% elseif gmSEQ.ctrN==1</span>
+0087 <span class="comment">%     fprintf(fid,'IGOR\nWAVES/D/O sweep,sig\nBEGIN\n');</span>
+0088 <span class="comment">% end</span>
+0089 temp=<span class="string">''</span>;
+0090 <span class="keyword">for</span> i=1:gmSEQ.ctrN
+0091     temp=[temp <span class="string">'%d '</span>];
+0092 <span class="keyword">end</span>
+0093 temp=[temp <span class="string">'%d\n'</span>];
+0094 fprintf(fid,temp,organized);
+0095 fprintf(fid, <span class="string">'\n'</span>);
+0096 <span class="comment">% if gmSEQ.ctrN==3</span>
+0097 <span class="comment">%     fprintf(fid, 'END\nX Duplicate/O sig, data; data=(sig-ref2)/(ref-ref2)\nX Display data vs sweep; ModifyGraph width=200, height=100\nX ModifyGraph rgb(data)=(0,65535,0)\nX Display sig vs sweep; AppendToGraph ref vs sweep; ModifyGraph width=200, height=100\nX ModifyGraph rgb(ref)=(0,0,65535);\n');</span>
+0098 <span class="comment">%     fprintf(fid, 'X AppendToGraph ref2 vs sweep;\n');</span>
+0099 <span class="comment">% elseif gmSEQ.ctrN==2</span>
+0100 <span class="comment">%     fprintf(fid, 'END\nX Duplicate/O sig, data; data=sig/ref\nX Display data vs sweep; ModifyGraph width=200, height=100\nX ModifyGraph rgb(data)=(0,65535,0)\nX Display sig vs sweep; AppendToGraph ref vs sweep; ModifyGraph width=200, height=100\nX ModifyGraph rgb(ref)=(0,0,65535);\n');</span>
+0101 <span class="comment">% else</span>
+0102 <span class="comment">%</span>
+0103 <span class="comment">%     fprintf(fid, 'END\nX Display sig vs sweep; ModifyGraph width=200, height=100\nX ModifyGraph rgb(ref)=(0,0,65535);\n');</span>
+0104 <span class="comment">% end</span>
+0105 
+0106 fclose(fid);
+0107 
+0108 handles.textFileName.String = file;
+0109 
+0110 <a name="_sub1" href="#_subfunctions" class="code">function outStr = comment(inStr)</a>
+0111 outStr=strcat(<span class="string">'X// '</span>,inStr,<span class="string">'\n'</span>);</pre></div>
+<hr><address>Generated on Tue 06-Aug-2019 11:02:24 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

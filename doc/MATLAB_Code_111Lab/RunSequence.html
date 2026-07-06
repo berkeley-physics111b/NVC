@@ -1,0 +1,296 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of RunSequence</title>
+  <meta name="keywords" content="RunSequence">
+  <meta name="description" content="">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../menu.html">Home</a> &gt;  <a href="menu.html">MATLAB_Code_111Lab</a> &gt; RunSequence.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../menu.html"><img alt="<" border="0" src="../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab&nbsp;<img alt=">" border="0" src="../right.png"></a></td></tr></table>-->
+
+<h1>RunSequence
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong></strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>function RunSequence(hObject, eventdata, handles) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment"></pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>	For documentation on any function used in the DAQmxFunctionPool (also</li><li><a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li><li><a href="ImageFunctionPool.html" class="code" title="function varargout = ImageFunctionPool(what,hObject, eventdata, handles,varargin)">ImageFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li><li><a href="InitializeData.html" class="code" title="function InitializeData(handles)">InitializeData</a>	</li><li><a href="KillAllTasks.html" class="code" title="function KillAllTasks">KillAllTasks</a>	</li><li><a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>	</li><li><a href="SequencePool.html" class="code" title="function varargout = SequencePool(varargin)">SequencePool</a>	</li><li><a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>	</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li></ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function TemporarySave(BackupFile)</a></li><li><a href="#_sub2" class="code">function [vec, NN, Freq] = MakeSweepVector</a></li><li><a href="#_sub3" class="code">function [sigDatum] = ProcessData(varargin)</a></li><li><a href="#_sub4" class="code">function refCounts = Track(what)</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function RunSequence(hObject, eventdata, handles)</a>
+0002 <span class="keyword">global</span> gmSEQ gSG tmax hCPS
+0003 
+0004 audioread(<span class="string">'WindowsNotify.wav'</span>);
+0005 BackupFile = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'BackupFile'</span>);
+0006 
+0007 <a href="InitializeData.html" class="code" title="function InitializeData(handles)">InitializeData</a>(handles);
+0008 <span class="comment">% gmSEQ.integrate=1;</span>
+0009 gmSEQ.integrate=str2double(get(handles.Passes,<span class="string">'String'</span>));
+0010 <span class="keyword">try</span>
+0011 disp(strcat(<span class="string">'Commencing '</span>,{<span class="string">' '</span>},string(gmSEQ.name), <span class="string">' sequence...'</span>))
+0012 drawnow;
+0013 
+0014 <span class="keyword">if</span> gSG.bfixedPow &amp;&amp; gSG.bfixedFreq
+0015     gmSEQ.refCounts=<a href="#_sub4" class="code" title="subfunction refCounts = Track(what)">Track</a>(<span class="string">'Init'</span>);
+0016     <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'SetMod'</span>);
+0017     <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'WritePow'</span>);
+0018     <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'WriteFreq'</span>);
+0019     gSG.bOn=1; <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'RFOnOff'</span>);
+0020     <a href="SequencePool.html" class="code" title="function varargout = SequencePool(varargin)">SequencePool</a>(string(gmSEQ.name));
+0021 
+0022     Nstartstop =  gmSEQ.ctrN * 2 * gmSEQ.N * gmSEQ.Passes;
+0023     evens = (1:Nstartstop/2)* 2;
+0024     odds = evens - 1;
+0025     runtime = Nstartstop / 2 * gmSEQ.period / gmSEQ.ctrN;
+0026     disp([<span class="string">'Runtime per sequence = '</span>, num2str(runtime)]);
+0027     [status, hCounter] = <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'SetStartStopCounter'</span>, Nstartstop);
+0028     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0029     <span class="keyword">for</span> i=1:gmSEQ.Average
+0030         gmSEQ.iAverage=i;
+0031         handles.biAverage.String=num2str(gmSEQ.iAverage);
+0032 <span class="comment">%         j=1; %Goes with AOM warmup</span>
+0033 <span class="comment">%         iwarmup=1;</span>
+0034         <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(<a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>(hCounter, 10 + runtime * 1.2));
+0035         vec = <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'ReadCounter'</span>, hCounter, Nstartstop, 10 + runtime * 1.2); <span class="comment">%Might not want to have infinite timeout</span>
+0036         vec = vec(evens) - vec(odds); <span class="comment">%Get difference in counts between start and stop pulses</span>
+0037         sigDatum = transpose(sum(reshape(vec, gmSEQ.ctrN, gmSEQ.N, gmSEQ.Passes), 3)./gmSEQ.Passes);
+0038 <span class="comment">%         [sigDatum] = ProcessData(vec);</span>
+0039         <span class="comment">%% changed this part to do the whole array at once</span>
+0040         <span class="keyword">if</span> i==1
+0041             gmSEQ.signal=sigDatum;
+0042         <span class="keyword">else</span>
+0043             gmSEQ.signal=((gmSEQ.signal*(i-1))+sigDatum)/i; <span class="comment">%Simple averaging</span>
+0044         <span class="keyword">end</span>
+0045         <span class="comment">% save a backup of the data here in case matlab crashes</span>
+0046         <a href="#_sub1" class="code" title="subfunction TemporarySave(BackupFile)">TemporarySave</a>(BackupFile);
+0047         <a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>(<span class="string">'Plot'</span>,hObject, eventdata, handles,0);
+0048         drawnow;
+0049         <span class="keyword">if</span> ~gmSEQ.bGo
+0050             <span class="keyword">break</span>
+0051         <span class="keyword">end</span>
+0052         <span class="keyword">if</span> gmSEQ.bTrack
+0053             <a href="#_sub4" class="code" title="subfunction refCounts = Track(what)">Track</a>(<span class="string">'Run'</span>);
+0054         <span class="keyword">end</span>
+0055         <span class="comment">%Took this part out since AOM warm up is not too critical here</span>
+0056 <span class="comment">%         if (gmSEQ.bWarmUpAOM &amp;&amp; iwarmup==2)||~gmSEQ.bWarmUpAOM||i~=1||j~=1</span>
+0057 <span class="comment">%             j=j+1;</span>
+0058 <span class="comment">%         elseif gmSEQ.bWarmUpAOM</span>
+0059 <span class="comment">%             iwarmup=iwarmup+1;</span>
+0060 <span class="comment">%         end</span>
+0061         <span class="keyword">if</span> ~gmSEQ.bGo || ~gmSEQ.bGoAfterAvg
+0062             <span class="keyword">break</span>
+0063         <span class="keyword">end</span>
+0064     <span class="keyword">end</span>
+0065     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hCounter);
+0066 
+0067 <span class="keyword">elseif</span> gSG.bfixedPow &amp;&amp; ~gSG.bfixedFreq <span class="comment">%Chow: CWESR %%Yao: ODMR or ODMR Dark</span>
+0068     gmSEQ.refCounts=<a href="#_sub4" class="code" title="subfunction refCounts = Track(what)">Track</a>(<span class="string">'Init'</span>);
+0069     gSG.bOn=1; <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'RFOnOff'</span>);
+0070     <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'WritePow'</span>);
+0071     
+0072     <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'SetMod'</span>);
+0073     <a href="SequencePool.html" class="code" title="function varargout = SequencePool(varargin)">SequencePool</a>(string(gmSEQ.name));
+0074     gmSEQ.SweepParam=gmSEQ.SweepParam*1e9; <span class="comment">%This is GHz</span>
+0075     
+0076     Nstartstop = gmSEQ.ctrN * 2 * gmSEQ.Passes; <span class="comment">% what is this?? TA</span>
+0077     evens = (1:Nstartstop/2)* 2;
+0078     odds = evens - 1;
+0079     runtime = gmSEQ.Passes * gmSEQ.period;
+0080     disp([<span class="string">'Runtime per point = '</span>, num2str(runtime)]);
+0081     [status, hCounter] = <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'SetStartStopCounter'</span>, Nstartstop);
+0082     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);    
+0083 
+0084     gmSEQ.refCounts=<a href="#_sub4" class="code" title="subfunction refCounts = Track(what)">Track</a>(<span class="string">'Run'</span>);
+0085     
+0086     <span class="keyword">for</span> i=1:gmSEQ.Average
+0087         gmSEQ.iAverage=i;
+0088         handles.biAverage.String=num2str(gmSEQ.iAverage);
+0089         j=1;
+0090 <span class="comment">%         iwarmup=1;</span>
+0091         <span class="keyword">while</span> j&lt;=gmSEQ.NSweepParam
+0092             gmSEQ.iSweep=j;
+0093             gSG.Freq=gmSEQ.SweepParam(j);
+0094             <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'WriteFreq'</span>);
+0095             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(<a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>(hCounter, 10 + runtime * 1.2));
+0096             vec = <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'ReadCounter'</span>, hCounter, Nstartstop, 10 + runtime * 1.2);
+0097             vec = vec(evens) - vec(odds);
+0098             vec = reshape(vec, gmSEQ.ctrN, gmSEQ.Passes);
+0099             [sigDatum] = mean(vec, 2);
+0100             <span class="keyword">if</span> i==1
+0101                 gmSEQ.signal(j, 1:gmSEQ.ctrN)=sigDatum(1:gmSEQ.ctrN);
+0102             <span class="keyword">else</span>
+0103                 gmSEQ.signal(j, 1:gmSEQ.ctrN)=(gmSEQ.signal(j, 1:gmSEQ.ctrN)*(i-1)+transpose(sigDatum(1:gmSEQ.ctrN)))/i;
+0104             <span class="keyword">end</span>
+0105             <span class="comment">% save a backup of the data here in case matlab crashes</span>
+0106             <a href="#_sub1" class="code" title="subfunction TemporarySave(BackupFile)">TemporarySave</a>(BackupFile);
+0107             drawnow;
+0108             <span class="keyword">if</span> ~gmSEQ.bGo
+0109                 <span class="keyword">break</span>
+0110             <span class="keyword">end</span>
+0111             j = j + 1;
+0112 <span class="comment">%             if (gmSEQ.bWarmUpAOM &amp;&amp; iwarmup==2)||~gmSEQ.bWarmUpAOM||i~=1||j~=1</span>
+0113 <span class="comment">%                 j=j+1;</span>
+0114 <span class="comment">%             elseif gmSEQ.bWarmUpAOM</span>
+0115 <span class="comment">%                 iwarmup=iwarmup+1;</span>
+0116 <span class="comment">%             end</span>
+0117             <span class="keyword">if</span> gmSEQ.bTrack
+0118                 <a href="#_sub4" class="code" title="subfunction refCounts = Track(what)">Track</a>(<span class="string">'Run'</span>);
+0119             <span class="keyword">end</span>
+0120           <span class="keyword">end</span>
+0121         <a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>(<span class="string">'Plot'</span>,hObject, eventdata, handles,0);
+0122         <span class="keyword">if</span> ~gmSEQ.bGo || ~gmSEQ.bGoAfterAvg
+0123             <span class="keyword">break</span>
+0124         <span class="keyword">end</span>
+0125     <span class="keyword">end</span>
+0126     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(<a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hCounter));
+0127 <span class="keyword">end</span>
+0128 
+0129 gSG.bOn=0; <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'RFOnOff'</span>);
+0130 gmSEQ.bGo=0;
+0131 disp(<span class="string">'Experiment completed!'</span>)
+0132 <span class="comment">%sound(y,Fs);</span>
+0133 <span class="keyword">catch</span> ME
+0134     <a href="KillAllTasks.html" class="code" title="function KillAllTasks">KillAllTasks</a>;
+0135     gSG.bOn=0; <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'RFOnOff'</span>);
+0136     rethrow(ME);
+0137 <span class="keyword">end</span>
+0138     
+0139 <a name="_sub1" href="#_subfunctions" class="code">function TemporarySave(BackupFile)</a>
+0140 <span class="keyword">global</span> gSG gmSEQ
+0141 
+0142 <span class="comment">% convert relevant globals to a bigger structure</span>
+0143 BackupExp.gmSEQ=gmSEQ;
+0144 BackupExp.gSG=gSG;
+0145 <span class="comment">%save the data in matlab binary format</span>
+0146 save(BackupFile,<span class="string">'BackupExp'</span>);
+0147     
+0148 <a name="_sub2" href="#_subfunctions" class="code">function [vec, NN, Freq] = MakeSweepVector</a>
+0149 <span class="keyword">global</span> gSG gmSEQ
+0150 
+0151 <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'SPCM'</span>)
+0152     vecA=-1:(2/(gmSEQ.NSweepParam-1)):1;
+0153     vec=[vecA fliplr(vecA)];
+0154     vec=repmat(vec,1,ceil(gSG.sweepRate*gmSEQ.misc/2));
+0155     vec=[vec(1) vec];
+0156     <span class="comment">% Frequency of the timing is set such that analog output sweeps through</span>
+0157     <span class="comment">% the range [-1 1] (one direction only) once every 1/sweepRate.</span>
+0158     Freq=gmSEQ.NSweepParam*gSG.sweepRate;
+0159 <span class="keyword">else</span> <span class="comment">% APD</span>
+0160     repeats=floor(500000/(gmSEQ.NSweepParam*gSG.sweepRate)); <span class="comment">% 500 kHz the max analog input freq.</span>
+0161     vecA=-1:(2/(gmSEQ.NSweepParam-1)):1;
+0162     vecB=repmat(vecA,repeats,1);
+0163     vecB=reshape(vecB,[1,length(vecA)*repeats]);
+0164     vec=[vecB fliplr(vecB)];
+0165     vec=repmat(vec,1,ceil(gSG.sweepRate*gmSEQ.misc/2));
+0166     Freq=repeats*gmSEQ.NSweepParam*gSG.sweepRate;
+0167 <span class="keyword">end</span>
+0168 NN=length(vec);
+0169 
+0170 <a name="_sub3" href="#_subfunctions" class="code">function [sigDatum] = ProcessData(varargin)</a>
+0171 <span class="keyword">global</span> gmSEQ gSG
+0172 <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'SPCM'</span>)
+0173     AA=diff(varargin{1});
+0174 <span class="keyword">else</span>
+0175     AA=varargin{1};
+0176 <span class="keyword">end</span>
+0177 
+0178 <span class="keyword">if</span> isfield(gmSEQ,<span class="string">'bLiO'</span>) <span class="comment">% ESR</span>
+0179     <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'APD'</span>)
+0180         NN=length(AA);
+0181         repeats=floor(500000/(gmSEQ.NSweepParam*gSG.sweepRate));
+0182         AA=reshape(AA,[repeats NN/repeats]);
+0183         AA=mean(AA);
+0184     <span class="keyword">end</span>
+0185     sigDatum=zeros(1,gmSEQ.NSweepParam);
+0186     samps=gmSEQ.misc*gSG.sweepRate;
+0187     AA=reshape(AA,[gmSEQ.NSweepParam samps]);
+0188     AA(:,2:2:(samps))=flipud(AA(:,2:2:(samps)));
+0189     <span class="keyword">for</span> i=1:gmSEQ.NSweepParam
+0190         sigDatum(i)=sum(AA(i,:))/(samps);
+0191     <span class="keyword">end</span>
+0192 <span class="keyword">else</span>
+0193     sigDatum=NaN(1:gmSEQ.ctrN);
+0194     <span class="keyword">for</span> i=1:(gmSEQ.ctrN)
+0195         sigDatum(i)=sum(AA(i:gmSEQ.ctrN:end));
+0196     <span class="keyword">end</span>
+0197 <span class="keyword">end</span>
+0198 
+0199 <a name="_sub4" href="#_subfunctions" class="code">function refCounts = Track(what)</a>
+0200 <span class="keyword">global</span> gmSEQ gSG gScan
+0201 <span class="keyword">if</span> gmSEQ.bTrack || strcmp(what,<span class="string">'CheckBadSignal'</span>)
+0202      <span class="comment">% get the handle of Gui1</span>
+0203      h = findobj(<span class="string">'Tag'</span>,<span class="string">'ImageNVCGUI'</span>);
+0204 
+0205      <span class="comment">% if exists (not empty)</span>
+0206      <span class="keyword">if</span> ~isempty(h)
+0207         <span class="comment">% get handles and other user-defined data associated to Gui1</span>
+0208         handles_ImageNVC = guidata(h);
+0209      <span class="keyword">end</span>
+0210 
+0211 <span class="comment">%     Leave laser at whatever duty cycle for tracking</span>
+0212 <span class="comment">%     PBFunctionPool('PBON',2^SequencePool('PBDictionary','AOM'));</span>
+0213     currentCounts = <a href="ImageFunctionPool.html" class="code" title="function varargout = ImageFunctionPool(what,hObject, eventdata, handles,varargin)">ImageFunctionPool</a>(<span class="string">'RunCPSOnce'</span>,0, 0, handles_ImageNVC);
+0214 <span class="comment">%     if ~isfield(gmSEQ,'bLiO')</span>
+0215 <span class="comment">%         ExperimentFunctionPool('PBOFF',0, 0, handles_ImageNVC);</span>
+0216 <span class="comment">%     end</span>
+0217 <span class="keyword">else</span>
+0218     refCounts=0;
+0219     <span class="keyword">return</span>
+0220 <span class="keyword">end</span>
+0221 <span class="keyword">switch</span> what
+0222     <span class="keyword">case</span> {<span class="string">'Init'</span>,<span class="string">'CheckBadSignal'</span>}
+0223         refCounts=currentCounts;
+0224         gmSEQ.trackCoords=[];
+0225         <span class="keyword">return</span>
+0226     <span class="keyword">case</span> <span class="string">'Run'</span>
+0227         <span class="keyword">if</span> currentCounts&lt;.9*gmSEQ.refCounts
+0228             <span class="keyword">for</span> i=1:2
+0229                 currentCounts = <a href="ImageFunctionPool.html" class="code" title="function varargout = ImageFunctionPool(what,hObject, eventdata, handles,varargin)">ImageFunctionPool</a>(<span class="string">'NewTrackFast'</span>,0, 0, handles_ImageNVC);
+0230                 drawnow;
+0231                 <span class="keyword">if</span> gmSEQ.bGo==0
+0232                     refCounts=currentCounts;
+0233                     <span class="keyword">return</span>
+0234                 <span class="keyword">end</span>
+0235             <span class="keyword">end</span>
+0236             <span class="keyword">if</span> currentCounts&lt;.6*gmSEQ.refCounts
+0237                 <a href="KillAllTasks.html" class="code" title="function KillAllTasks">KillAllTasks</a>;
+0238                 gSG.bOn=0; <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'RFOnOff'</span>);
+0239                 gmSEQ.bGo=0;
+0240                 error(<span class="string">'Tracking failed! Aborting...'</span>)
+0241             <span class="keyword">end</span>
+0242             refCounts=currentCounts;
+0243         <span class="keyword">else</span>
+0244             refCounts=gmSEQ.refCounts;
+0245             gmSEQ.trackCoords=[gmSEQ.trackCoords; gScan.FixVx gScan.FixVy gScan.FixVz];
+0246         <span class="keyword">end</span>
+0247 <span class="keyword">end</span></pre></div>
+<hr><address>Generated on Tue 06-Aug-2019 11:02:24 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

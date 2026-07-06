@@ -1,0 +1,470 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of ExperimentFunctionPool</title>
+  <meta name="keywords" content="ExperimentFunctionPool">
+  <meta name="description" content="%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../menu.html">Home</a> &gt;  <a href="menu.html">MATLAB_Code_111Lab</a> &gt; ExperimentFunctionPool.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../menu.html"><img alt="<" border="0" src="../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab&nbsp;<img alt=">" border="0" src="../right.png"></a></td></tr></table>-->
+
+<h1>ExperimentFunctionPool
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% Written by Jeronimo Maze, July 2007 %%%%%%%%%%%%%%%%%%
+%%%%%%%%% Harvard University, Cambridge, USA  %%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>	Control script for custom FPGA Pulse Generator.</li><li><a href="DrawSequence.html" class="code" title="function DrawSequence(SEQ, hObject, eventdata, ax)">DrawSequence</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li><li><a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li><li><a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>	</li><li><a href="RunSequence.html" class="code" title="function RunSequence(hObject, eventdata, handles)">RunSequence</a>	</li><li><a href="SaveIgorText.html" class="code" title="function SaveIgorText(handles)">SaveIgorText</a>	</li><li><a href="SequencePool.html" class="code" title="function varargout = SequencePool(varargin)">SequencePool</a>	</li><li><a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/LoadNIDAQmx.html" class="code" title="function LoadNIDAQmx">LoadNIDAQmx</a>	</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li><li><a href="Experiment_PB_DAQ.html" class="code" title="function varargout = Experiment_PB_DAQ(varargin)">Experiment_PB_DAQ</a>	EXPERIMENT_PB_DAQ MATLAB code file for Experiment_PB_DAQ.fig</li><li><a href="RunSequence.html" class="code" title="function RunSequence(hObject, eventdata, handles)">RunSequence</a>	</li></ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function PBON(hObject, eventdata, handles)</a></li><li><a href="#_sub2" class="code">function Initialize(hObject, eventdata, handles)</a></li><li><a href="#_sub3" class="code">function varargout = LoadSEQ(hObject, eventdata, handles,ax)</a></li><li><a href="#_sub4" class="code">function LoadUserInputs(hObject,eventdata,handles)</a></li><li><a href="#_sub5" class="code">function SaveData(handles)</a></li><li><a href="#_sub6" class="code">function status = PrepC10(seq)</a></li><li><a href="#_sub7" class="code">function RunFirstPoint(hObject, eventdata, handles)</a></li><li><a href="#_sub8" class="code">function PlotRaw(hObject,eventdata,handles,ext)</a></li><li><a href="#_sub9" class="code">function PlotData(hObject,eventdata,handles,ext)</a></li><li><a href="#_sub10" class="code">function data=Normalize</a></li><li><a href="#_sub11" class="code">function [ScaleT, ScaleStr, Color] = ScalePlot</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)</a>
+0002 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0003 <span class="comment">%%%%%%%%%% Written by Jeronimo Maze, July 2007 %%%%%%%%%%%%%%%%%%</span>
+0004 <span class="comment">%%%%%%%%%% Harvard University, Cambridge, USA  %%%%%%%%%%%%%%%%%%</span>
+0005 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0006 
+0007 <span class="keyword">switch</span> what
+0008     <span class="keyword">case</span> <span class="string">'PBON'</span>
+0009         <a href="#_sub1" class="code" title="subfunction PBON(hObject, eventdata, handles)">PBON</a>(hObject, eventdata, handles);
+0010     <span class="keyword">case</span> <span class="string">'PBOFF'</span>
+0011         <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'CWChannels'</span>, 0);
+0012     <span class="keyword">case</span> <span class="string">'Initialize'</span>
+0013         <a href="#_sub2" class="code" title="subfunction Initialize(hObject, eventdata, handles)">Initialize</a>(hObject, eventdata, handles);
+0014     <span class="keyword">case</span> <span class="string">'LoadSEQ'</span>
+0015         <a href="#_sub3" class="code" title="subfunction varargout = LoadSEQ(hObject, eventdata, handles,ax)">LoadSEQ</a>(hObject, eventdata, handles,misc);
+0016     <span class="keyword">case</span> <span class="string">'Run'</span>
+0017         <a href="#_sub4" class="code" title="subfunction LoadUserInputs(hObject,eventdata,handles)">LoadUserInputs</a>(hObject,eventdata,handles);
+0018         <a href="#_sub7" class="code" title="subfunction RunFirstPoint(hObject, eventdata, handles)">RunFirstPoint</a>(hObject, eventdata, handles);
+0019     <span class="keyword">case</span> <span class="string">'SaveData'</span>
+0020         <a href="SaveIgorText.html" class="code" title="function SaveIgorText(handles)">SaveIgorText</a>(handles); <span class="comment">%In separate file</span>
+0021     <span class="keyword">case</span> <span class="string">'Plot'</span>
+0022         <a href="#_sub8" class="code" title="subfunction PlotRaw(hObject,eventdata,handles,ext) ">PlotRaw</a>(hObject,eventdata,handles,misc);
+0023         <a href="#_sub9" class="code" title="subfunction PlotData(hObject,eventdata,handles,ext) ">PlotData</a>(hObject,eventdata,handles,misc);
+0024     <span class="keyword">case</span> <span class="string">'Normalize'</span>
+0025         varargout{1}=<a href="#_sub10" class="code" title="subfunction data=Normalize">Normalize</a>();
+0026     <span class="keyword">case</span> <span class="string">'PlotRaw'</span>
+0027         <a href="#_sub8" class="code" title="subfunction PlotRaw(hObject,eventdata,handles,ext) ">PlotRaw</a>(hObject,eventdata,handles,misc);
+0028     <span class="keyword">case</span> <span class="string">'PlotData'</span>
+0029         <a href="#_sub9" class="code" title="subfunction PlotData(hObject,eventdata,handles,ext) ">PlotData</a>(hObject,eventdata,handles,misc);
+0030     <span class="keyword">case</span> <span class="string">'RunFirstPoint'</span>
+0031         seq = <a href="#_sub3" class="code" title="subfunction varargout = LoadSEQ(hObject, eventdata, handles,ax)">LoadSEQ</a>(hObject, eventdata, handles,handles.axes1);
+0032         status = <a href="#_sub6" class="code" title="subfunction status = PrepC10(seq)">PrepC10</a>(seq);
+0033         <span class="keyword">if</span> (status ~= 0)
+0034             disp(<span class="string">'FPGA not loaded properly!'</span>);
+0035         <span class="keyword">else</span> 
+0036             disp(<span class="string">'FPGA done loading. Verify on scope'</span>)
+0037         <span class="keyword">end</span>
+0038     <span class="keyword">case</span> <span class="string">'LoadUserInputs'</span>
+0039         <a href="#_sub4" class="code" title="subfunction LoadUserInputs(hObject,eventdata,handles)">LoadUserInputs</a>(hObject,eventdata,handles);
+0040     <span class="keyword">otherwise</span>
+0041         disp(<span class="string">'No Matches found in Pool Function'</span>);
+0042 <span class="keyword">end</span>
+0043 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0044 <a name="_sub1" href="#_subfunctions" class="code">function PBON(hObject, eventdata, handles)</a>
+0045 
+0046 LioPB.PBN(1) = 0;
+0047 LioPB.OnOff(1) = (get(handles.LioPB0,<span class="string">'Value'</span>));
+0048 
+0049 LioPB.PBN(2) = 1;
+0050 LioPB.OnOff(2) = (get(handles.LioPB1,<span class="string">'Value'</span>));
+0051 
+0052 LioPB.PBN(3) = 2;
+0053 LioPB.OnOff(3) = (get(handles.LioPB2,<span class="string">'Value'</span>));
+0054 
+0055 LioPB.PBN(4) = 3;
+0056 LioPB.OnOff(4) = (get(handles.LioPB3,<span class="string">'Value'</span>));
+0057 
+0058 LioPB.PBN(5) = 4;
+0059 LioPB.OnOff(5) = (get(handles.LioPB4,<span class="string">'Value'</span>));
+0060 
+0061 LioPB.PBN(6) = 5;
+0062 LioPB.OnOff(6) = (get(handles.LioPB5,<span class="string">'Value'</span>));
+0063 
+0064 LioPB.PBN(7) = 6;
+0065 LioPB.OnOff(7) = (get(handles.LioPB6,<span class="string">'Value'</span>));
+0066 
+0067 LioPB.PBN(8) = 7;
+0068 LioPB.OnOff(8) = (get(handles.LioPB7,<span class="string">'Value'</span>));
+0069 
+0070 <span class="comment">%Binary number</span>
+0071 OutPuts = 0;
+0072 <span class="keyword">for</span> ipbn = 1:8
+0073     OutPuts = OutPuts + LioPB.OnOff(ipbn)*2^(LioPB.PBN(ipbn));
+0074 <span class="keyword">end</span>
+0075 
+0076 <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'CWChannels'</span>, uint8(OutPuts))
+0077 <span class="comment">%Jero 2008-07-10, changed by M Chow 6/6/19</span>
+0078 
+0079 <a name="_sub2" href="#_subfunctions" class="code">function Initialize(hObject, eventdata, handles)</a>
+0080 a = instrfind;
+0081 delete(a);
+0082 <span class="keyword">global</span> gmSEQ 
+0083 StrL = <a href="SequencePool.html" class="code" title="function varargout = SequencePool(varargin)">SequencePool</a>(<span class="string">'PopulateSeq'</span>);
+0084 set(handles.sequence,<span class="string">'String'</span>,StrL);
+0085 clear StrL;
+0086 
+0087 set(handles.axes1,<span class="string">'FontSize'</span>,8);
+0088 set(handles.axes2,<span class="string">'FontSize'</span>,8);
+0089 set(handles.axes3,<span class="string">'FontSize'</span>,8);
+0090 
+0091 gmSEQ.bGo=0;
+0092 
+0093 <span class="comment">% load NI-DAQ MX DLL</span>
+0094 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/LoadNIDAQmx.html" class="code" title="function LoadNIDAQmx">LoadNIDAQmx</a>;
+0095 <span class="comment">% load SRS SG384 DLL</span>
+0096 <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'Init'</span>,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'SG com'</span>));
+0097 gmSEQ.meas=<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'meas'</span>);
+0098 
+0099 <a name="_sub3" href="#_subfunctions" class="code">function varargout = LoadSEQ(hObject, eventdata, handles,ax)</a>
+0100 <span class="keyword">global</span> gmSEQ
+0101 <a href="#_sub4" class="code" title="subfunction LoadUserInputs(hObject,eventdata,handles)">LoadUserInputs</a>(hObject,eventdata,handles);
+0102 disp(<span class="string">'Loading Inputs: Done'</span>);
+0103 [varargout{1}] = <a href="SequencePool.html" class="code" title="function varargout = SequencePool(varargin)">SequencePool</a>(string(gmSEQ.name));
+0104 <a href="DrawSequence.html" class="code" title="function DrawSequence(SEQ, hObject, eventdata, ax)">DrawSequence</a>(gmSEQ, hObject, eventdata, ax);
+0105 disp(<span class="string">'Drawing Sequence: Done'</span>);
+0106 
+0107 
+0108 <a name="_sub4" href="#_subfunctions" class="code">function LoadUserInputs(hObject,eventdata,handles)</a>
+0109 <span class="keyword">global</span> gmSEQ gSG
+0110 str=get(handles.sequence, <span class="string">'String'</span>);
+0111 val=get(handles.sequence, <span class="string">'Value'</span>);
+0112 gmSEQ.name= str(val);
+0113 gmSEQ.From= str2double(get(handles.FROM1, <span class="string">'String'</span>));
+0114 gmSEQ.To= str2double(get(handles.TO1, <span class="string">'String'</span>));
+0115 gmSEQ.N= str2double(get(handles.SweepNPoints, <span class="string">'String'</span>));
+0116 gmSEQ.pi= str2double(get(handles.pi, <span class="string">'String'</span>));
+0117 gmSEQ.pidark=str2double(get(handles.pidark, <span class="string">'String'</span>));
+0118 gmSEQ.readout= str2double(get(handles.readout, <span class="string">'String'</span>));
+0119 gmSEQ.integrate= str2double(get(handles.integrate, <span class="string">'String'</span>)); <span class="comment">%Changed this from misc... ~MChow</span>
+0120 <span class="comment">%%%%% MChow added these buttons</span>
+0121 gmSEQ.Passes = str2double(get(handles.Passes, <span class="string">'String'</span>));
+0122 gmSEQ.CtrGateDur=str2double(get(handles.CtrGateDur,<span class="string">'String'</span>));
+0123 gmSEQ.AOMCounterDelay=str2double(get(handles.AOMCounterDelay,<span class="string">'String'</span>));
+0124 gmSEQ.PumpT=str2double(get(handles.PumpT,<span class="string">'String'</span>));
+0125 gmSEQ.MWSwitchDelay=str2double(get(handles.MWSwitchDelay,<span class="string">'String'</span>));
+0126 <span class="comment">%%%%%</span>
+0127 gmSEQ.bWarmUpAOM=get(handles.bWarmUpAOM,<span class="string">'Value'</span>);
+0128 gmSEQ.bTrack=get(handles.bTrack,<span class="string">'Value'</span>);
+0129 gmSEQ.bFixDuty=get(handles.bFixDuty,<span class="string">'Value'</span>);
+0130 gSG.Pow = str2double(get(handles.fixPow, <span class="string">'String'</span>));
+0131 gSG.VDark = str2double(get(handles.fixVDark, <span class="string">'String'</span>));
+0132 gSG.Freq = str2double(get(handles.fixFreq, <span class="string">'String'</span>))*1e9;
+0133 gSG.FreqDark = str2double(get(handles.fixFreqDark, <span class="string">'String'</span>))*1e6;
+0134 <span class="comment">%disp('Loading Inputs: Done');</span>
+0135 
+0136 <span class="comment">%</span>
+0137 <span class="comment">% function PlotExtRaw(hObject,eventdata,handles)</span>
+0138 <span class="comment">% global gmSEQ ScaleT ScaleStr</span>
+0139 <span class="comment">% figure;</span>
+0140 <span class="comment">%</span>
+0141 <span class="comment">%</span>
+0142 <span class="comment">% % set(cla,'FontSize',8);        %todo: figure out how to make this work...</span>
+0143 <span class="comment">% plot(single(gmSEQ.SweepParam).*ScaleT,single(gmSEQ.reference),'-b','LineStyle','--')</span>
+0144 <span class="comment">%</span>
+0145 <span class="comment">% hold('on')</span>
+0146 <span class="comment">%</span>
+0147 <span class="comment">% plot(single(gmSEQ.SweepParam).*ScaleT,single(gmSEQ.signal),'-r')</span>
+0148 <span class="comment">% if gmSEQ.ctrN==3</span>
+0149 <span class="comment">%     hold('on')</span>
+0150 <span class="comment">%     plot(single(gmSEQ.SweepParam)*ScaleT,single(gmSEQ.reference2),'-m','LineStyle','--')</span>
+0151 <span class="comment">% end</span>
+0152 <span class="comment">% ylabel('Fluorescence counts');</span>
+0153 <span class="comment">%  xlabel(ScaleStr);</span>
+0154 <span class="comment">% hold('off')</span>
+0155 
+0156 <span class="comment">%</span>
+0157 <span class="comment">%</span>
+0158 <span class="comment">% function PlotExt(hObject,eventdata,handles)</span>
+0159 <span class="comment">% global gmSEQ ScaleT ScaleStr</span>
+0160 <span class="comment">% figure;</span>
+0161 <span class="comment">% if gmSEQ.ctrN==3</span>
+0162 <span class="comment">%     data=(gmSEQ.signal(~isnan(gmSEQ.signal))-gmSEQ.reference2(~isnan(gmSEQ.reference2)))./(gmSEQ.reference(~isnan(gmSEQ.reference))-gmSEQ.reference2(~isnan(gmSEQ.reference2)));</span>
+0163 <span class="comment">% else</span>
+0164 <span class="comment">%     data=gmSEQ.signal(~isnan(gmSEQ.signal))./gmSEQ.reference(~isnan(gmSEQ.reference));</span>
+0165 <span class="comment">% end</span>
+0166 <span class="comment">%</span>
+0167 <span class="comment">% plot(gmSEQ.SweepParam(1:length(data)).*ScaleT,data,'-g')</span>
+0168 <span class="comment">% ylabel('Fluorescence contrast');</span>
+0169 <span class="comment">% xlabel(ScaleStr);</span>
+0170 <span class="comment">% xlim([gmSEQ.SweepParam(1)*ScaleT gmSEQ.SweepParam(gmSEQ.NSweepParam)*ScaleT]);</span>
+0171  
+0172 <a name="_sub5" href="#_subfunctions" class="code">function SaveData(handles)</a>
+0173 <span class="keyword">global</span> gSaveData gmSEQ  gSG
+0174 <span class="comment">%global gScan</span>
+0175 now = clock;
+0176 date = [num2str(now(1)),<span class="string">'-'</span>,num2str(now(2)),<span class="string">'-'</span>,num2str(round(now(3)))];
+0177 fullPath=fullfile(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Data'</span>),date,<span class="string">'\'</span>);
+0178 <span class="keyword">if</span> ~exist(fullPath,<span class="string">'dir'</span>)
+0179     mkdir(fullPath);
+0180 <span class="keyword">end</span>
+0181 gSaveData.path = fullPath;
+0182 
+0183 
+0184 gSaveData.file = [<span class="string">'_'</span> date <span class="string">'.txt'</span>];
+0185 name=regexprep(gmSEQ.name,<span class="string">'\W'</span>,<span class="string">''</span>); <span class="comment">% rewrite the sequence name without spaces/weird characters</span>
+0186 <span class="comment">%File name and prompt</span>
+0187 B=fullfile(gSaveData.path, strcat(name, gSaveData.file));
+0188 file = strcat(name, gSaveData.file);
+0189 
+0190 <span class="comment">%Prevent overwriting</span>
+0191 mfile = strrep(B,<span class="string">'.txt'</span>,<span class="string">'*'</span>);
+0192 mfilename = strrep(gSaveData.file,<span class="string">'.txt'</span>,<span class="string">''</span>);
+0193 
+0194 A = ls(char(mfile));
+0195 ImgN = 0;
+0196 <span class="keyword">for</span> f = 1:size(A,1)
+0197     sImgN = sscanf(A(f,:),strcat(name, string(mfilename), <span class="string">'_%d.txt'</span>));
+0198     <span class="keyword">if</span> ~isempty(sImgN)
+0199         <span class="keyword">if</span> sImgN &gt; ImgN
+0200             ImgN = sImgN;
+0201         <span class="keyword">end</span>
+0202     <span class="keyword">end</span>
+0203 <span class="keyword">end</span>
+0204 ImgN = ImgN + 1;
+0205 file = strrep(file,<span class="string">'.txt'</span>,sprintf(<span class="string">'_%03d.txt'</span>,ImgN));
+0206 final= fullfile(gSaveData.path, file);
+0207 <span class="comment">%Save File as Data</span>
+0208 fnSEQ=fieldnames(gmSEQ);
+0209 fnSG=fieldnames(gSG);
+0210 
+0211 fid = fopen(string(final),<span class="string">'wt'</span>);
+0212 fprintf(fid,<span class="string">'Sweep vector\n'</span>);
+0213 fprintf(fid,<span class="string">'%d\t'</span>,gmSEQ.SweepParam);
+0214 fprintf(fid, <span class="string">'\n'</span>);
+0215 fprintf(fid, <span class="string">'\n'</span>);
+0216 
+0217 fprintf(fid,<span class="string">'Signal vector\n'</span>);
+0218 fprintf(fid,<span class="string">'%d\t'</span>,gmSEQ.signal);
+0219 fprintf(fid, <span class="string">'\n'</span>);
+0220 fprintf(fid, <span class="string">'\n'</span>);
+0221 
+0222 fprintf(fid,<span class="string">'Reference vector\n'</span>);
+0223 fprintf(fid,<span class="string">'%d\t'</span>,gmSEQ.reference);
+0224 fprintf(fid, <span class="string">'\n'</span>);
+0225 fprintf(fid, <span class="string">'\n'</span>);
+0226 
+0227 <span class="comment">%fprintf(fid, 'Galvo Position: Vx = %.4f Vy = %.4f Vz = %.4f\n',[gScan.FixVx gScan.FixVy gScan.FixVz]);</span>
+0228 
+0229 fprintf(fid,<span class="string">'SEQUENCE PARAMETERS'</span>);
+0230 fprintf(fid, <span class="string">'\n'</span>); 
+0231 fprintf(fid, <span class="string">'\n'</span>); 
+0232 
+0233 <span class="keyword">for</span> i=1:length(fnSEQ)
+0234     st=fnSEQ(i);
+0235     <span class="keyword">if</span> ~strcmp(st,<span class="string">'CHN'</span>) &amp;&amp;~strcmp(st,<span class="string">'SweepParam'</span>)&amp;&amp;~strcmp(st,<span class="string">'reference'</span>)&amp;&amp;~strcmp(st,<span class="string">'signal'</span>)
+0236         fprintf(fid,string(st));
+0237         fprintf(fid, <span class="string">'\n'</span>);      
+0238         fprintf(fid,string(gmSEQ.(char(st))));
+0239         fprintf(fid, <span class="string">'\n'</span>);        
+0240         fprintf(fid, <span class="string">'\n'</span>); 
+0241     <span class="keyword">end</span>
+0242 <span class="keyword">end</span>
+0243 
+0244 fprintf(fid,<span class="string">'SIGNAL GENERATOR PARAMETERS'</span>);
+0245 fprintf(fid, <span class="string">'\n'</span>); 
+0246 fprintf(fid, <span class="string">'\n'</span>); 
+0247 
+0248 <span class="keyword">for</span> i=1:length(fnSG)
+0249     st=fnSG(i);
+0250     <span class="keyword">if</span> ~strcmp(st,<span class="string">'serial'</span>)&amp;&amp;~strcmp(st,<span class="string">'qErr'</span>)
+0251         fprintf(fid,string(st));
+0252         fprintf(fid, <span class="string">'\n'</span>);      
+0253         fprintf(fid,string(gSG.(char(st))));
+0254         fprintf(fid, <span class="string">'\n'</span>);        
+0255         fprintf(fid, <span class="string">'\n'</span>); 
+0256     <span class="keyword">end</span>
+0257 <span class="keyword">end</span>
+0258 
+0259 fclose(fid);
+0260 
+0261 handles.textFileName.String = file;
+0262 
+0263 <a name="_sub6" href="#_subfunctions" class="code">function status = PrepC10(seq)</a>
+0264 <span class="keyword">global</span> FPGA_fail; <span class="comment">% Comment when done testing</span>
+0265 
+0266     status = <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'LoadSequence'</span>, seq);
+0267     attemptsleft = 2;
+0268     <span class="keyword">while</span> (status &lt; 0 &amp;&amp; attemptsleft &gt; 0)
+0269         disp([<span class="string">'Load FPGA failed! Attempts left:'</span>, num2str(attemptsleft)]);
+0270         <span class="comment">%%%%% FPGA Testing only - Remove when done</span>
+0271             FPGA_fail = FPGA_fail + 1; 
+0272         <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0273         attemptsleft = attemptsleft - 1;
+0274         status = <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'LoadSequence'</span>, seq);
+0275     <span class="keyword">end</span>
+0276 
+0277 <a name="_sub7" href="#_subfunctions" class="code">function RunFirstPoint(hObject, eventdata, handles)</a>
+0278 <span class="keyword">global</span> gSG gmSEQ
+0279 gmSEQ.bGo=1;
+0280 <span class="comment">% SignalGeneratorFunctionPool('SetIQ'); %We don't have IQ ports at the</span>
+0281 <span class="comment">% moment</span>
+0282 <span class="keyword">if</span> isfield(gmSEQ,<span class="string">'bLiO'</span>)   
+0283 <span class="comment">%     PBFunctionPool('PBON',2^SequencePool('PBDictionary','AOM'));</span>
+0284     <a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>(<span class="string">'CWChannels'</span>,2^SequencePool(<span class="string">'PBDictionary'</span>,<span class="string">'AOM'</span>));
+0285     <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'WritePow'</span>);
+0286     gSG.bOn=1; <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'RFOnOff'</span>);
+0287     gSG.Freq=gmSEQ.m;
+0288     <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'WriteFreq'</span>);
+0289     <span class="keyword">while</span> gmSEQ.bGo
+0290         pause(.1);
+0291         drawnow;
+0292     <span class="keyword">end</span>
+0293 <span class="keyword">else</span>
+0294     <span class="comment">%if gSG.bfixedPow &amp;&amp; gSG.bfixedFreq</span>
+0295     <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'WritePow'</span>);
+0296     <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'WriteFreq'</span>);
+0297     gSG.bOn=1; 
+0298     <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'RFOnOff'</span>);
+0299 <span class="comment">%     for k=1:numel(gmSEQ.CHN)</span>
+0300 <span class="comment">%         gmSEQ.CHN(k).T=gmSEQ.CHN(k).T/1e9;</span>
+0301 <span class="comment">%         gmSEQ.CHN(k).DT=gmSEQ.CHN(k).DT/1e9;</span>
+0302 <span class="comment">%         gmSEQ.CHN(k).Delays=gmSEQ.CHN(k).Delays/1e9;</span>
+0303 <span class="comment">%     end</span>
+0304 <span class="comment">%     gmSEQ.Repeat=1e4;</span>
+0305     gmSEQ.Repeat=str2double(get(handles.Repeat,<span class="string">'String'</span>));
+0306     gmSEQ.Passes=str2double(get(handles.Passes,<span class="string">'String'</span>));
+0307     <span class="comment">% Draw out the sequence once first</span>
+0308 <span class="comment">%     for i=1:50</span>
+0309 <span class="comment">%         pause(.1); drawnow;</span>
+0310 <span class="comment">%         if ~gmSEQ.bGo</span>
+0311 <span class="comment">%             break</span>
+0312 <span class="comment">%         end</span>
+0313 <span class="comment">%     end</span>
+0314     <span class="keyword">while</span> gmSEQ.bGo
+0315         <a href="RunSequence.html" class="code" title="function RunSequence(hObject, eventdata, handles)">RunSequence</a>(hObject, eventdata, handles);
+0316     <span class="keyword">end</span>
+0317 <span class="keyword">end</span>
+0318     gSG.bOn=0; <a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'RFOnOff'</span>);
+0319     <a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>(<span class="string">'PBOFF'</span>,hObject, eventdata, handles);
+0320 <span class="comment">%SaveData;</span>
+0321 
+0322 <a name="_sub8" href="#_subfunctions" class="code">function PlotRaw(hObject,eventdata,handles,ext) </a><span class="comment">%left plot in Experiment_PB_DAQ gui</span>
+0323 <span class="keyword">global</span> gmSEQ
+0324 <span class="keyword">if</span> ext
+0325     figure
+0326     ax=gca;
+0327 <span class="keyword">else</span>
+0328     ax=handles.axes2;
+0329 <span class="keyword">end</span>
+0330 [ScaleT, ScaleStr, Color] = <a href="#_sub11" class="code" title="subfunction [ScaleT, ScaleStr, Color] = ScalePlot">ScalePlot</a>;
+0331 
+0332 <span class="comment">% if isfield(gmSEQ,'bLiO')</span>
+0333 <span class="comment">%     plot(ax, gmSEQ.SweepParam*ScaleT,gmSEQ.signal,Color{1})</span>
+0334 <span class="comment">% else</span>
+0335     plot(ax, gmSEQ.SweepParam*ScaleT,gmSEQ.signal(:,1),Color{1},<span class="string">'LineStyle'</span>,<span class="string">'--'</span>)
+0336 <span class="comment">% end</span>
+0337 
+0338 hold(ax, <span class="string">'on'</span>)
+0339 <span class="keyword">for</span> i=2:gmSEQ.ctrN
+0340     plot(ax, gmSEQ.SweepParam*ScaleT,gmSEQ.signal(:,i),Color{i},<span class="string">'LineStyle'</span>,<span class="string">'--'</span>)
+0341 <span class="keyword">end</span>
+0342 
+0343  set(ax,<span class="string">'FontSize'</span>,8);
+0344  ylabel(ax, <span class="string">'Fluorescence counts'</span>);
+0345  xlabel(ax, ScaleStr);
+0346  xlim(ax, [gmSEQ.SweepParam(1)*ScaleT gmSEQ.SweepParam(gmSEQ.NSweepParam)*ScaleT]);
+0347 hold(ax, <span class="string">'off'</span>)
+0348 
+0349 <a name="_sub9" href="#_subfunctions" class="code">function PlotData(hObject,eventdata,handles,ext) </a><span class="comment">%right plot in Experiment_PB_DAQ gui</span>
+0350     <span class="keyword">global</span> gmSEQ
+0351     <span class="keyword">if</span> ext
+0352         figure
+0353         ax=gca;
+0354     <span class="keyword">else</span>
+0355         ax=handles.axes3;
+0356     <span class="keyword">end</span>
+0357     [ScaleT, ScaleStr, ~] = <a href="#_sub11" class="code" title="subfunction [ScaleT, ScaleStr, Color] = ScalePlot">ScalePlot</a>;
+0358 <span class="keyword">if</span> gmSEQ.ctrN~=1 <span class="comment">%~isfield(gmSEQ,'bLiO')&amp;&amp; %Taken out by MChow</span>
+0359     data=<a href="#_sub10" class="code" title="subfunction data=Normalize">Normalize</a>;
+0360     plot(ax, gmSEQ.SweepParam(1:length(data)).*ScaleT,data,<span class="string">'.k'</span>)
+0361     set(ax,<span class="string">'FontSize'</span>,8);
+0362     ylabel(ax, <span class="string">'Fluorescence contrast'</span>);
+0363     xlabel(ax, ScaleStr);
+0364     xlim(ax, [gmSEQ.SweepParam(1)*ScaleT gmSEQ.SweepParam(gmSEQ.NSweepParam)*ScaleT]);
+0365 <span class="keyword">end</span>
+0366 
+0367 <a name="_sub10" href="#_subfunctions" class="code">function data=Normalize</a>
+0368     <span class="keyword">global</span> gmSEQ
+0369     
+0370     <span class="comment">%Won't have NaN's since sweeping through outer period in first run</span>
+0371     <span class="comment">%~MChow</span>
+0372 <span class="comment">%             %Remove NaNs from signal so that they don't interfere with arithemetic.</span>
+0373 <span class="comment">%     if(gmSEQ.iAverage==1)</span>
+0374 <span class="comment">%         sig=NaN(gmSEQ.iSweep,gmSEQ.ctrN);</span>
+0375 <span class="comment">%     else</span>
+0376 <span class="comment">%         sig=NaN(gmSEQ.NSweepParam,gmSEQ.ctrN);</span>
+0377 <span class="comment">%     end</span>
+0378     
+0379     <span class="keyword">for</span> i=1:gmSEQ.ctrN
+0380         sig0=gmSEQ.signal(:, i);
+0381         sig(:,i)=sig0(~isnan(sig0));
+0382     <span class="keyword">end</span>
+0383     
+0384     <span class="keyword">if</span> gmSEQ.ctrN==3
+0385        <span class="keyword">if</span> strcmp(gmSEQ.name,<span class="string">'T1JC'</span>)
+0386             data=(sig(:,1)-sig(:,2))./sig(:,3);
+0387             gmSEQ.normalize=<span class="string">'(sig(:,1)-sig(:,2))./sig(:,3);'</span>;
+0388        <span class="keyword">elseif</span> or(strcmp(gmSEQ.name,<span class="string">'ODMR'</span>),strcmp(gmSEQ.name,<span class="string">'ODMR Dark'</span>))
+0389            data=(sig(:,1)-sig(:,2))./(sig(:,3)-sig(:,2));
+0390            gmSEQ.normalize=<span class="string">'(sig(:,1)-sig(:,2))./(sig(:,3)-sig(:,2));'</span>;
+0391        <span class="keyword">else</span>
+0392             data=(sig(:,1)-sig(:,3))./(sig(:,2)-sig(:,3));
+0393             gmSEQ.normalize=<span class="string">'(sig(:,1)-sig(:,3))./(sig(:,2)-sig(:,3));'</span>;
+0394         <span class="keyword">end</span>
+0395     <span class="keyword">elseif</span> gmSEQ.ctrN==4 &amp;&amp; strcmp(gmSEQ.name,<span class="string">'Echo 4 counters'</span>)
+0396         data=(sig(:,2)-sig(:,3))./(sig(:,1)-sig(:,4));
+0397         gmSEQ.normalize=<span class="string">'(sig(:,2)-sig(:,3))./(sig(:,1)-sig(:,4));'</span>;
+0398     <span class="keyword">else</span>
+0399         data=sig(:,1)./sig(:,2);
+0400         gmSEQ.normalize=<span class="string">'sig(:,1)./sig(:,2);'</span>;
+0401     <span class="keyword">end</span>
+0402     
+0403 <a name="_sub11" href="#_subfunctions" class="code">function [ScaleT, ScaleStr, Color] = ScalePlot</a>
+0404 <span class="keyword">global</span> gmSEQ
+0405 <span class="keyword">if</span> strcmp(gmSEQ.name,<span class="string">'ODMR'</span>) ||strcmp(gmSEQ.name,<span class="string">'ESR'</span>)||strcmp(gmSEQ.name,<span class="string">'CW ESR'</span>)||strcmp(gmSEQ.name,<span class="string">'Pulsed ESR'</span>)
+0406     ScaleT=1e-9;
+0407     ScaleStr=<span class="string">'Frequency (GHz)'</span>;
+0408 <span class="keyword">elseif</span> gmSEQ.To&lt;1e3
+0409     ScaleT=1;
+0410     ScaleStr=<span class="string">'ns'</span>;
+0411 <span class="keyword">elseif</span> gmSEQ.To&lt;1e6
+0412     ScaleT=1e-3;
+0413     ScaleStr=<span class="string">'\mus'</span>;
+0414 <span class="keyword">else</span>
+0415     ScaleT=1e-6;
+0416     ScaleStr=<span class="string">'ms'</span>;
+0417 <span class="keyword">end</span>
+0418 Color = {<span class="string">'r'</span>,<span class="string">'b'</span>,<span class="string">'k'</span>,<span class="string">'m'</span>,<span class="string">'c'</span>,<span class="string">'y'</span>,<span class="string">'g'</span>,<span class="string">'r'</span>,<span class="string">'b'</span>,<span class="string">'k'</span>,<span class="string">'m'</span>,<span class="string">'c'</span>,<span class="string">'y'</span>};</pre></div>
+<hr><address>Generated on Tue 06-Aug-2019 11:02:24 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

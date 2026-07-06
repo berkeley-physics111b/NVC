@@ -1,0 +1,2470 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of ImageFunctionPool</title>
+  <meta name="keywords" content="ImageFunctionPool">
+  <meta name="description" content="%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../menu.html">Home</a> &gt;  <a href="menu.html">MATLAB_Code_111Lab</a> &gt; ImageFunctionPool.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../menu.html"><img alt="<" border="0" src="../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab&nbsp;<img alt=">" border="0" src="../right.png"></a></td></tr></table>-->
+
+<h1>ImageFunctionPool
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>function varargout = ImageFunctionPool(what,hObject, eventdata, handles,varargin) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% Written by Jeronimo Maze, July 2007 %%%%%%%%%%%%%%%%%%
+%%%%%%%%% Harvard University, Cambridge, USA  %%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>	For documentation on any function used in the DAQmxFunctionPool (also</li><li><a href="KillAllTasks.html" class="code" title="function KillAllTasks">KillAllTasks</a>	</li><li><a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/DigInfPulse.html" class="code" title="function [status, task] = DigInfPulse(Freq,DutyCycle)">DigInfPulse</a>	% Continuous version of DigPulseTrainCont</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCfgSampClkTiming.html" class="code" title="function [status] = DAQmxCfgSampClkTiming(task,source,rate,activeEdge,sampleMode,sampsPerChanToAcquire)">DAQmxCfgSampClkTiming</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAOVoltageChan.html" class="code" title="function [status,task,chans] = DAQmxCreateAOVoltageChan(task,chans,minVal,maxVal,Units)">DAQmxCreateAOVoltageChan</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxReadCounterU32.html" class="code" title="function [status, readArray, aux]=DAQmxReadCounterU32(taskHandle, numSampsPerChan,timeout, readArray, arraySizeInSamps, sampsPerChanRead )">DAQmxReadCounterU32</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogF64.html" class="code" title="function [status, a, b]=DAQmxWriteAnalogF64(taskHandle, numSampsPerChan, autoStart,timeout, dataLayout, writeArray, sampsPerChanWritten)">DAQmxWriteAnalogF64</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogScalarF64.html" class="code" title="function [status, task] = DAQmxWriteAnalogScalarF64(task,bAutoStart,WaitSec,Scalar)">DAQmxWriteAnalogScalarF64</a>	</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/LoadNIDAQmx.html" class="code" title="function LoadNIDAQmx">LoadNIDAQmx</a>	</li><li><a href="sfigure.html" class="code" title="function h = sfigure(h)">sfigure</a>	SFIGURE  Create figure window (minus annoying focus-theft).</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="ImageNVC.html" class="code" title="function varargout = ImageNVC(varargin)">ImageNVC</a>	IMAGENVC M-file for ImageNVC.fig</li><li><a href="RunSequence.html" class="code" title="function RunSequence(hObject, eventdata, handles)">RunSequence</a>	</li><li><a href="../MATLAB_Code_111Lab/Sets/SR620/SR620.html" class="code" title="">SR620</a>	</li></ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function CPS_final = NewTrackFast(hObject, eventdata, handles)</a></li><li><a href="#_sub2" class="code">function DrawCrossHairs(hObject,eventdata,handles)</a></li><li><a href="#_sub3" class="code">function PredefinedScans(what,hObject,eventdata,handles)</a></li><li><a href="#_sub4" class="code">function Track(hObject,eventdata,handles)</a></li><li><a href="#_sub5" class="code">function ApplyOffSet(hObject, eventdata, handles)</a></li><li><a href="#_sub6" class="code">function SaveConfocalFile</a></li><li><a href="#_sub7" class="code">function ImageStart(hObject, eventdata, handles)</a></li><li><a href="#_sub8" class="code">function ReadStartingFile(handles)</a></li><li><a href="#_sub9" class="code">function ImageFillUpForm(what, hObject, eventdata, handles)</a></li><li><a href="#_sub10" class="code">function Scan = DefaultScan</a></li><li><a href="#_sub11" class="code">function UpdateScan(Scan,hObject, eventdata, handles)</a></li><li><a href="#_sub12" class="code">function ImageScan(what,hObject, eventdata, handles)</a></li><li><a href="#_sub13" class="code">function SetRange(hObject, eventdata, handles)</a></li><li><a href="#_sub14" class="code">function ScanZ(Scan,hObject, eventdata, handles)</a></li><li><a href="#_sub15" class="code">function CallMakeScan(gScan,hObject, eventdata, handles);</a></li><li><a href="#_sub16" class="code">function StopAlign</a></li><li><a href="#_sub17" class="code">function Align(Scan,hObject, eventdata, handles)</a></li><li><a href="#_sub18" class="code">function StopScan</a></li><li><a href="#_sub19" class="code">function PrepareAxes(Scan, hObject, eventdata, handles)</a></li><li><a href="#_sub20" class="code">function MakeScan(Scan,hObject, eventdata, handles)</a></li><li><a href="#_sub21" class="code">function PlotScan(I,planScan,hObject, eventdata, handles, mode)</a></li><li><a href="#_sub22" class="code">function planScan = SetPulseAndContScan(cloop,cvalue,planScan,hObject, eventdata, handles)</a></li><li><a href="#_sub23" class="code">function planScan = PlanScan(Scan,hObject, eventdata, handles)</a></li><li><a href="#_sub24" class="code">function CallImageSetXYVoltage(scr,eventdata,arg1,arg2)</a></li><li><a href="#_sub25" class="code">function readArray = ReadCounter(task,N)</a></li><li><a href="#_sub26" class="code">function [task] = SetCounter(varargin)</a></li><li><a href="#_sub27" class="code">function task = SetXYOutPut(planScan,rate,hObject, eventdata, handles)</a></li><li><a href="#_sub28" class="code">function task = SetXYAlign(V,N,rate)</a></li><li><a href="#_sub29" class="code">function task = SetScanZ(V,N,rate)</a></li><li><a href="#_sub30" class="code">function task = ScanVoltage(what,minVoltage,maxVoltage,freq)</a></li><li><a href="#_sub31" class="code">function task = WriteVoltage(what,Voltage)</a></li><li><a href="#_sub32" class="code">function Scan = GetScanValues(Scan,hObject, eventdata, handles)</a></li><li><a href="#_sub33" class="code">function ImageSaveImage(what,hObject, eventdata, handles)</a></li><li><a href="#_sub34" class="code">function RePlot(hObject, eventdata, handles)</a></li><li><a href="#_sub35" class="code">function ChangeFileName(hObject, eventdata, handles)</a></li><li><a href="#_sub36" class="code">function SaveImage(what,hObject, eventdata, handles)</a></li><li><a href="#_sub37" class="code">function ImageUpload(what, hObject, eventdata, handles)</a></li><li><a href="#_sub38" class="code">function DeleteImg(hObject, eventdata, handles)</a></li><li><a href="#_sub39" class="code">function UploadNext(Inc,hObject, eventdata, handles)</a></li><li><a href="#_sub40" class="code">function Upload(hObject, eventdata, handles)</a></li><li><a href="#_sub41" class="code">function PlotIMG(IMG,Info,hObject, eventdata, handles)</a></li><li><a href="#_sub42" class="code">function [IMG, Info]=ReadImageFile(file)</a></li><li><a href="#_sub43" class="code">function [NextFileName, NImgN ]= NextImg(path,file)</a></li><li><a href="#_sub44" class="code">function [PreviousFileName, NImgN ]= PreviousImg(path,file)</a></li><li><a href="#_sub45" class="code">function varargout=ImageCPS(what,hObject, eventdata, handles)</a></li><li><a href="#_sub46" class="code">function StopCPS</a></li><li><a href="#_sub47" class="code">function CPS = RunCPS(Scan,hObject, eventdata, handles)</a></li><li><a href="#_sub48" class="code">function CPS = RunCPSOnce(Scan,hObject, eventdata, handles)</a></li><li><a href="#_sub49" class="code">function ImageSetXYVoltage(what,hObject, eventdata, handles)</a></li><li><a href="#_sub50" class="code">function ManChange(hObject, eventdata, handles)</a></li><li><a href="#_sub51" class="code">function GetCoords(hObject, eventdata, handles)</a></li><li><a href="#_sub52" class="code">function UpdateCoords(hObject, eventdata, handles)</a></li><li><a href="#_sub53" class="code">function FixOutputs(hObject, eventdata, handles)</a></li><li><a href="#_sub54" class="code">function SetZeroOutputs(hObject, eventdata, handles)</a></li><li><a href="#_sub55" class="code">function ArrowFunction(hObject, eventdata, handles)</a></li><li><a href="#_sub56" class="code">function MoveCursorAndSetVoltage(where,hObject, eventdata, handles)</a></li><li><a href="#_sub57" class="code">function CursorType(hObject, eventdata, handles)</a></li><li><a href="#_sub58" class="code">function CallImageSetXYVoltageKey(scr,hObject,eventdata,handles)</a></li><li><a href="#_sub59" class="code">function Scan = SetXYFromCursor(hObject, eventdata, handles)</a></li><li><a href="#_sub60" class="code">function SetVoltage(p,hObject, eventdata, handles)</a></li><li><a href="#_sub61" class="code">function T = LocalAxis2Screen(ax)</a></li><li><a href="#_sub62" class="code">function Pos = LocalGetNormPos(Handle)</a></li><li><a href="#_sub63" class="code">function ImageZoom(what,hObject, eventdata, handles)</a></li><li><a href="#_sub64" class="code">function ShowMarker(hObject,eventdata,handles)</a></li><li><a href="#_sub65" class="code">function varargout = dsxy2figxy(varargin)</a></li><li><a href="#_sub66" class="code">function data= ProcessDataCPS(RawData, NRead, intTime)</a></li><li><a href="#_sub67" class="code">function data= ProcessDataVector(RawData, dt)</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function varargout = ImageFunctionPool(what,hObject, eventdata, handles,varargin)</a>
+0002 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0003 <span class="comment">%%%%%%%%%% Written by Jeronimo Maze, July 2007 %%%%%%%%%%%%%%%%%%</span>
+0004 <span class="comment">%%%%%%%%%% Harvard University, Cambridge, USA  %%%%%%%%%%%%%%%%%%</span>
+0005 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0006 
+0007 <span class="keyword">switch</span> what 
+0008     <span class="keyword">case</span> <span class="string">'NewTrackFast'</span> 
+0009         [varargout{1}]=<a href="#_sub1" class="code" title="subfunction CPS_final = NewTrackFast(hObject, eventdata, handles)">NewTrackFast</a>(hObject, eventdata, handles);
+0010     <span class="keyword">case</span> {<span class="string">'ZScan'</span>,<span class="string">'LargeScan'</span>,<span class="string">'NormalScan'</span>}
+0011         <a href="#_sub3" class="code" title="subfunction PredefinedScans(what,hObject,eventdata,handles)">PredefinedScans</a>(what,hObject,eventdata,handles);
+0012     <span class="keyword">case</span> <span class="string">'ManualChange'</span> 
+0013         <a href="#_sub50" class="code" title="subfunction ManChange(hObject, eventdata, handles)">ManChange</a>(hObject, eventdata, handles);
+0014     <span class="keyword">case</span> <span class="string">'UpdateCoords'</span> 
+0015         <a href="#_sub52" class="code" title="subfunction UpdateCoords(hObject, eventdata, handles)">UpdateCoords</a>(hObject, eventdata, handles);
+0016     <span class="keyword">case</span> <span class="string">'GetCoords'</span> 
+0017         <a href="#_sub51" class="code" title="subfunction GetCoords(hObject, eventdata, handles)">GetCoords</a>(hObject, eventdata, handles);        
+0018     <span class="keyword">case</span> <span class="string">'ShowMarker'</span> 
+0019         <a href="#_sub64" class="code" title="subfunction ShowMarker(hObject,eventdata,handles)">ShowMarker</a>(hObject,eventdata,handles);
+0020     <span class="keyword">case</span> <span class="string">'ApplyOffSet'</span>
+0021         <a href="#_sub5" class="code" title="subfunction ApplyOffSet(hObject, eventdata, handles)">ApplyOffSet</a>(hObject, eventdata, handles);
+0022     <span class="keyword">case</span> <span class="string">'Track'</span>
+0023         <a href="#_sub4" class="code" title="subfunction Track(hObject,eventdata,handles)">Track</a>(hObject,eventdata,handles);
+0024     <span class="keyword">case</span> <span class="string">'Start'</span>
+0025         <a href="#_sub7" class="code" title="subfunction ImageStart(hObject, eventdata, handles)">ImageStart</a>(hObject, eventdata, handles);
+0026     <span class="keyword">case</span> <span class="string">'Scan'</span>
+0027         <a href="#_sub12" class="code" title="subfunction ImageScan(what,hObject, eventdata, handles)">ImageScan</a>(<span class="string">'Scan'</span>,hObject, eventdata, handles);
+0028     <span class="keyword">case</span> <span class="string">'Align'</span>
+0029         <a href="#_sub12" class="code" title="subfunction ImageScan(what,hObject, eventdata, handles)">ImageScan</a>(<span class="string">'Align'</span>,hObject, eventdata, handles);
+0030     <span class="keyword">case</span> <span class="string">'StopAlign'</span>
+0031         <a href="#_sub12" class="code" title="subfunction ImageScan(what,hObject, eventdata, handles)">ImageScan</a>(<span class="string">'StopAlign'</span>,hObject, eventdata, handles);
+0032     <span class="keyword">case</span> <span class="string">'StopScan'</span>
+0033         <a href="#_sub12" class="code" title="subfunction ImageScan(what,hObject, eventdata, handles)">ImageScan</a>(<span class="string">'StopScan'</span>,hObject, eventdata, handles);
+0034     <span class="keyword">case</span> <span class="string">'SetRange'</span>
+0035         <a href="#_sub12" class="code" title="subfunction ImageScan(what,hObject, eventdata, handles)">ImageScan</a>(<span class="string">'SetRange'</span>,hObject, eventdata, handles);
+0036     <span class="keyword">case</span> <span class="string">'ScanZ'</span>
+0037         <a href="#_sub12" class="code" title="subfunction ImageScan(what,hObject, eventdata, handles)">ImageScan</a>(<span class="string">'ScanZ'</span>,hObject, eventdata, handles);
+0038     <span class="keyword">case</span> <span class="string">'Save'</span>
+0039         <a href="#_sub33" class="code" title="subfunction ImageSaveImage(what,hObject, eventdata, handles)">ImageSaveImage</a>(<span class="string">'Save'</span>,hObject, eventdata, handles);
+0040     <span class="keyword">case</span> <span class="string">'ChangeFileName'</span>
+0041         <a href="#_sub33" class="code" title="subfunction ImageSaveImage(what,hObject, eventdata, handles)">ImageSaveImage</a>(<span class="string">'ChangeFileName'</span>,hObject, eventdata, handles);
+0042     <span class="keyword">case</span> <span class="string">'Edit'</span>
+0043         <a href="#_sub33" class="code" title="subfunction ImageSaveImage(what,hObject, eventdata, handles)">ImageSaveImage</a>(<span class="string">'Edit'</span>,hObject, eventdata, handles);
+0044     <span class="keyword">case</span> <span class="string">'RePlot'</span>
+0045         <a href="#_sub33" class="code" title="subfunction ImageSaveImage(what,hObject, eventdata, handles)">ImageSaveImage</a>(<span class="string">'RePlot'</span>,hObject, eventdata, handles);
+0046     <span class="keyword">case</span> <span class="string">'UploadPrevious'</span>
+0047         <a href="#_sub37" class="code" title="subfunction ImageUpload(what, hObject, eventdata, handles)">ImageUpload</a>(<span class="string">'UploadPrevious'</span>,hObject, eventdata, handles);
+0048     <span class="keyword">case</span> <span class="string">'Upload'</span>
+0049         <a href="#_sub37" class="code" title="subfunction ImageUpload(what, hObject, eventdata, handles)">ImageUpload</a>(<span class="string">'Upload'</span>,hObject, eventdata, handles);
+0050     <span class="keyword">case</span> <span class="string">'UploadNext'</span>
+0051         <a href="#_sub37" class="code" title="subfunction ImageUpload(what, hObject, eventdata, handles)">ImageUpload</a>(<span class="string">'UploadNext'</span>,hObject, eventdata, handles);
+0052     <span class="keyword">case</span> <span class="string">'Delete'</span>
+0053         <a href="#_sub37" class="code" title="subfunction ImageUpload(what, hObject, eventdata, handles)">ImageUpload</a>(<span class="string">'Delete'</span>,hObject, eventdata, handles);
+0054     <span class="keyword">case</span> <span class="string">'RunCPS'</span>
+0055         [varargout{1}]=<a href="#_sub45" class="code" title="subfunction varargout=ImageCPS(what,hObject, eventdata, handles)">ImageCPS</a>(<span class="string">'Run'</span>,hObject, eventdata, handles);
+0056     <span class="keyword">case</span> <span class="string">'RunCPSOnce'</span>
+0057         [varargout{1}]=<a href="#_sub45" class="code" title="subfunction varargout=ImageCPS(what,hObject, eventdata, handles)">ImageCPS</a>(<span class="string">'RunOnce'</span>,hObject, eventdata, handles);
+0058     <span class="keyword">case</span> <span class="string">'StopCPS'</span>
+0059         <a href="#_sub45" class="code" title="subfunction varargout=ImageCPS(what,hObject, eventdata, handles)">ImageCPS</a>(<span class="string">'Stop'</span>,hObject, eventdata, handles);
+0060     <span class="keyword">case</span> <span class="string">'CursorType'</span>
+0061         <a href="#_sub49" class="code" title="subfunction ImageSetXYVoltage(what,hObject, eventdata, handles)">ImageSetXYVoltage</a>(<span class="string">'CursorType'</span>,hObject, eventdata, handles);
+0062     <span class="keyword">case</span> <span class="string">'Arrow'</span>
+0063         <a href="#_sub49" class="code" title="subfunction ImageSetXYVoltage(what,hObject, eventdata, handles)">ImageSetXYVoltage</a>(<span class="string">'Arrow'</span>,hObject, eventdata, handles);
+0064     <span class="keyword">case</span> <span class="string">'Fix'</span>
+0065         <a href="#_sub49" class="code" title="subfunction ImageSetXYVoltage(what,hObject, eventdata, handles)">ImageSetXYVoltage</a>(<span class="string">'Fix'</span>,hObject, eventdata, handles);
+0066     <span class="keyword">case</span> <span class="string">'SetZero'</span>
+0067         <a href="#_sub49" class="code" title="subfunction ImageSetXYVoltage(what,hObject, eventdata, handles)">ImageSetXYVoltage</a>(<span class="string">'SetZero'</span>,hObject, eventdata, handles);
+0068     <span class="keyword">case</span> <span class="string">'Cursor'</span>
+0069         <a href="#_sub49" class="code" title="subfunction ImageSetXYVoltage(what,hObject, eventdata, handles)">ImageSetXYVoltage</a>(<span class="string">'Cursor'</span>,hObject, eventdata, handles);
+0070     <span class="keyword">case</span> <span class="string">'Zoom On'</span>
+0071         <a href="#_sub63" class="code" title="subfunction ImageZoom(what,hObject, eventdata, handles)">ImageZoom</a>(<span class="string">'Zoom On'</span>,hObject, eventdata, handles);
+0072     <span class="keyword">case</span> <span class="string">'WriteVoltage'</span>
+0073         <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(varargin{1},varargin{2});
+0074     <span class="keyword">otherwise</span>
+0075 <span class="keyword">end</span>
+0076 
+0077 
+0078 <a name="_sub1" href="#_subfunctions" class="code">function CPS_final = NewTrackFast(hObject, eventdata, handles) </a>
+0079     dx = 0.04;
+0080     dy = 0.05;
+0081     dz = 1.2; <span class="comment">%usually keep this at 5</span>
+0082     dt = 0.01;
+0083     NN = 20;
+0084 
+0085     <span class="keyword">global</span> gScan gbManChange gConfocal
+0086 
+0087     <span class="comment">% measure initial count</span>
+0088     <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Dev1/ao0'</span>,gScan.FixVx + gConfocal.XOffSet);
+0089     <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Dev1/ao1'</span>,gScan.FixVy + gConfocal.YOffSet);
+0090     <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Obj_Piezo'</span>,gScan.FixVz);
+0091     
+0092     <span class="keyword">global</span> hCPS;
+0093 
+0094     NRead = 10;
+0095     DT = dt;
+0096     TimeOut = DT * NRead * 1.1;
+0097     Freq = 1/DT;
+0098     <span class="keyword">try</span>
+0099     <span class="comment">%[status, hPulse] = DigPulseTrainCont(Freq,0.5,NRead+1);</span>
+0100     [~, hPulse] = <a href="../MATLAB_Code_111Lab/mytoolboxes/DigInfPulse.html" class="code" title="function [status, task] = DigInfPulse(Freq,DutyCycle)">DigInfPulse</a>(Freq, 0.5);
+0101     hCounter = <a href="#_sub26" class="code" title="subfunction [task] = SetCounter(varargin)">SetCounter</a>(NRead+1, Freq);
+0102 
+0103     hCPS.hCounter = hCounter;
+0104     hCPS.hPulse = hPulse;
+0105 
+0106     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hCounter);  <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0107     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hPulse);    <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0108 
+0109     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>(hCounter,TimeOut);
+0110     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hPulse);
+0111 
+0112     A = <a href="#_sub25" class="code" title="subfunction readArray = ReadCounter(task,N)">ReadCounter</a>(hCounter,NRead+1);
+0113     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hCounter);
+0114     A=<a href="#_sub67" class="code" title="subfunction data= ProcessDataVector(RawData, dt)">ProcessDataVector</a>(A,1);
+0115     CPS_initial = <a href="#_sub66" class="code" title="subfunction data= ProcessDataCPS(RawData, NRead, intTime)">ProcessDataCPS</a>(A, NRead, DT);
+0116     
+0117     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hPulse);
+0118     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hCounter);
+0119     
+0120     <span class="comment">% tracking start</span>
+0121     disp(<span class="string">'Tracking NV...'</span>);
+0122     
+0123     x0 = gScan.FixVx; <span class="comment">% this is in voltage</span>
+0124     y0 = gScan.FixVy;
+0125     z0 = gScan.FixVz; 
+0126     
+0127     xscan = [x0-dx/2 x0-dx/2:dx/(NN-1):x0+dx/2];
+0128     yscan = [y0-dy/2 y0-dy/2:dy/(NN-1):y0+dy/2];
+0129     zscan = [z0-dz/2:dz/(NN-1):z0+dz/2];
+0130     
+0131     offset=[gConfocal.XOffSet gConfocal.YOffSet 0];
+0132     
+0133     <span class="keyword">for</span> i=1:3 <span class="comment">% iterate x, y, and z direction</span>
+0134 
+0135         <span class="comment">% scanning device selection</span>
+0136         <span class="keyword">if</span> i == 1
+0137             <span class="comment">%disp('Tracking an ideal X position...');</span>
+0138             device = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>);
+0139             scan = xscan; <span class="comment">% change x</span>
+0140             <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>), y0 + offset(2)); <span class="comment">% fixed y</span>
+0141             <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Obj_Piezo'</span>, z0); <span class="comment">% fixed z</span>
+0142             [ ~, hScan ] = <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'WriteAnalogVoltage'</span>,device,scan+offset(i), NN+1,Freq);
+0143             <span class="comment">%%%%% measure count rate %%%%%%</span>
+0144 
+0145             DT = dt;
+0146             TimeOut = DT * NN * 1.1;
+0147             Freq = 1/DT;
+0148 
+0149             [status, hPulse] = <a href="../MATLAB_Code_111Lab/mytoolboxes/DigInfPulse.html" class="code" title="function [status, task] = DigInfPulse(Freq,DutyCycle)">DigInfPulse</a>(Freq,0.5);
+0150             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0151 
+0152             hCounter = <a href="#_sub26" class="code" title="subfunction [task] = SetCounter(varargin)">SetCounter</a>(NN+1, Freq);
+0153 
+0154             hCPS.hCounter = hCounter;
+0155             hCPS.hPulse = hPulse;
+0156             hCPS.hScan = hScan;
+0157             status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hCounter);  <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0158             status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hScan);    <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0159             status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hPulse);    <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0160 
+0161             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>(hCounter,TimeOut);
+0162             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hPulse);
+0163 
+0164             A = <a href="#_sub25" class="code" title="subfunction readArray = ReadCounter(task,N)">ReadCounter</a>(hCounter,NN+1);
+0165             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hCounter);
+0166             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hScan);
+0167             count=double(<a href="#_sub67" class="code" title="subfunction data= ProcessDataVector(RawData, dt)">ProcessDataVector</a>(A,DT));
+0168             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hScan);
+0169             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hPulse);
+0170             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hCounter);
+0171             scan=scan(2:NN+1);
+0172         <span class="keyword">elseif</span> i == 2
+0173             <span class="comment">%disp('Tracking an ideal Y position...');</span>
+0174             device = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>);
+0175             scan = yscan; <span class="comment">% change y</span>
+0176             <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>), x0 + offset(1)); <span class="comment">% fixed x</span>
+0177             <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Obj_Piezo'</span>, z0); <span class="comment">% fixed z</span>
+0178             [ ~, hScan ] = <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'WriteAnalogVoltage'</span>,device,scan+offset(i), NN+1,Freq);
+0179             <span class="comment">%%%%% measure count rate %%%%%%</span>
+0180 
+0181             DT = dt;
+0182             TimeOut = DT * NN * 1.1;
+0183             Freq = 1/DT;
+0184 
+0185             [status, hPulse] = <a href="../MATLAB_Code_111Lab/mytoolboxes/DigInfPulse.html" class="code" title="function [status, task] = DigInfPulse(Freq,DutyCycle)">DigInfPulse</a>(Freq,0.5);
+0186             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0187             
+0188             hCounter = <a href="#_sub26" class="code" title="subfunction [task] = SetCounter(varargin)">SetCounter</a>(NN+1, Freq);
+0189 
+0190             hCPS.hCounter = hCounter;
+0191             hCPS.hPulse = hPulse;
+0192             hCPS.hScan = hScan;
+0193             status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hCounter);  <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0194             status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hScan);    <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0195             status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hPulse);    <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0196 
+0197             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>(hCounter,TimeOut);
+0198             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hPulse);
+0199 
+0200             A = <a href="#_sub25" class="code" title="subfunction readArray = ReadCounter(task,N)">ReadCounter</a>(hCounter,NN+1);
+0201             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hCounter);
+0202             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hScan);
+0203             count=double(<a href="#_sub67" class="code" title="subfunction data= ProcessDataVector(RawData, dt)">ProcessDataVector</a>(A,DT));
+0204             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hScan);
+0205             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hPulse);
+0206             <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hCounter);
+0207             scan=scan(2:NN+1);
+0208         <span class="keyword">else</span>
+0209             <span class="comment">%disp('Tracking an ideal Z position...');</span>
+0210             device = <span class="string">'Obj_Piezo'</span>;
+0211             scan = zscan; <span class="comment">% change y</span>
+0212             <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>), x0 + offset(1)); <span class="comment">% fixed x</span>
+0213             <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>), y0 + offset(2)); <span class="comment">% fixed y</span>
+0214             count =zeros(1,NN);
+0215             <span class="keyword">for</span> j=1:NN
+0216                 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(device, scan(j) + offset(i));
+0217                 <span class="keyword">if</span> j==1
+0218                    pause(5);
+0219                 <span class="keyword">else</span>
+0220                    pause (1);
+0221                 <span class="keyword">end</span>
+0222                 <span class="comment">%%%%% measure count rate %%%%%%</span>
+0223 
+0224                 NRead = 10;
+0225                 DT = dt;
+0226                 TimeOut = DT * NRead * 1.1;
+0227                 Freq = 1/DT;
+0228 
+0229                 [~, hPulse] = <a href="../MATLAB_Code_111Lab/mytoolboxes/DigInfPulse.html" class="code" title="function [status, task] = DigInfPulse(Freq,DutyCycle)">DigInfPulse</a>(Freq,0.5);
+0230 
+0231                 hCounter = <a href="#_sub26" class="code" title="subfunction [task] = SetCounter(varargin)">SetCounter</a>(NRead+1, 10000);
+0232 
+0233                 hCPS.hCounter = hCounter;
+0234                 hCPS.hPulse = hPulse;
+0235 
+0236                 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hCounter);  <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0237                 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hPulse);    <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0238 
+0239                 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>(hCounter,TimeOut);
+0240                 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hPulse);
+0241 
+0242                 A = <a href="#_sub25" class="code" title="subfunction readArray = ReadCounter(task,N)">ReadCounter</a>(hCounter,NRead+1);
+0243                 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hCounter);
+0244                 A=<a href="#_sub67" class="code" title="subfunction data= ProcessDataVector(RawData, dt)">ProcessDataVector</a>(A,1);
+0245                 count(j)=<a href="#_sub66" class="code" title="subfunction data= ProcessDataCPS(RawData, NRead, intTime)">ProcessDataCPS</a>(A, NRead, DT);
+0246 
+0247 
+0248                 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hPulse);
+0249                 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hCounter);
+0250 
+0251             <span class="keyword">end</span>
+0252 
+0253         <span class="keyword">end</span>
+0254 
+0255         g = fittype(<span class="string">'a*exp(-4*log(2)*((x-b)/c).^2)'</span>);
+0256         
+0257         <span class="keyword">if</span> i == 3
+0258             bguess = 3;
+0259         <span class="keyword">else</span>
+0260             bguess = 0.005;
+0261         <span class="keyword">end</span>
+0262         f = fit(scan',count',g,<span class="string">'StartPoint'</span>,[max(count) scan(round(NN/2)) bguess]);
+0263         maxloc = f.b;
+0264         <span class="keyword">if</span> maxloc &gt; max(scan) || maxloc &lt; min(scan)
+0265             maxind = find(f(scan) == max(f(scan)));
+0266             maxloc = scan(maxind);
+0267         <span class="keyword">end</span>
+0268         
+0269         <span class="keyword">if</span> i == 1
+0270             x0 = maxloc;
+0271             gScan.FixVx = x0;            
+0272         <span class="keyword">elseif</span> i == 2
+0273             y0 = maxloc;
+0274             gScan.FixVy = y0; 
+0275         <span class="keyword">else</span>
+0276             z0 = maxloc;
+0277             gScan.FixVz = z0;
+0278         <span class="keyword">end</span>
+0279         
+0280         <span class="keyword">if</span> get(handles.bTrackPlot, <span class="string">'Value'</span>)
+0281             <a href="sfigure.html" class="code" title="function h = sfigure(h)">sfigure</a>(1000);
+0282             subplot(2,4,i)
+0283 <span class="comment">%             cla;</span>
+0284             <span class="keyword">if</span> i~=3
+0285                 scan=scan/gConfocal.Vx_per_um;
+0286                 plot(scan,count,<span class="string">'.r'</span>,scan,f(scan*gConfocal.Vx_per_um),<span class="string">'-b'</span>)
+0287                 xlim([min(scan) max(scan)])
+0288             <span class="keyword">else</span>
+0289                 plot(scan,count,<span class="string">'.r'</span>,scan,f(scan),<span class="string">'-b'</span>)
+0290                 xlim([min(scan) max(scan)])
+0291             <span class="keyword">end</span>          
+0292             subtitle = <span class="string">'xyz'</span>;
+0293            <span class="comment">% title(subtitle(i))</span>
+0294             <span class="comment">%xlim([min(scan) max(scan)])</span>
+0295             xlabel([subtitle(i) <span class="string">' (um)'</span>])
+0296             <span class="keyword">if</span> i==1
+0297             ylabel(<span class="string">'Counts (C/s)'</span>)
+0298             <span class="keyword">end</span>
+0299         <span class="keyword">end</span>
+0300         
+0301         <span class="keyword">if</span> i == 3
+0302             maxind = find(f(scan) == max(f(scan)));
+0303             CPS_final = count(maxind);
+0304             Enhanced_Factor = (CPS_final/CPS_initial);
+0305         <span class="keyword">end</span>
+0306     <span class="keyword">if</span> get(handles.StopTracking, <span class="string">'Value'</span>), <span class="keyword">break</span>; <span class="keyword">end</span>
+0307     <span class="keyword">end</span>   
+0308 set(handles.FixVx,<span class="string">'String'</span>,num2str(x0)); 
+0309 set(handles.FixVy,<span class="string">'String'</span>,num2str(y0)); 
+0310 set(handles.FixVz,<span class="string">'String'</span>,num2str(z0)); 
+0311 
+0312 <span class="comment">%go to new position</span>
+0313 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>),x0 + gConfocal.XOffSet);
+0314 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>),y0 + gConfocal.YOffSet);
+0315 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Obj_Piezo'</span>,z0);
+0316 
+0317 set(handles.StopTracking,<span class="string">'Value'</span>,0); 
+0318 <span class="comment">%disp('Tracking finished!')</span>
+0319 disp([<span class="string">'Done! Signal Enhancement Factor : '</span> num2str(Enhanced_Factor)])
+0320 
+0321 temp_filename = <span class="string">'CurrentNV_Position.txt'</span>;
+0322 temp_path = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'gConfocal path'</span>);
+0323 fid = fopen([temp_path temp_filename],<span class="string">'wt'</span>);
+0324 fprintf(fid,<span class="string">'X= %f\n'</span>, gScan.FixVx + gConfocal.XOffSet);
+0325 fprintf(fid,<span class="string">'Y= %f\n'</span>, gScan.FixVy + gConfocal.YOffSet);
+0326 fprintf(fid,<span class="string">'Z= %f\n'</span>, gScan.FixVz);
+0327 fclose(fid);
+0328     <span class="keyword">catch</span> ME
+0329         <a href="KillAllTasks.html" class="code" title="function KillAllTasks">KillAllTasks</a>;
+0330         rethrow(ME);
+0331     <span class="keyword">end</span>
+0332 <a name="_sub2" href="#_subfunctions" class="code">function DrawCrossHairs(hObject,eventdata,handles)</a>
+0333 <span class="keyword">global</span> gScan
+0334 
+0335 <span class="comment">% get the current limits of the axes1</span>
+0336 XLimits = get(handles.axes1,<span class="string">'XLim'</span>);
+0337 YLimits = get(handles.axes1,<span class="string">'YLim'</span>);
+0338 
+0339 CP = get(handles.axes1,<span class="string">'CurrentPoint'</span>);
+0340 p.x = CP(1,1);
+0341 p.y = CP(1,2);
+0342 
+0343 <span class="comment">% draw two lines</span>
+0344 <span class="keyword">if</span> isfield(gScan,<span class="string">'xLineHandle'</span>),
+0345     <span class="keyword">if</span> ishandle(gScan.xLineHandle),
+0346         set(gScan.xLineHandle,<span class="string">'XData'</span>,[XLimits(1),XLimits(2)]);
+0347         set(gScan.xLineHandle,<span class="string">'YData'</span>,[p.y p.y]);
+0348     <span class="keyword">else</span>
+0349         gScan.xLineHandle = line([XLimits(1),XLimits(2)],[p.y p.y],[1,1]);
+0350     <span class="keyword">end</span>
+0351 <span class="keyword">else</span>
+0352     gScan.xLineHandle = line([XLimits(1),XLimits(2)],[p.y p.y],[1,1]);
+0353 <span class="keyword">end</span>
+0354 
+0355 
+0356 <span class="keyword">if</span> isfield(gScan,<span class="string">'yLineHandle'</span>),
+0357     <span class="keyword">if</span> ishandle(gScan.yLineHandle),
+0358         set(gScan.yLineHandle,<span class="string">'XData'</span>,[p.x p.x]);
+0359         set(gScan.yLineHandle,<span class="string">'YData'</span>,[YLimits(1),YLimits(2)]);
+0360     <span class="keyword">else</span>
+0361         gScan.yLineHandle = line([p.x p.x],[YLimits(1),YLimits(2)],[1,1]);
+0362     <span class="keyword">end</span>
+0363 <span class="keyword">else</span>
+0364     gScan.yLineHandle = line([p.x p.x],[YLimits(1),YLimits(2)],[1,1]);
+0365 <span class="keyword">end</span>
+0366     
+0367 
+0368 
+0369 <a name="_sub3" href="#_subfunctions" class="code">function PredefinedScans(what,hObject,eventdata,handles)</a>
+0370 
+0371 <span class="keyword">switch</span> what
+0372     <span class="keyword">case</span> <span class="string">'LargeScan'</span>
+0373         set(handles.minVx,<span class="string">'String'</span>,-0.4);
+0374         set(handles.maxVx,<span class="string">'String'</span>,+0.4);
+0375         set(handles.minVy,<span class="string">'String'</span>,-0.4);
+0376         set(handles.maxVy,<span class="string">'String'</span>,+0.4);
+0377         set(handles.bFixVx,<span class="string">'Value'</span>,0);
+0378         set(handles.bFixVy,<span class="string">'Value'</span>,0);
+0379         set(handles.bFixVz,<span class="string">'Value'</span>,1);
+0380         set(handles.bFixDT,<span class="string">'Value'</span>,1);        
+0381         set(handles.NVz,<span class="string">'String'</span>,10);
+0382         set(handles.FixDT,<span class="string">'String'</span>,0.001);
+0383     <span class="keyword">case</span> <span class="string">'ZScan'</span>
+0384         set(handles.bFixVx,<span class="string">'Value'</span>,1);
+0385         set(handles.bFixVy,<span class="string">'Value'</span>,1);
+0386         set(handles.bFixVz,<span class="string">'Value'</span>,0);
+0387         set(handles.bFixDT,<span class="string">'Value'</span>,1); 
+0388         set(handles.FixDT,<span class="string">'String'</span>,0.01);
+0389         set(handles.NVz,<span class="string">'String'</span>,100);
+0390     <span class="keyword">case</span> <span class="string">'NormalScan'</span>
+0391         set(handles.bFixVx,<span class="string">'Value'</span>,0);
+0392         set(handles.bFixVy,<span class="string">'Value'</span>,0);
+0393         set(handles.bFixVz,<span class="string">'Value'</span>,1);
+0394         set(handles.bFixDT,<span class="string">'Value'</span>,1);        
+0395         set(handles.NVz,<span class="string">'String'</span>,10);
+0396         set(handles.FixDT,<span class="string">'String'</span>,0.001);
+0397 <span class="keyword">end</span>
+0398 
+0399 
+0400 <a name="_sub4" href="#_subfunctions" class="code">function Track(hObject,eventdata,handles)</a>
+0401 <span class="keyword">global</span> gScan gConfocal gTracking;
+0402 
+0403 <span class="comment">%% added new functionality for Track Continuously checkbox</span>
+0404 TrackCenter(1);
+0405 bTrackContinuously = get(handles.cbTrackCont,<span class="string">'Value'</span>);
+0406 <span class="keyword">while</span> bTrackContinuously,
+0407     pause(10);
+0408     TrackCenter(1);
+0409     bTrackContinuously = get(handles.cbTrackCont,<span class="string">'Value'</span>);
+0410     L=size(gTracking.Trajectory,1)
+0411     <span class="keyword">if</span> L&gt;1,
+0412         gTracking.Trajectory(L-1,:);
+0413         gTracking.Trajectory(L,:);
+0414         sum(abs(gTracking.Trajectory(end-1,:) - gTracking.Trajectory(<span class="keyword">end</span>,:)));
+0415     <span class="keyword">end</span>
+0416 <span class="keyword">end</span>;
+0417 
+0418 set(handles.FixVx,<span class="string">'String'</span>,gScan.FixVx);
+0419 set(handles.FixVy,<span class="string">'String'</span>,gScan.FixVy);
+0420 set(handles.FixVz,<span class="string">'String'</span>,gScan.FixVz);
+0421 
+0422 
+0423 
+0424 <a name="_sub5" href="#_subfunctions" class="code">function ApplyOffSet(hObject, eventdata, handles)</a>
+0425 <span class="keyword">global</span> gConfocal;
+0426 
+0427 gConfocal.XOffSet = eval(get(handles.XOffSet,<span class="string">'String'</span>));
+0428 gConfocal.YOffSet = eval(get(handles.YOffSet,<span class="string">'String'</span>));
+0429 
+0430 <a href="#_sub49" class="code" title="subfunction ImageSetXYVoltage(what,hObject, eventdata, handles)">ImageSetXYVoltage</a>(<span class="string">'Fix'</span>,hObject, eventdata, handles);
+0431 
+0432 <a href="#_sub6" class="code" title="subfunction SaveConfocalFile">SaveConfocalFile</a>;
+0433 
+0434 <a name="_sub6" href="#_subfunctions" class="code">function SaveConfocalFile</a>
+0435 <span class="keyword">global</span> gConfocal;
+0436 fid = fopen([gConfocal.path gConfocal.filename],<span class="string">'wt'</span>);
+0437 fprintf(fid,<span class="string">'XOffSet= %f\n'</span>,gConfocal.XOffSet);
+0438 fprintf(fid,<span class="string">'YOffSet= %f'</span>,gConfocal.YOffSet);
+0439 fclose(fid);
+0440 
+0441 
+0442 <a name="_sub7" href="#_subfunctions" class="code">function ImageStart(hObject, eventdata, handles)</a>
+0443 <span class="keyword">global</span> gScan gSaveImg;
+0444 <span class="keyword">global</span> gConfocal gmSEQ;
+0445 
+0446 <a href="#_sub9" class="code" title="subfunction ImageFillUpForm(what, hObject, eventdata, handles)">ImageFillUpForm</a>(<span class="string">'Start'</span>, hObject, eventdata, handles);
+0447 
+0448 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/LoadNIDAQmx.html" class="code" title="function LoadNIDAQmx">LoadNIDAQmx</a>;
+0449 
+0450 DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+0451 
+0452 <span class="comment">%Read Starting File</span>
+0453 gConfocal.filename = <span class="string">'StartConfocal.txt'</span>;
+0454 gConfocal.path = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'gConfocal path'</span>);
+0455 gConfocal.positionfile=<span class="string">'CurrentNV_Position.txt'</span>;
+0456 gConfocal.V_per_um=<span class="string">'V_per_um.txt'</span>;
+0457 <a href="#_sub8" class="code" title="subfunction ReadStartingFile(handles)">ReadStartingFile</a>(handles);
+0458 
+0459 <span class="comment">% % #EO</span>
+0460 <span class="comment">% % Load EO-Drive Piezo libraries</span>
+0461 <span class="comment">% warning('off', 'MATLAB:loadlibrary:ClassIsLoaded')</span>
+0462 <span class="comment">% if libisloaded(PortMap('EO Drive dll')) == 0</span>
+0463 <span class="comment">% %    loadlibrary(PortMap('EO Drive dll'),PortMap('EO Drive h'),'alias','EO-Drive');</span>
+0464 <span class="comment">% end</span>
+0465 <span class="comment">% %calllib('EO-Drive','EO_ReleaseAllHandles');</span>
+0466 <span class="comment">% warning('on', 'MATLAB:loadlibrary:ClassIsLoaded')</span>
+0467 <span class="comment">%</span>
+0468 <span class="comment">% global EO_handle;</span>
+0469 <span class="comment">% EO_handle = int32(calllib('EO-Drive','EO_InitHandle')); %handle for EO Piezo</span>
+0470 <span class="comment">% if EO_handle==0</span>
+0471 <span class="comment">%     warning('Piezo was not properly initialized.')</span>
+0472 <span class="comment">% end</span>
+0473 
+0474 set(handles.XOffSet,<span class="string">'String'</span>,gConfocal.XOffSet);
+0475 set(handles.YOffSet,<span class="string">'String'</span>,gConfocal.YOffSet);
+0476 gmSEQ.meas=<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'meas'</span>);
+0477 
+0478 <a name="_sub8" href="#_subfunctions" class="code">function ReadStartingFile(handles)</a>
+0479 <span class="keyword">global</span> gConfocal;
+0480 
+0481 file = [gConfocal.path gConfocal.filename];
+0482 fid = fopen(file,<span class="string">'rt'</span>);
+0483 
+0484 gConfocal.XOffSet = fscanf(fid,<span class="string">'XOffSet= %f'</span>); fscanf(fid,<span class="string">'\n'</span>);
+0485 gConfocal.YOffSet = fscanf(fid,<span class="string">'YOffSet= %f'</span>);
+0486 
+0487 fclose(fid);
+0488 
+0489 file = [gConfocal.path gConfocal.positionfile];
+0490 fid = fopen(file,<span class="string">'rt'</span>);
+0491 set(handles.FixVx,<span class="string">'String'</span>,num2str(fscanf(fid,<span class="string">'X= %f'</span>)-gConfocal.XOffSet,4)); fscanf(fid,<span class="string">'\n'</span>);
+0492 set(handles.FixVy,<span class="string">'String'</span>,num2str(fscanf(fid,<span class="string">'Y= %f'</span>)-gConfocal.YOffSet,4)); fscanf(fid,<span class="string">'\n'</span>);
+0493 set(handles.FixVz,<span class="string">'String'</span>,num2str(fscanf(fid,<span class="string">'Z= %f'</span>),4));
+0494 fclose(fid);
+0495 
+0496 file = [gConfocal.path gConfocal.V_per_um];
+0497 fid = fopen(file,<span class="string">'rt'</span>);
+0498 gConfocal.Vx_per_um = fscanf(fid,<span class="string">'Vx= %f'</span>); fscanf(fid,<span class="string">'\n'</span>);
+0499 gConfocal.Vy_per_um = fscanf(fid,<span class="string">'Vy= %f'</span>);
+0500 gConfocal.Vz_per_um = fscanf(fid,<span class="string">'Vz= %f'</span>); <span class="comment">%This is currently unused</span>
+0501 fclose(fid);
+0502 
+0503 <a name="_sub9" href="#_subfunctions" class="code">function ImageFillUpForm(what, hObject, eventdata, handles)</a>
+0504 <span class="keyword">global</span> gScan;
+0505 
+0506 <span class="keyword">switch</span> what
+0507     <span class="keyword">case</span> <span class="string">'Start'</span>
+0508         gScan = <a href="#_sub10" class="code" title="subfunction Scan = DefaultScan">DefaultScan</a>;
+0509         <a href="#_sub11" class="code" title="subfunction UpdateScan(Scan,hObject, eventdata, handles)">UpdateScan</a>(gScan,hObject, eventdata, handles);
+0510     <span class="keyword">case</span> <span class="string">'UpdateScan'</span>
+0511         <a href="#_sub11" class="code" title="subfunction UpdateScan(Scan,hObject, eventdata, handles)">UpdateScan</a>(gScan,hObject, eventdata, handles);
+0512     <span class="keyword">otherwise</span>
+0513 <span class="keyword">end</span>
+0514 
+0515 <a name="_sub10" href="#_subfunctions" class="code">function Scan = DefaultScan</a>
+0516 
+0517 Scan.minVx = -0.025; Scan.maxVx = +0.025; Scan.NVx = 51;  
+0518 Scan.minVy = -0.025; Scan.maxVy = +0.025; Scan.NVy = 51;
+0519 Scan.minVz = -1; Scan.maxVz = +1; Scan.NVz = 51;
+0520 Scan.minDT = 1e-3; Scan.maxDT = +3e-3; Scan.NDT = 10;
+0521 
+0522 Scan.bFixVx = 0;  Scan.FixVx = 0;
+0523 Scan.bFixVy = 0;  Scan.FixVy = 0;
+0524 Scan.bFixVz = 1;  Scan.FixVz = 0;
+0525 Scan.bFixDT = 1;  Scan.FixDT = .005;
+0526 
+0527 
+0528 <a name="_sub11" href="#_subfunctions" class="code">function UpdateScan(Scan,hObject, eventdata, handles)</a>
+0529 <span class="keyword">global</span> gSaveImg;
+0530 
+0531 set(handles.minVx,<span class="string">'String'</span>,num2str(Scan.minVx,4));
+0532 set(handles.maxVx,<span class="string">'String'</span>,num2str(Scan.maxVx,4));
+0533 set(handles.NVx,<span class="string">'String'</span>,num2str(Scan.NVx,4));
+0534 set(handles.bFixVx,<span class="string">'Value'</span>,Scan.bFixVx);
+0535 set(handles.FixVx,<span class="string">'String'</span>,num2str(Scan.FixVx,4));
+0536 
+0537 set(handles.minVy,<span class="string">'String'</span>,num2str(Scan.minVy,4));
+0538 set(handles.maxVy,<span class="string">'String'</span>,num2str(Scan.maxVy,4));
+0539 set(handles.NVy,<span class="string">'String'</span>,num2str(Scan.NVy,4));
+0540 set(handles.bFixVy,<span class="string">'Value'</span>,Scan.bFixVy);
+0541 set(handles.FixVy,<span class="string">'String'</span>,num2str(Scan.FixVy,4));
+0542 
+0543 set(handles.minVz,<span class="string">'String'</span>,Scan.minVz);
+0544 set(handles.maxVz,<span class="string">'String'</span>,Scan.maxVz);
+0545 set(handles.NVz,<span class="string">'String'</span>,Scan.NVz);
+0546 set(handles.bFixVz,<span class="string">'Value'</span>,Scan.bFixVz);
+0547 set(handles.FixVz,<span class="string">'String'</span>,Scan.FixVz);
+0548 
+0549 set(handles.minDT,<span class="string">'String'</span>,Scan.minDT);
+0550 set(handles.maxDT,<span class="string">'String'</span>,Scan.maxDT);
+0551 set(handles.NDT,<span class="string">'String'</span>,Scan.NDT);
+0552 set(handles.bFixDT,<span class="string">'Value'</span>,Scan.bFixDT);
+0553 set(handles.FixDT,<span class="string">'String'</span>,Scan.FixDT);
+0554 
+0555 xlabel(handles.axes1,<span class="string">'distance [um]'</span>);
+0556 ylabel(handles.axes1,<span class="string">'distance [um]'</span>);
+0557 
+0558 set(handles.bSaveImgEPS,<span class="string">'Value'</span>,0);
+0559 set(handles.bSaveImgData,<span class="string">'Value'</span>,1);
+0560 
+0561 
+0562 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0563 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0564 <span class="comment">%%%%%%%%%%%%%%%%%           ImageScan             %%%%%%%%%%%%%%%%</span>
+0565 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0566 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+0567 
+0568 <a name="_sub12" href="#_subfunctions" class="code">function ImageScan(what,hObject, eventdata, handles)</a>
+0569 <span class="keyword">global</span> gScan;
+0570 
+0571 gScan = <a href="#_sub32" class="code" title="subfunction Scan = GetScanValues(Scan,hObject, eventdata, handles)">GetScanValues</a>(gScan, hObject, eventdata, handles);
+0572 <span class="comment">%PrepareAxes(gScan, hObject, eventdata, handles);</span>
+0573 <span class="keyword">switch</span> what
+0574     <span class="keyword">case</span> <span class="string">'Scan'</span>
+0575         <a href="#_sub15" class="code" title="subfunction CallMakeScan(gScan,hObject, eventdata, handles);">CallMakeScan</a>(gScan,hObject, eventdata, handles);
+0576     <span class="keyword">case</span> <span class="string">'StopScan'</span>
+0577         <a href="#_sub18" class="code" title="subfunction StopScan">StopScan</a>;
+0578     <span class="keyword">case</span> <span class="string">'Align'</span>
+0579         <a href="#_sub17" class="code" title="subfunction Align(Scan,hObject, eventdata, handles)">Align</a>(gScan,hObject, eventdata, handles);
+0580     <span class="keyword">case</span> <span class="string">'StopAlign'</span>
+0581         <a href="#_sub16" class="code" title="subfunction StopAlign">StopAlign</a>;
+0582     <span class="keyword">case</span> <span class="string">'ScanZ'</span>
+0583         <a href="#_sub14" class="code" title="subfunction ScanZ(Scan,hObject, eventdata, handles)">ScanZ</a>(gScan,hObject, eventdata, handles);
+0584     <span class="keyword">case</span> <span class="string">'SetRange'</span>
+0585         <a href="#_sub13" class="code" title="subfunction SetRange(hObject, eventdata, handles)">SetRange</a>(hObject, eventdata, handles);
+0586     <span class="keyword">case</span> <span class="string">'GetScanValues'</span>
+0587         <span class="keyword">return</span>;
+0588     <span class="keyword">otherwise</span>
+0589 <span class="keyword">end</span>
+0590 
+0591 <a name="_sub13" href="#_subfunctions" class="code">function SetRange(hObject, eventdata, handles)</a>
+0592 <span class="keyword">global</span> gScan;
+0593 
+0594 axes(handles.axes1);
+0595 sAxes = get(gca);
+0596 gScan.minVx = sAxes.XLim(1);
+0597 gScan.maxVx = sAxes.XLim(2);
+0598 gScan.minVy = sAxes.YLim(1);
+0599 gScan.maxVy = sAxes.YLim(2);
+0600 
+0601 RX = gScan.maxVx - gScan.minVx;
+0602 RY = gScan.maxVy - gScan.minVy;
+0603 
+0604 <span class="keyword">if</span> RX&gt;RY
+0605     gScan.NVy = round( gScan.NVx * RY / RX ); 
+0606 <span class="keyword">else</span>
+0607     gScan.NVx = round( gScan.NVy * RX / RY ); 
+0608 <span class="keyword">end</span>
+0609 
+0610 <a href="#_sub9" class="code" title="subfunction ImageFillUpForm(what, hObject, eventdata, handles)">ImageFillUpForm</a>(<span class="string">'UpdateScan'</span>, hObject, eventdata, handles);
+0611 
+0612 
+0613 
+0614 <a name="_sub14" href="#_subfunctions" class="code">function ScanZ(Scan,hObject, eventdata, handles)</a>
+0615 <span class="comment">% global bGo hTasks;</span>
+0616 <span class="comment">%</span>
+0617 <span class="comment">% bGo = true;</span>
+0618 <span class="comment">%</span>
+0619 <span class="comment">% VZ = Scan.minVz:(Scan.maxVz-Scan.minVz)/(Scan.NVz-1):Scan.maxVz;</span>
+0620 <span class="comment">% VZinv = Scan.maxVz:(Scan.minVz-Scan.maxVz)/(Scan.NVz-1):Scan.minVz;</span>
+0621 <span class="comment">% V = [VZ VZinv];</span>
+0622 <span class="comment">% N = length(V);</span>
+0623 <span class="comment">%</span>
+0624 <span class="comment">% plot(handles.axes1,V);</span>
+0625 <span class="comment">%</span>
+0626 <span class="comment">% Freq = 1/Scan.FixDT;</span>
+0627 <span class="comment">% TimeOut = Scan.FixDT * Scan.NVz * 2;</span>
+0628 <span class="comment">%</span>
+0629 <span class="comment">% status = DAQmxResetDevice('Dev1');</span>
+0630 <span class="comment">% disp(['NI: Reset Devie          :' num2str(status)]);</span>
+0631 <span class="comment">%</span>
+0632 <span class="comment">% [status, hPulse] = DigPulseTrainCont(Freq,0.5,10000);</span>
+0633 <span class="comment">% DAQmxErr(status);</span>
+0634 <span class="comment">%</span>
+0635 <span class="comment">% hAlign = SetScanZ(V,N,Freq);</span>
+0636 <span class="comment">%</span>
+0637 <span class="comment">% hTasks.hAlign = hAlign;</span>
+0638 <span class="comment">% hTasks.hPulse = hPulse;</span>
+0639 <span class="comment">% N=0;</span>
+0640 <span class="comment">% while N&lt;1000</span>
+0641 <span class="comment">%     N=N+1;</span>
+0642 <span class="comment">%     axes(handles.axes1);</span>
+0643 <span class="comment">%     status = DAQmxStartTask(hAlign);    disp(['NI: Start AO task        :' num2str(status)]);</span>
+0644 <span class="comment">%     status = DAQmxStartTask(hPulse);    disp(['NI: Start Pulse          :' num2str(status)]);</span>
+0645 <span class="comment">%</span>
+0646 <span class="comment">%     DAQmxWaitUntilTaskDone(hAlign,TimeOut);</span>
+0647 <span class="comment">%</span>
+0648 <span class="comment">%     DAQmxStopTask(hPulse);</span>
+0649 <span class="comment">%     DAQmxStopTask(hAlign);</span>
+0650 <span class="comment">%</span>
+0651 <span class="comment">%     if ~bGo, break; end</span>
+0652 <span class="comment">% end</span>
+0653 <span class="comment">%</span>
+0654 <span class="comment">% DAQmxClearTask(hPulse);</span>
+0655 <span class="comment">% DAQmxClearTask(hAlign);</span>
+0656 
+0657 
+0658 <a name="_sub15" href="#_subfunctions" class="code">function CallMakeScan(gScan,hObject, eventdata, handles);</a>
+0659 <span class="keyword">global</span> bGo
+0660 bScanCont = get(handles.bScanCont,<span class="string">'Value'</span>);
+0661 bGo = true;
+0662 <span class="keyword">if</span> bScanCont
+0663     R = 100;
+0664 <span class="keyword">else</span>
+0665     R = 0;
+0666 <span class="keyword">end</span>
+0667 r = 0;
+0668 <span class="keyword">while</span> bGo &amp; r&lt;=R
+0669     r = r+1;
+0670     <a href="#_sub20" class="code" title="subfunction MakeScan(Scan,hObject, eventdata, handles)">MakeScan</a>(gScan,hObject, eventdata, handles);
+0671     bScanCont = get(handles.bScanCont,<span class="string">'Value'</span>);
+0672     <span class="keyword">if</span> ~bScanCont,<span class="keyword">break</span>; <span class="keyword">end</span>
+0673 <span class="keyword">end</span>
+0674 
+0675 
+0676 
+0677 <a name="_sub16" href="#_subfunctions" class="code">function StopAlign</a>
+0678 <span class="keyword">global</span> hTasks bGo;
+0679 
+0680 bGo = false;
+0681 
+0682 hAlign = hTasks.hAlign;
+0683 hPulse = hTasks.hPulse ;
+0684 
+0685 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hPulse);
+0686 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hAlign);
+0687 
+0688 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hPulse);
+0689 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hAlign);
+0690 
+0691 
+0692 <a name="_sub17" href="#_subfunctions" class="code">function Align(Scan,hObject, eventdata, handles)</a>
+0693 <span class="keyword">global</span> hTasks bGo gConfocal;
+0694 
+0695 bGo = true;
+0696 
+0697 ds = (Scan.maxVx-Scan.minVx)/(Scan.NVx-1);
+0698 R = sqrt(Scan.maxVx^2 + Scan.maxVy^2);
+0699 <span class="comment">%2piR/N =ds</span>
+0700 N = 10 * 2*pi*R/ds;
+0701 THETA = 0:10 * 2*pi/(N-1):10 * 2*pi;
+0702 VX =  gConfocal.XOffSet + R*cos(THETA);
+0703 VY =  gConfocal.YOffSet + R*sin(THETA);
+0704 
+0705 <span class="comment">%plot(THETA,VX,'b',THETA,VY,'r')</span>
+0706 <span class="comment">%return;</span>
+0707 
+0708 V = [VX VY];
+0709 N = length(VX);
+0710 
+0711 Freq = 1/Scan.FixDT;
+0712 TimeOut = Scan.FixDT * N * 1.1;
+0713 
+0714 <span class="comment">% status = DAQmxResetDevice('Dev1');</span>
+0715 <span class="comment">% disp(['NI: Reset Devie          :' num2str(status)]);</span>
+0716 
+0717 [status, hPulse] = DigPulseTrainCont(Freq,0.5,10000);
+0718 <span class="keyword">if</span> status
+0719 disp([<span class="string">'NI: Set Pulse            :'</span> num2str(status)]);
+0720 <span class="keyword">end</span>
+0721 
+0722 hAlign = <a href="#_sub28" class="code" title="subfunction task = SetXYAlign(V,N,rate)">SetXYAlign</a>(V,N,Freq);
+0723 
+0724 hTasks.hAlign = hAlign;
+0725 hTasks.hPulse = hPulse;
+0726 N=0;
+0727 <span class="keyword">while</span> N&lt;1000
+0728     N=N+1;
+0729     axes(handles.axes1);
+0730     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hAlign);     disp([<span class="string">'NI: Start AO task        :'</span> num2str(status)])
+0731     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hPulse);    disp([<span class="string">'NI: Start Pulse          :'</span> num2str(status)])
+0732 
+0733     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>(hAlign,TimeOut);
+0734 
+0735     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hPulse);
+0736     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hAlign);
+0737 
+0738     <span class="keyword">if</span> ~bGo, <span class="keyword">break</span>; <span class="keyword">end</span>
+0739 <span class="keyword">end</span>
+0740     
+0741 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hPulse);
+0742 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hAlign);
+0743 
+0744 <span class="comment">%Come back to the originalposition</span>
+0745 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(1,Scan.FixVx + gConfocal.XOffSet);
+0746 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(2,Scan.FixVy  + gConfocal.YOffSet);
+0747 
+0748 
+0749 <a name="_sub18" href="#_subfunctions" class="code">function StopScan</a>
+0750 <span class="keyword">global</span> hTasks bGo;
+0751 
+0752 bGo = false;
+0753 
+0754 hScan = hTasks.hScan;
+0755 hCounter = hTasks.hCounter;
+0756 hPulse = hTasks.hPulse ;
+0757 
+0758 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hPulse);
+0759 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hScan);
+0760 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hCounter);
+0761 
+0762 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hPulse);
+0763 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hScan);
+0764 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hCounter);
+0765 print(&quot;End&quot;)
+0766 
+0767 <a name="_sub19" href="#_subfunctions" class="code">function PrepareAxes(Scan, hObject, eventdata, handles)</a>
+0768 axes(handles.axes1);
+0769 xlim([Scan.minVx Scan.maxVx]);
+0770 ylim([Scan.minVy Scan.maxVy]);
+0771 
+0772 <a name="_sub20" href="#_subfunctions" class="code">function MakeScan(Scan,hObject, eventdata, handles)</a>
+0773 <span class="keyword">global</span> hTasks bGo gScan gConfocal gmSEQ;
+0774 
+0775 bGo = true;
+0776 
+0777 planScan = <a href="#_sub23" class="code" title="subfunction planScan = PlanScan(Scan,hObject, eventdata, handles)">PlanScan</a>(Scan,hObject, eventdata, handles);
+0778 <span class="comment">%planScan.ContRange</span>
+0779 <span class="comment">%planScan.FLRange</span>
+0780 <span class="comment">%status = DAQmxResetDevice('Dev1');</span>
+0781 <span class="comment">%disp(['NI: Reset Devie          :' num2str(status)]);</span>
+0782 
+0783 <span class="comment">%Turn On Laser : JM 2008-07-27</span>
+0784 <span class="comment">% PBFunctionPool('PBON',0);</span>
+0785 
+0786 I = zeros(planScan.SizeImg);
+0787 
+0788 itl = 0;
+0789 
+0790 
+0791     <span class="keyword">for</span> tl = planScan.TL
+0792         itl = itl + 1;
+0793         [planScan] = <a href="#_sub22" class="code" title="subfunction planScan = SetPulseAndContScan(cloop,cvalue,planScan,hObject, eventdata, handles)">SetPulseAndContScan</a>(3,tl,planScan,hObject, eventdata, handles);
+0794         <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(planScan.WhatTL,tl);
+0795         isl = 0;
+0796         <span class="keyword">for</span> sl = planScan.SL
+0797             isl = isl + 1;
+0798             [planScan] = <a href="#_sub22" class="code" title="subfunction planScan = SetPulseAndContScan(cloop,cvalue,planScan,hObject, eventdata, handles)">SetPulseAndContScan</a>(2,sl,planScan,hObject, eventdata, handles);
+0799             <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(planScan.WhatSL,sl);
+0800             ifl = 0;
+0801             checkpt_idx = 1;
+0802             <span class="keyword">for</span> fl = planScan.FL
+0803                 ifl = ifl + 1;
+0804                 [planScan] = <a href="#_sub22" class="code" title="subfunction planScan = SetPulseAndContScan(cloop,cvalue,planScan,hObject, eventdata, handles)">SetPulseAndContScan</a>(1,fl,planScan,hObject, eventdata, handles);
+0805                 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(planScan.WhatFL,fl);
+0806 
+0807                 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(planScan.hCounter);
+0808                 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0809                 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(planScan.hScan);
+0810                 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0811                 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(planScan.hPulse);
+0812                 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0813                 
+0814                 <span class="keyword">if</span> ~get(handles.bFastScan,<span class="string">'Value'</span>)
+0815                     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>(planScan.hScan,planScan.TimeOut);
+0816                 <span class="keyword">else</span>
+0817                     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>(planScan.hScan,tl*planScan.NRead);
+0818                 <span class="keyword">end</span>
+0819                 
+0820                 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(planScan.hPulse);
+0821                 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(planScan.hScan);
+0822                 A = <a href="#_sub25" class="code" title="subfunction readArray = ReadCounter(task,N)">ReadCounter</a>( planScan.hCounter, planScan.NRead*2+1); <span class="comment">%NRead = value in Points box for non fastscan</span>
+0823                 A = <a href="#_sub67" class="code" title="subfunction data= ProcessDataVector(RawData, dt)">ProcessDataVector</a>(A, planScan.DT);
+0824 <span class="comment">%                 I(ifl,:) = (A(1:planScan.NRead)+fliplr(A(planScan.NRead+1:planScan.NRead*2)))/2;</span>
+0825                 I(ifl,:) = A(1:planScan.NRead);
+0826                
+0827                 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(planScan.hCounter);
+0828                 
+0829                 <span class="comment">% progress description</span>
+0830                 Scan_Prog = round(100*ifl/length(planScan.FL));
+0831                 checkpts = [1 25 50 75 100];
+0832                 <span class="keyword">if</span> Scan_Prog &gt;= checkpts(checkpt_idx)
+0833                     disp([<span class="string">'Scanning Progress   :  '</span> num2str(Scan_Prog) <span class="string">' %'</span>]);
+0834                     <span class="keyword">if</span> (checkpt_idx) &lt; length(checkpts)
+0835                         checkpt_idx = checkpt_idx + 1;
+0836                     <span class="keyword">end</span>
+0837                 <span class="keyword">end</span>
+0838                 
+0839                 <span class="comment">%plotting takes ~200 ms</span>
+0840                 <span class="keyword">if</span> ~get(handles.bFastScan,<span class="string">'Value'</span>) || fl==planScan.FL(end)
+0841                 <a href="#_sub21" class="code" title="subfunction PlotScan(I,planScan,hObject, eventdata, handles, mode)">PlotScan</a>(I,planScan,hObject, eventdata, handles,<span class="string">'Quick'</span>);
+0842 
+0843                 CPS = <a href="#_sub66" class="code" title="subfunction data= ProcessDataCPS(RawData, NRead, intTime)">ProcessDataCPS</a>(I(ifl,:),planScan.NRead,1);
+0844                 set(handles.CPS,<span class="string">'String'</span>,CPS);
+0845                 <span class="keyword">end</span>
+0846                 drawnow;
+0847                 <span class="keyword">if</span> ~bGo, <span class="keyword">break</span>; <span class="keyword">end</span>
+0848             <span class="keyword">end</span>
+0849             
+0850             
+0851             <span class="keyword">if</span> get(handles.bSaveImg,<span class="string">'Value'</span>)
+0852                 <span class="keyword">if</span> planScan.WhatSL == 3
+0853                     gScan.FixVz = sl;
+0854                     set(handles.FixVz,<span class="string">'String'</span>,num2str(gScan.FixVz));
+0855                     disp([<span class="string">'z = '</span> num2str(sl) <span class="string">' um'</span> <span class="string">'  &amp;  '</span> num2str(isl) <span class="string">' / '</span> num2str(length(planScan.SL)) <span class="string">' images done'</span>]);
+0856                 <span class="keyword">end</span>
+0857                 <a href="#_sub33" class="code" title="subfunction ImageSaveImage(what,hObject, eventdata, handles)">ImageSaveImage</a>(<span class="string">'Save'</span>,hObject, eventdata, handles);
+0858             <span class="keyword">end</span>
+0859             drawnow;
+0860             <span class="keyword">if</span> ~bGo, <span class="keyword">break</span>; <span class="keyword">end</span>
+0861         <span class="keyword">end</span>
+0862         drawnow;
+0863         <span class="keyword">if</span> ~bGo, <span class="keyword">break</span>; <span class="keyword">end</span>
+0864     <span class="keyword">end</span>
+0865 
+0866 
+0867 <span class="keyword">if</span> ~get(handles.bScanCont,<span class="string">'Value'</span>)
+0868     <a href="#_sub21" class="code" title="subfunction PlotScan(I,planScan,hObject, eventdata, handles, mode)">PlotScan</a>(I,planScan,hObject, eventdata, handles,<span class="string">'Final'</span>); 
+0869 <span class="keyword">end</span>
+0870 
+0871 
+0872 <span class="comment">% if ~get(handles.bFastScan,'Value')</span>
+0873     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(planScan.hPulse);
+0874     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(planScan.hScan);
+0875     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(planScan.hCounter);
+0876 <span class="comment">% else</span>
+0877 <span class="comment">%     DAQmxClearTask(planScan.hPulse(1));</span>
+0878 <span class="comment">%     DAQmxClearTask(planScan.hPulse(2));</span>
+0879 <span class="comment">%     DAQmxClearTask(planScan.hScan(1));</span>
+0880 <span class="comment">%     DAQmxClearTask(planScan.hScan(2));</span>
+0881 <span class="comment">%     DAQmxClearTask(planScan.hCounter);</span>
+0882 <span class="comment">% end</span>
+0883 
+0884 <span class="comment">% added 13 Aug 2008</span>
+0885 <span class="comment">% if Marker is checked, make cross hairs</span>
+0886 <span class="keyword">if</span> get(handles.cbMarker,<span class="string">'Value'</span>) &amp;&amp; ~get(handles.bScanCont,<span class="string">'Value'</span>)
+0887     <a href="#_sub2" class="code" title="subfunction DrawCrossHairs(hObject,eventdata,handles)">DrawCrossHairs</a>(hObject,eventdata,handles);
+0888 <span class="keyword">end</span>
+0889 <span class="comment">% go to initial point</span>
+0890 <span class="keyword">if</span> ~get(handles.bScanCont,<span class="string">'Value'</span>)
+0891 <span class="comment">%     WriteVoltage(PortMap('Galvo x'),gConfocal.XOffSet);</span>
+0892 <span class="comment">%     WriteVoltage(PortMap('Galvo y'),gConfocal.YOffSet);</span>
+0893 <span class="comment">%     WriteVoltage('Obj_Piezo',50);</span>
+0894 <span class="keyword">end</span>
+0895 
+0896 
+0897 
+0898 <a name="_sub21" href="#_subfunctions" class="code">function PlotScan(I,planScan,hObject, eventdata, handles, mode)</a>
+0899 <span class="keyword">global</span> gRawImg gConfocal;
+0900 
+0901 <span class="keyword">if</span> nargin == 5
+0902     mode = <span class="string">'Quick'</span>;
+0903 <span class="keyword">end</span>
+0904 
+0905 <span class="keyword">switch</span> planScan.WhatCont
+0906     <span class="keyword">case</span> 1
+0907         multiplier(1)=1/gConfocal.Vx_per_um;
+0908     <span class="keyword">case</span> 2
+0909         multiplier(1)=1/gConfocal.Vy_per_um;
+0910     <span class="keyword">otherwise</span>
+0911         multiplier(1)=1;
+0912 <span class="keyword">end</span>
+0913 
+0914 <span class="keyword">if</span> planScan.ND==1
+0915     <span class="keyword">switch</span> mode
+0916         <span class="keyword">case</span> <span class="string">'Quick'</span>
+0917 <span class="comment">%             plot(handles.axes1,planScan.Cont(1:planScan.NRead),I,'b');</span>
+0918 <span class="comment">%             xlabel(handles.axes1,planScan.LabelCont);</span>
+0919             plot(handles.axes1,planScan.Cont(1:planScan.NRead)*multiplier(1),I,<span class="string">'b'</span>);
+0920             xlabel(handles.axes1,<span class="string">'distance [um]'</span>);
+0921             drawnow;
+0922         <span class="keyword">case</span> <span class="string">'Final'</span>
+0923 <span class="comment">%             plot(handles.axes1,planScan.Cont(1:planScan.NRead),I,'b');</span>
+0924 <span class="comment">%             xlabel(handles.axes1,planScan.LabelCont);</span>
+0925             plot(handles.axes1,planScan.Cont(1:planScan.NRead)*multiplier(1),I,<span class="string">'b'</span>);
+0926             xlabel(handles.axes1,<span class="string">'distance [um]'</span>);
+0927             set(handles.axes1,<span class="string">'ButtonDownFcn'</span>,{@<a href="#_sub24" class="code" title="subfunction CallImageSetXYVoltage(scr,eventdata,arg1,arg2)">CallImageSetXYVoltage</a>,hObject,handles});
+0928     <span class="keyword">end</span>
+0929 <span class="keyword">elseif</span> planScan.ND==2
+0930     <span class="keyword">switch</span> planScan.WhatFL
+0931         <span class="keyword">case</span> 1
+0932             multiplier(2)=1/gConfocal.Vx_per_um;
+0933         <span class="keyword">case</span> 2
+0934             multiplier(2)=1/gConfocal.Vy_per_um;
+0935         <span class="keyword">otherwise</span>
+0936             multiplier(2)=1;
+0937     <span class="keyword">end</span>
+0938     <span class="keyword">switch</span> mode
+0939         <span class="keyword">case</span> <span class="string">'Quick'</span>
+0940             <span class="comment">%axes(handles.axes1);</span>
+0941 
+0942             imagesc(I,<span class="string">'XData'</span>,planScan.ContRange*multiplier(1),<span class="string">'YData'</span>,planScan.FLRange*multiplier(2),<span class="string">'Parent'</span>,handles.axes1);
+0943 <span class="comment">%            daspect(handles.axes1,[1 1 1]);</span>
+0944             colormap(handles.axes1,pink);
+0945             <a href="#_sub34" class="code" title="subfunction RePlot(hObject, eventdata, handles)">RePlot</a>(hObject, eventdata, handles);
+0946             hc = colorbar(<span class="string">'peer'</span>,handles.axes1,<span class="string">'location'</span>,<span class="string">'EastOutside'</span>); 
+0947             
+0948             xlabel(handles.axes1,<span class="string">'distance [um]'</span>);
+0949             ylabel(handles.axes1,<span class="string">'distance [um]'</span>);
+0950             drawnow;
+0951         <span class="keyword">case</span> <span class="string">'Final'</span>
+0952             <span class="comment">%axes(handles.axes1);</span>
+0953             
+0954             cla(handles.axes1);
+0955             imagesc(I,<span class="string">'XData'</span>,planScan.ContRange*multiplier(1),<span class="string">'YData'</span>,planScan.FLRange*multiplier(2),<span class="keyword">...</span>
+0956                 <span class="string">'ButtonDownFcn'</span>,{@<a href="#_sub24" class="code" title="subfunction CallImageSetXYVoltage(scr,eventdata,arg1,arg2)">CallImageSetXYVoltage</a>,hObject,handles},<span class="keyword">...</span>
+0957                 <span class="string">'Parent'</span>,handles.axes1);
+0958             <a href="#_sub34" class="code" title="subfunction RePlot(hObject, eventdata, handles)">RePlot</a>(hObject, eventdata, handles);
+0959             
+0960             xlabel(handles.axes1,<span class="string">'distance [um]'</span>);
+0961             ylabel(handles.axes1,<span class="string">'distance [um]'</span>);
+0962             
+0963             colormap(handles.axes1,pink);
+0964             hc = colorbar(<span class="string">'peer'</span>,handles.axes1,<span class="string">'location'</span>,<span class="string">'EastOutside'</span>);
+0965             drawnow;
+0966             
+0967 <span class="comment">%             xlabel(handles.axes1,planScan.LabelCont);</span>
+0968 <span class="comment">%             ylabel(handles.axes1,planScan.LabelFL);</span>
+0969             
+0970 <span class="comment">%             daspect(handles.axes1,[1 1 1]);</span>
+0971 
+0972             set(handles.axes1,<span class="string">'ButtonDownFcn'</span>,{@<a href="#_sub24" class="code" title="subfunction CallImageSetXYVoltage(scr,eventdata,arg1,arg2)">CallImageSetXYVoltage</a>,hObject,handles});
+0973     <span class="keyword">end</span>
+0974 <span class="keyword">end</span>
+0975 
+0976 
+0977 
+0978 <a name="_sub22" href="#_subfunctions" class="code">function planScan = SetPulseAndContScan(cloop,cvalue,planScan,hObject, eventdata, handles)</a>
+0979 <span class="keyword">global</span> hTasks;
+0980 
+0981 <span class="keyword">if</span> cloop ~= planScan.DTloop
+0982     <span class="keyword">return</span>;
+0983 <span class="keyword">end</span>
+0984 planScan.DT = cvalue;
+0985 
+0986 <span class="comment">%if ~get(handles.bFastScan,'Value') %%% Normal Scan</span>
+0987     planScan.TimeOut = cvalue * planScan.NRead * 4;
+0988 
+0989     <span class="comment">%planScan.hCounter = SetCounter( planScan.NRead + 1 );</span>
+0990     planScan.hCounter = <a href="#_sub26" class="code" title="subfunction [task] = SetCounter(varargin)">SetCounter</a>( planScan.NRead*2 +1, 1/cvalue);
+0991 <span class="comment">%     [status, planScan.hPulse] = DigPulseTrainCont(1/cvalue,0.5,planScan.NRead*2+1);</span>
+0992     [status, planScan.hPulse] = <a href="../MATLAB_Code_111Lab/mytoolboxes/DigInfPulse.html" class="code" title="function [status, task] = DigInfPulse(Freq,DutyCycle)">DigInfPulse</a>(1/cvalue,0.5);
+0993     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+0994     planScan.hScan = <a href="#_sub27" class="code" title="subfunction task = SetXYOutPut(planScan,rate,hObject, eventdata, handles)">SetXYOutPut</a>(planScan,1/cvalue,hObject, eventdata, handles);
+0995 
+0996     hTasks.hScan = planScan.hScan;
+0997     hTasks.hCounter = planScan.hCounter;
+0998     hTasks.hPulse = planScan.hPulse;
+0999 
+1000 <span class="comment">%    DupCount = DAQmxGet(planScan.hCounter, 'CI.DupCountPrevent', 'Dev1/ctr0');</span>
+1001 <span class="comment">%    DAQmxSet(planScan.hCounter, 'CI.DupCountPrevent', 'Dev1/ctr0',1);</span>
+1002 
+1003 <span class="comment">% else %%% Fast Scan</span>
+1004 <span class="comment">%     planScan.TimeOut = cvalue * planScan.NRead * 4;</span>
+1005 <span class="comment">%</span>
+1006 <span class="comment">%     Ntot = (planScan.NRead*2)*length(planScan.FL);</span>
+1007 <span class="comment">%     planScan.hCounter = SetCounter(Ntot);</span>
+1008 <span class="comment">%</span>
+1009 <span class="comment">%     [status, planScan.hPulse(1)] = DigPulseTrainCont(1/cvalue,0.5,10000);</span>
+1010 <span class="comment">%     [statusFL, planScan.hPulse(2)] = DigPulseTrainCont(1/cvalue/(planScan.NRead*2),0.5,10000);</span>
+1011 <span class="comment">%     if status</span>
+1012 <span class="comment">%     disp(['NI: Set Pulse            :' num2str(status)]);</span>
+1013 <span class="comment">%     end</span>
+1014 <span class="comment">%     if statusFL</span>
+1015 <span class="comment">%     disp(['NI: Set PulseFL            :' num2str(statusFL)]);</span>
+1016 <span class="comment">%     end</span>
+1017 <span class="comment">%     planScan.hScan = SetXYOutPut(planScan,1/cvalue,hObject, eventdata, handles);</span>
+1018 <span class="comment">%</span>
+1019 <span class="comment">%     hTasks.hCounter = planScan.hCounter;</span>
+1020 <span class="comment">%     hTasks.hScan = planScan.hScan;</span>
+1021 <span class="comment">%     % planScan.hScan(1),(2)</span>
+1022 <span class="comment">%     hTasks.hPulse = planScan.hPulse;</span>
+1023 <span class="comment">%     % planScan.hScan(1),(2)</span>
+1024 <span class="comment">%</span>
+1025 <span class="comment">%     DupCount = DAQmxGet(planScan.hCounter, 'CI.DupCountPrevent', 'Dev1/ctr0');</span>
+1026 <span class="comment">%     DAQmxSet(planScan.hCounter, 'CI.DupCountPrevent', 'Dev1/ctr0',1);</span>
+1027 <span class="comment">% end</span>
+1028     
+1029 
+1030 <a name="_sub23" href="#_subfunctions" class="code">function planScan = PlanScan(Scan,hObject, eventdata, handles)</a>
+1031 <span class="keyword">global</span> gConfocal;
+1032 
+1033 bScanX = ~get(handles.bFixVx,<span class="string">'Value'</span>);
+1034 bScanY = ~get(handles.bFixVy,<span class="string">'Value'</span>);
+1035 bScanZ = ~get(handles.bFixVz,<span class="string">'Value'</span>);
+1036 bScanDT = ~get(handles.bFixDT,<span class="string">'Value'</span>);
+1037 
+1038 <span class="keyword">if</span> bScanX
+1039     VV{1} = Scan.minVx:(Scan.maxVx-Scan.minVx)/(Scan.NVx-1):Scan.maxVx;
+1040     VVRange{1}= [min(VV{1}) max(VV{1})];
+1041     VV{1} = VV{1} + gConfocal.XOffSet;
+1042 
+1043 <span class="keyword">else</span>
+1044     VV{1} =  gConfocal.XOffSet + Scan.FixVx; 
+1045     VVRange{1}= [min(VV{1}) max(VV{1})] - gConfocal.XOffSet;
+1046 <span class="keyword">end</span>
+1047 <span class="keyword">if</span> bScanY
+1048     VV{2} =  Scan.minVy:(Scan.maxVy-Scan.minVy)/(Scan.NVy-1):Scan.maxVy;
+1049     VVRange{2}= [min(VV{2}) max(VV{2})];
+1050     VV{2} = VV{2} + gConfocal.YOffSet;
+1051 
+1052 <span class="keyword">else</span>
+1053     VV{2} =  gConfocal.YOffSet + Scan.FixVy; 
+1054     VVRange{2}= [min(VV{2}) max(VV{2})] - gConfocal.YOffSet;
+1055 <span class="keyword">end</span>
+1056 <span class="keyword">if</span> bScanZ
+1057     VV{3} = Scan.minVz:(Scan.maxVz-Scan.minVz)/(Scan.NVz-1):Scan.maxVz;
+1058     VVRange{3}= [min(VV{3}) max(VV{3})];
+1059 <span class="keyword">else</span>
+1060     VV{3} = Scan.FixVz; 
+1061     VVRange{3}= [min(VV{3}) max(VV{3})];
+1062 <span class="keyword">end</span>
+1063 <span class="keyword">if</span> bScanDT
+1064     VV{4} = Scan.minDT:(Scan.maxDT-Scan.minDT)/(Scan.NDT-1):Scan.maxDT;
+1065     VVRange{4}= [min(VV{4}) max(VV{4})];
+1066 <span class="keyword">elseif</span> bScanZ &amp;&amp; ~bScanX &amp;&amp; ~bScanY
+1067     error(<span class="string">'Please scan in 2D (XZ or YZ) rather than only in Z.'</span>);
+1068 <span class="keyword">else</span>
+1069     VV{4} = Scan.FixDT/2; 
+1070     VVRange{4}= [min(VV{4}) max(VV{4})];
+1071 <span class="keyword">end</span>
+1072 
+1073 PS = [1 bScanX 1; 2 bScanY 2; 3 bScanZ 3; 4 bScanDT 4];
+1074 PS = sortrows(PS,[-2 3]);
+1075 
+1076 Label{1} = <span class="string">'V_x'</span>;
+1077 Label{2} = <span class="string">'V_y'</span>;
+1078 Label{3} = <span class="string">'V_z'</span>;
+1079 Label{4} = <span class="string">'DT'</span>;
+1080 
+1081 <span class="comment">%Set Continuous</span>
+1082 planScan.Cont = [VV{PS(1,1)}(1) VV{PS(1,1)} fliplr(VV{PS(1,1)})];
+1083 planScan.ContRange = VVRange{PS(1,1)};
+1084 planScan.WhatCont = PS(1,1);
+1085 planScan.NRead = (length(planScan.Cont)-1)/2;
+1086 planScan.LabelCont = Label{PS(1,1)};
+1087 
+1088 planScan.FL = VV{PS(2,1)};
+1089 planScan.WhatFL = PS(2,1);
+1090 planScan.FLRange = VVRange{PS(2,1)};
+1091 planScan.LabelFL = Label{PS(2,1)};
+1092 planScan.Ntot = planScan.NRead*length(planScan.FL);
+1093 
+1094 planScan.SL = VV{PS(3,1)};
+1095 planScan.WhatSL = PS(3,1);
+1096 planScan.SLRange = VVRange{PS(3,1)};
+1097 planScan.LabelSL = Label{PS(3,1)};
+1098 
+1099 planScan.TL = VV{PS(4,1)};
+1100 planScan.WhatTL = PS(4,1);
+1101 planScan.TLRange = VVRange{PS(4,1)};
+1102 planScan.LabelTL = Label{PS(4,1)};
+1103 
+1104 planScan.ND = min([2 sum(PS(:,2))]); <span class="comment">% Number of Dimensions to plot</span>
+1105 
+1106 planScan.SizeImg = [length(planScan.FL) planScan.NRead ];
+1107 
+1108 planScan.DTloop = find(PS(:,1)==4)-1;
+1109 
+1110 planScan.hCounter = [];
+1111 planScan.hPulse = [];
+1112 planScan.hScan = [];
+1113 
+1114 <a name="_sub24" href="#_subfunctions" class="code">function CallImageSetXYVoltage(scr,eventdata,arg1,arg2)</a>
+1115 <a href="#_sub49" class="code" title="subfunction ImageSetXYVoltage(what,hObject, eventdata, handles)">ImageSetXYVoltage</a>(<span class="string">'Cursor'</span>,arg1,eventdata,arg2);
+1116 
+1117 <span class="comment">%WriteVoltage('Dev1/ao0',Scan.FixVx);</span>
+1118 <span class="comment">%WriteVoltage('Dev1/ao1',Scan.FixVy);</span>
+1119 <a name="_sub25" href="#_subfunctions" class="code">function readArray = ReadCounter(task,N)</a>
+1120 numSampsPerChan = N;
+1121 timeout = N/4; <span class="comment">%No way you need 0.25 sec to read each data point</span>
+1122 readArray = zeros(1,N);
+1123 <span class="keyword">global</span> gmSEQ
+1124 <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'SPCM'</span>)
+1125     [status, readArray]= <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxReadCounterU32.html" class="code" title="function [status, readArray, aux]=DAQmxReadCounterU32(taskHandle, numSampsPerChan,timeout, readArray, arraySizeInSamps, sampsPerChanRead )">DAQmxReadCounterU32</a>(task, numSampsPerChan, timeout, zeros(1,numSampsPerChan), numSampsPerChan, libpointer(<span class="string">'int32Ptr'</span>,0) ); 
+1126 <span class="keyword">elseif</span> strcmp(gmSEQ.meas,<span class="string">'APD'</span>)
+1127     [status, readArray] = <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'ReadAnalogVoltage'</span>,task, numSampsPerChan, timeout);
+1128 <span class="keyword">end</span>
+1129 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1130 
+1131 
+1132 
+1133 <span class="comment">% function task = SetCounter(N)</span>
+1134 <span class="comment">% DAQmx_Val_Volts= 10348; % measure volts</span>
+1135 <span class="comment">% DAQmx_Val_Rising = 10280; % Rising</span>
+1136 <span class="comment">% DAQmx_Val_FiniteSamps = 10178; % Finite Samples</span>
+1137 <span class="comment">% DAQmx_Val_CountUp = 10128; % Count Up</span>
+1138 <span class="comment">% DAQmx_Val_CountDown = 10124; % Count Down</span>
+1139 <span class="comment">% DAQmx_Val_GroupByChannel = 0; % Group per channel</span>
+1140 <span class="comment">% DAQmx_Val_ContSamps =10123; % Continuous Samples</span>
+1141 <span class="comment">%</span>
+1142 <span class="comment">% [ status, TaskName, task ] = DAQmxCreateTask([]);</span>
+1143 <span class="comment">%</span>
+1144 <span class="comment">% if status,</span>
+1145 <span class="comment">% disp(['NI: Create Counter Task  :' num2str(status)]);</span>
+1146 <span class="comment">% end</span>
+1147 <span class="comment">% status = DAQmxCreateCICountEdgesChan(task,'Dev1/ctr0','',...</span>
+1148 <span class="comment">%     DAQmx_Val_Rising , 0, DAQmx_Val_CountUp);</span>
+1149 <span class="comment">%</span>
+1150 <span class="comment">% if status,</span>
+1151 <span class="comment">% disp(['NI: Create Counter       :' num2str(status)]);</span>
+1152 <span class="comment">% end</span>
+1153 <span class="comment">% status = DAQmxCfgSampClkTiming(task,'/Dev1/PFI13',1.0,...</span>
+1154 <span class="comment">%     DAQmx_Val_Rising,DAQmx_Val_FiniteSamps ,N);</span>
+1155 <span class="comment">% if status,</span>
+1156 <span class="comment">% disp(['NI: Cofigure the Clk     :' num2str(status)]);</span>
+1157 <span class="comment">% end</span>
+1158 
+1159 <a name="_sub26" href="#_subfunctions" class="code">function [task] = SetCounter(varargin)</a>
+1160 <span class="comment">%varargin(1) is the number of total samples</span>
+1161 <span class="comment">%varargin(2) is the frequency of the gating to expect</span>
+1162 <span class="comment">% Initialize DAQ</span>
+1163 <span class="keyword">global</span> gmSEQ
+1164 <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'SPCM'</span>)
+1165     [status, task ] = <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'SetCounter'</span>,varargin{1});
+1166 <span class="keyword">elseif</span> strcmp(gmSEQ.meas,<span class="string">'APD'</span>)
+1167     [status, task ] = <a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>(<span class="string">'CreateAIChannel'</span>,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Ctr Trig'</span>),varargin{1},varargin{2});
+1168 <span class="keyword">end</span>
+1169 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1170 
+1171 <a name="_sub27" href="#_subfunctions" class="code">function task = SetXYOutPut(planScan,rate,hObject, eventdata, handles)</a>
+1172 DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+1173 DAQmx_Val_Rising = 10280; <span class="comment">% Rising</span>
+1174 DAQmx_Val_FiniteSamps = 10178; <span class="comment">% Finite Samples</span>
+1175 DAQmx_Val_CountUp = 10128; <span class="comment">% Count Up</span>
+1176 DAQmx_Val_CountDown = 10124; <span class="comment">% Count Down</span>
+1177 DAQmx_Val_GroupByChannel = 0; <span class="comment">% Group per channel</span>
+1178 
+1179 <span class="keyword">switch</span> planScan.WhatCont
+1180     <span class="keyword">case</span> 1
+1181         Device = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>);
+1182     <span class="keyword">case</span> 2
+1183         Device = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>);
+1184     <span class="keyword">case</span> 3
+1185         Device = <span class="string">'Obj_Piezo'</span>;
+1186     <span class="keyword">case</span> 4
+1187         disp(<span class="string">'This functionality is not supported! 2007-08-23'</span>);
+1188         <span class="keyword">return</span>;
+1189 <span class="keyword">end</span>
+1190 
+1191 V = planScan.Cont;
+1192 N = length(planScan.Cont);
+1193 
+1194 <span class="comment">%Setting the clock</span>
+1195 [ status, TaskName, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+1196 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1197     
+1198 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAOVoltageChan.html" class="code" title="function [status,task,chans] = DAQmxCreateAOVoltageChan(task,chans,minVal,maxVal,Units)">DAQmxCreateAOVoltageChan</a>(task,Device,-10,10,DAQmx_Val_Volts);
+1199 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1200     
+1201 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCfgSampClkTiming.html" class="code" title="function [status] = DAQmxCfgSampClkTiming(task,source,rate,activeEdge,sampleMode,sampsPerChanToAcquire)">DAQmxCfgSampClkTiming</a>(task,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Ctr Trig'</span>),rate,<span class="keyword">...</span>
+1202         DAQmx_Val_Rising,DAQmx_Val_FiniteSamps,N);
+1203 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1204 
+1205     
+1206 empty_ptr = libpointer(<span class="string">'doublePtr'</span>,[]);
+1207 zero_ptr = libpointer(<span class="string">'int32Ptr'</span>,zeros(1,N));
+1208 <span class="comment">%    zero_ptr = libpointer('uint32Ptr',0);   %The number of events counted by the counter</span>
+1209 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogF64.html" class="code" title="function [status, a, b]=DAQmxWriteAnalogF64(taskHandle, numSampsPerChan, autoStart,timeout, dataLayout, writeArray, sampsPerChanWritten)">DAQmxWriteAnalogF64</a>(task, N, 0, 10,<span class="keyword">...</span>
+1210         DAQmx_Val_GroupByChannel, V, zero_ptr);
+1211 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1212 
+1213 <span class="comment">% %%%% Fast Scan</span>
+1214 <span class="comment">% if get(handles.bFastScan,'Value')</span>
+1215 <span class="comment">%     switch planScan.WhatFL</span>
+1216 <span class="comment">%     case 1</span>
+1217 <span class="comment">%         DeviceFL = 'Dev1/ao0';</span>
+1218 <span class="comment">%     case 2</span>
+1219 <span class="comment">%         DeviceFL = 'Dev1/ao1';</span>
+1220 <span class="comment">%     case 3</span>
+1221 <span class="comment">%         DeviceFL = 'Obj_Piezo';</span>
+1222 <span class="comment">%     case 4</span>
+1223 <span class="comment">%         disp('This functionality is not supported! 2014-05-24');</span>
+1224 <span class="comment">%         return;</span>
+1225 <span class="comment">%     end</span>
+1226 <span class="comment">%</span>
+1227 <span class="comment">%     VFL = [planScan.FL fliplr(planScan.FL)];</span>
+1228 <span class="comment">%     NFL = 2*length(planScan.FL);</span>
+1229 <span class="comment">%     rateFL = rate/N;</span>
+1230 <span class="comment">%</span>
+1231 <span class="comment">%     [ statusFL, TaskNameFL, taskFL ] = DAQmxCreateTask([]);</span>
+1232 <span class="comment">%     if statusFL,</span>
+1233 <span class="comment">%         disp(['NI: Create AO TaskFL       :' num2str(statusFL)]);</span>
+1234 <span class="comment">%     end</span>
+1235 <span class="comment">%</span>
+1236 <span class="comment">%     statusFL = DAQmxCreateAOVoltageChan(taskFL,DeviceFL,-10,10,DAQmx_Val_Volts);</span>
+1237 <span class="comment">%     if statusFL,</span>
+1238 <span class="comment">%         disp(['NI: Create AO ChannelFL    :' num2str(statusFL)]);</span>
+1239 <span class="comment">%     end</span>
+1240 <span class="comment">%</span>
+1241 <span class="comment">%     statusFL = DAQmxCfgSampClkTiming(taskFL,'/Dev1/PFI13',rateFL,...</span>
+1242 <span class="comment">%             DAQmx_Val_Rising,DAQmx_Val_FiniteSamps,NFL);</span>
+1243 <span class="comment">%     if statusFL,</span>
+1244 <span class="comment">%         disp(['NI: Config Sample ClockFL  :' num2str(statusFL)]);</span>
+1245 <span class="comment">%     end</span>
+1246 <span class="comment">%</span>
+1247 <span class="comment">%     empty_ptr = libpointer('doublePtr',[]);</span>
+1248 <span class="comment">%     zero_ptr = libpointer('int32Ptr',zeros(1,NFL));</span>
+1249 <span class="comment">%     %    zero_ptr = libpointer('uint32Ptr',0);   %The number of events counted by the counter</span>
+1250 <span class="comment">%     statusFL = DAQmxWriteAnalogF64(taskFL, NFL, 0, 10,...</span>
+1251 <span class="comment">%             DAQmx_Val_GroupByChannel, VFL, zero_ptr);</span>
+1252 <span class="comment">%     if statusFL,</span>
+1253 <span class="comment">%     disp(['NI: Write Analog F64     :' num2str(statusFL)])</span>
+1254 <span class="comment">%     end</span>
+1255 <span class="comment">%     task = [task taskFL];</span>
+1256 <span class="comment">% end</span>
+1257 
+1258 
+1259 <a name="_sub28" href="#_subfunctions" class="code">function task = SetXYAlign(V,N,rate)</a>
+1260 DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+1261 DAQmx_Val_Rising = 10280; <span class="comment">% Rising</span>
+1262 DAQmx_Val_FiniteSamps = 10178; <span class="comment">% Finite Samples</span>
+1263 DAQmx_Val_CountUp = 10128; <span class="comment">% Count Up</span>
+1264 DAQmx_Val_CountDown = 10124; <span class="comment">% Count Down</span>
+1265 DAQmx_Val_GroupByChannel = 0; <span class="comment">% Group per channel</span>
+1266 
+1267 <span class="comment">%Setting the clock</span>
+1268 [ status, TaskName, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+1269 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1270 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAOVoltageChan.html" class="code" title="function [status,task,chans] = DAQmxCreateAOVoltageChan(task,chans,minVal,maxVal,Units)">DAQmxCreateAOVoltageChan</a>(task,<span class="string">'Dev1/ao0:1'</span>,-10,10,DAQmx_Val_Volts);
+1271 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1272 
+1273 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCfgSampClkTiming.html" class="code" title="function [status] = DAQmxCfgSampClkTiming(task,source,rate,activeEdge,sampleMode,sampsPerChanToAcquire)">DAQmxCfgSampClkTiming</a>(task,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Ctr Trig'</span>),rate,<span class="keyword">...</span>
+1274     DAQmx_Val_Rising,DAQmx_Val_FiniteSamps,N);
+1275 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1276 
+1277 empty_ptr = libpointer(<span class="string">'doublePtr'</span>,[]);
+1278 zero_ptr=libpointer(<span class="string">'int32Ptr'</span>,zeros(1,2*N));
+1279 <span class="comment">%    zero_ptr = libpointer('uint32Ptr',0);   %The number of events counted by the counter</span>
+1280 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogF64.html" class="code" title="function [status, a, b]=DAQmxWriteAnalogF64(taskHandle, numSampsPerChan, autoStart,timeout, dataLayout, writeArray, sampsPerChanWritten)">DAQmxWriteAnalogF64</a>(task, N, 0, 10,<span class="keyword">...</span>
+1281     DAQmx_Val_GroupByChannel, V, zero_ptr);
+1282 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1283 
+1284 <a name="_sub29" href="#_subfunctions" class="code">function task = SetScanZ(V,N,rate)</a>
+1285 DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+1286 DAQmx_Val_Rising = 10280; <span class="comment">% Rising</span>
+1287 DAQmx_Val_FiniteSamps = 10178; <span class="comment">% Finite Samples</span>
+1288 DAQmx_Val_CountUp = 10128; <span class="comment">% Count Up</span>
+1289 DAQmx_Val_CountDown = 10124; <span class="comment">% Count Down</span>
+1290 DAQmx_Val_GroupByChannel = 0; <span class="comment">% Group per channel</span>
+1291 
+1292 <span class="comment">%Setting the clock</span>
+1293 [ status, TaskName, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+1294 disp([<span class="string">'NI: Create AO Task       :'</span> num2str(status)]);
+1295 
+1296 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAOVoltageChan.html" class="code" title="function [status,task,chans] = DAQmxCreateAOVoltageChan(task,chans,minVal,maxVal,Units)">DAQmxCreateAOVoltageChan</a>(task,<span class="string">'Dev1/ao2'</span>,-10,10,DAQmx_Val_Volts);
+1297 disp([<span class="string">'NI: Create AO Channel    :'</span> num2str(status)]);
+1298 
+1299 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCfgSampClkTiming.html" class="code" title="function [status] = DAQmxCfgSampClkTiming(task,source,rate,activeEdge,sampleMode,sampsPerChanToAcquire)">DAQmxCfgSampClkTiming</a>(task,<span class="string">'/Dev1/PFI13'</span>,rate,<span class="keyword">...</span>
+1300     DAQmx_Val_Rising,DAQmx_Val_FiniteSamps,N);
+1301 disp([<span class="string">'NI: Config Sample Clock  :'</span> num2str(status)]);
+1302 
+1303 empty_ptr = libpointer(<span class="string">'doublePtr'</span>,[]);
+1304 zero_ptr=libpointer(<span class="string">'int32Ptr'</span>,zeros(1,2*N));
+1305 <span class="comment">%    zero_ptr = libpointer('uint32Ptr',0);   %The number of events counted by the counter</span>
+1306 status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogF64.html" class="code" title="function [status, a, b]=DAQmxWriteAnalogF64(taskHandle, numSampsPerChan, autoStart,timeout, dataLayout, writeArray, sampsPerChanWritten)">DAQmxWriteAnalogF64</a>(task, N, 0, 10,<span class="keyword">...</span>
+1307     DAQmx_Val_GroupByChannel, V, zero_ptr);
+1308 disp([<span class="string">'NI: Write Analog F64     :'</span> num2str(status)])
+1309 
+1310 <span class="comment">%%%% Joonhee (05/24/2014)</span>
+1311 <a name="_sub30" href="#_subfunctions" class="code">function task = ScanVoltage(what,minVoltage,maxVoltage,freq)</a>
+1312 DAQmx_Val_Volts = 10348; <span class="comment">% measure volts</span>
+1313 
+1314 <span class="keyword">switch</span> what
+1315     <span class="keyword">case</span> {1,<span class="string">'Dev1/ao0'</span>}
+1316         Device = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>);
+1317     <span class="keyword">case</span> {2,<span class="string">'Dev1/ao1'</span>}
+1318         Device = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>);
+1319     <span class="keyword">case</span> {3,<span class="string">'Obj_Piezo'</span>}
+1320         Device = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'MCL Piezo'</span>);
+1321         
+1322 <span class="comment">%         % #EO</span>
+1323 <span class="comment">%         global EO_handle;</span>
+1324 
+1325         <span class="keyword">if</span> Voltage &gt; 100
+1326             Voltage = 100;
+1327         <span class="keyword">end</span>
+1328         <span class="keyword">if</span> Voltage &lt; 0
+1329             Voltage = 0;
+1330         <span class="keyword">end</span>
+1331 
+1332 <span class="comment">%         calllib('EO-Drive','EO_Move', EO_handle, Voltage);</span>
+1333         <span class="comment">% #EO</span>
+1334        
+1335         
+1336         <span class="keyword">return</span>;
+1337         
+1338     <span class="keyword">case</span> 4
+1339         <span class="keyword">return</span>;
+1340 <span class="comment">%     case 'ao_2'</span>
+1341 <span class="comment">%         Device = 'Dev1/ao2';</span>
+1342 <span class="comment">%     case 'ao_3'</span>
+1343 <span class="comment">%         Device = 'Dev1/ao3';</span>
+1344     <span class="keyword">otherwise</span>
+1345         disp(<span class="string">'Error in Write Voltage: I dont get it!'</span>);
+1346 <span class="keyword">end</span>
+1347 
+1348 [ status, TaskName, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+1349 status = status + <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAOVoltageChan.html" class="code" title="function [status,task,chans] = DAQmxCreateAOVoltageChan(task,chans,minVal,maxVal,Units)">DAQmxCreateAOVoltageChan</a>(task,Device,-10,10,DAQmx_Val_Volts);
+1350 status = status + <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogScalarF64.html" class="code" title="function [status, task] = DAQmxWriteAnalogScalarF64(task,bAutoStart,WaitSec,Scalar)">DAQmxWriteAnalogScalarF64</a>(task,1,0,Voltage);
+1351 <span class="keyword">if</span> status ~= 0
+1352     disp([<span class="string">'Error in writing voltage in Device '</span> Device]);
+1353 <span class="keyword">end</span>
+1354 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(task);
+1355 
+1356 
+1357 <a name="_sub31" href="#_subfunctions" class="code">function task = WriteVoltage(what,Voltage)</a>
+1358 DAQmx_Val_Volts= 10348; <span class="comment">% measure volts</span>
+1359 lower_bound = -10;
+1360 <span class="keyword">switch</span> what
+1361     <span class="keyword">case</span> {1,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>), }
+1362         Device = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>);
+1363     <span class="keyword">case</span> {2,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>)}
+1364         Device = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>);
+1365     <span class="keyword">case</span> {3,<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'MCL Piezo'</span>), <span class="string">'Obj_Piezo'</span>}
+1366         Device = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'MCL Piezo'</span>);
+1367 <span class="comment">%         lower_bound = 0;</span>
+1368     <span class="keyword">case</span> {4}
+1369         <span class="string">'Unknown Case Write Voltage line 1366'</span>;
+1370         <span class="keyword">return</span> 
+1371     <span class="keyword">case</span> {5}
+1372         <span class="string">'Unknown Case Write Voltage line 1369'</span>
+1373         <span class="keyword">return</span>
+1374     <span class="keyword">otherwise</span>
+1375         disp(<span class="string">'Error in Write Voltage: I dont get it!'</span>);
+1376 <span class="keyword">end</span>
+1377 
+1378 [ status, TaskName, task ] = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateTask.html" class="code" title="function [status, taskname, taskhandle] = DAQmxCreateTask(taskname)">DAQmxCreateTask</a>([]);
+1379 status = status + <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxCreateAOVoltageChan.html" class="code" title="function [status,task,chans] = DAQmxCreateAOVoltageChan(task,chans,minVal,maxVal,Units)">DAQmxCreateAOVoltageChan</a>(task,Device,lower_bound,10,DAQmx_Val_Volts);
+1380 status = status + <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWriteAnalogScalarF64.html" class="code" title="function [status, task] = DAQmxWriteAnalogScalarF64(task,bAutoStart,WaitSec,Scalar)">DAQmxWriteAnalogScalarF64</a>(task,1,0,Voltage);
+1381 <span class="keyword">if</span> status ~= 0
+1382     disp([<span class="string">'Error in writing voltage in Device '</span> Device]);
+1383 <span class="keyword">end</span>
+1384 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(task);
+1385 
+1386 <a name="_sub32" href="#_subfunctions" class="code">function Scan = GetScanValues(Scan,hObject, eventdata, handles)</a>
+1387 
+1388 Scan.minVx = eval(get(handles.minVx,<span class="string">'String'</span>));
+1389 Scan.maxVx = eval(get(handles.maxVx,<span class="string">'String'</span>));
+1390 Scan.NVx = eval(get(handles.NVx,<span class="string">'String'</span>));
+1391 Scan.bFixVx = get(handles.bFixVx,<span class="string">'Value'</span>);
+1392 Scan.FixVx = eval(get(handles.FixVx,<span class="string">'String'</span>));
+1393 
+1394 Scan.minVy = eval(get(handles.minVy,<span class="string">'String'</span>));
+1395 Scan.maxVy = eval(get(handles.maxVy,<span class="string">'String'</span>));
+1396 Scan.NVy = eval(get(handles.NVy,<span class="string">'String'</span>));
+1397 Scan.bFixVy = get(handles.bFixVy,<span class="string">'Value'</span>);
+1398 Scan.FixVy = eval(get(handles.FixVy,<span class="string">'String'</span>));
+1399 
+1400 Scan.minVz = eval(get(handles.minVz,<span class="string">'String'</span>));
+1401 Scan.maxVz = eval(get(handles.maxVz,<span class="string">'String'</span>));
+1402 Scan.NVz = eval(get(handles.NVz,<span class="string">'String'</span>));
+1403 Scan.bFixVz = get(handles.bFixVz,<span class="string">'Value'</span>);
+1404 Scan.FixVz = eval(get(handles.FixVz,<span class="string">'String'</span>));
+1405 
+1406 Scan.minDT = eval(get(handles.minDT,<span class="string">'String'</span>));
+1407 Scan.maxDT = eval(get(handles.maxDT,<span class="string">'String'</span>));
+1408 Scan.NDT = eval(get(handles.NDT,<span class="string">'String'</span>));
+1409 Scan.bFixDT = get(handles.bFixDT,<span class="string">'Value'</span>);
+1410 Scan.FixDT = eval(get(handles.FixDT,<span class="string">'String'</span>));
+1411 
+1412 
+1413 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1414 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1415 <span class="comment">%%%%%%%%%%%%%   IageSaveImage                    %%%%%%%%%%%%%%%</span>
+1416 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1417 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1418 <a name="_sub33" href="#_subfunctions" class="code">function ImageSaveImage(what,hObject, eventdata, handles)</a>
+1419 <span class="keyword">global</span> gSaveImg
+1420 <span class="comment">%Determine what to do</span>
+1421 <span class="keyword">switch</span> what
+1422     <span class="keyword">case</span> <span class="string">'Save'</span>
+1423         <a href="#_sub36" class="code" title="subfunction SaveImage(what,hObject, eventdata, handles)">SaveImage</a>(<span class="string">'Save'</span>,hObject, eventdata, handles);
+1424     <span class="keyword">case</span> <span class="string">'ChangeFileName'</span>
+1425         <a href="#_sub35" class="code" title="subfunction ChangeFileName(hObject, eventdata, handles)">ChangeFileName</a>(hObject, eventdata, handles);
+1426     <span class="keyword">case</span> <span class="string">'Edit'</span>
+1427         <a href="#_sub36" class="code" title="subfunction SaveImage(what,hObject, eventdata, handles)">SaveImage</a>(<span class="string">'Edit'</span>,hObject, eventdata, handles);
+1428     <span class="keyword">case</span> <span class="string">'RePlot'</span>
+1429         <a href="#_sub34" class="code" title="subfunction RePlot(hObject, eventdata, handles)">RePlot</a>(hObject, eventdata, handles);
+1430     <span class="keyword">otherwise</span>
+1431 <span class="keyword">end</span>
+1432 
+1433 
+1434 <a name="_sub34" href="#_subfunctions" class="code">function RePlot(hObject, eventdata, handles)</a>
+1435 
+1436 <span class="keyword">if</span> ~get(handles.bMinThresh,<span class="string">'Value'</span>)&amp;&amp;~get(handles.bMaxThresh,<span class="string">'Value'</span>)
+1437     caxis auto
+1438     <span class="keyword">return</span>
+1439 <span class="keyword">end</span>
+1440 
+1441 v=caxis;
+1442 <span class="keyword">if</span> get(handles.bMinThresh,<span class="string">'Value'</span>)
+1443     MinThresh = eval(get(handles.MinThresh,<span class="string">'String'</span>));
+1444 <span class="keyword">else</span> MinThresh=v(1);
+1445 <span class="keyword">end</span>
+1446 
+1447 <span class="keyword">if</span> get(handles.bMaxThresh,<span class="string">'Value'</span>)
+1448     MaxThresh = eval(get(handles.MaxThresh,<span class="string">'String'</span>));
+1449 <span class="keyword">else</span> MaxThresh=v(2);
+1450 <span class="keyword">end</span>
+1451 
+1452 caxis([MinThresh MaxThresh]);
+1453 xlabel(handles.axes1,<span class="string">'distance [um]'</span>);
+1454 ylabel(handles.axes1,<span class="string">'distance [um]'</span>);
+1455     
+1456 <span class="comment">%</span>
+1457 <span class="comment">% %h = imagesc(ISC,'XData',sImage.XData,'YData',sImage.YData);</span>
+1458 <span class="comment">% h = imagesc(ISC,'XData',sImage.XData,'YData',sImage.YData,...</span>
+1459 <span class="comment">%     'ButtonDownFcn',{@CallImageSetXYVoltage,hObject,handles},'Parent',handles.axes1);</span>
+1460 <span class="comment">% daspect(handles.axes1,[1 1 1]);</span>
+1461 <span class="comment">% colormap(handles.axes1,pink);</span>
+1462 <span class="comment">% hc = colorbar('location','eastoutside');%,'peer',handles.axes1);</span>
+1463 <span class="comment">% xlabel(handles.axes1,'distance [um]');</span>
+1464 <span class="comment">% ylabel(handles.axes1,'distance [um]');</span>
+1465 
+1466 <a name="_sub35" href="#_subfunctions" class="code">function ChangeFileName(hObject, eventdata, handles)</a>
+1467 <span class="keyword">global</span> gSaveImg;
+1468 
+1469 file = [gSaveImg.path gSaveImg.file];
+1470 [file, path, filterindex] = uiputfile(<span class="string">'Image*'</span>, <span class="string">'Save File As'</span>,file);
+1471 
+1472 <span class="comment">% Added if statement in case user presses &quot;Cancel&quot;</span>
+1473 <span class="comment">% in dialog box</span>
+1474 <span class="keyword">if</span> (file)
+1475     gSaveImg.path = path;
+1476     gSaveImg.file = file;
+1477 
+1478     set(handles.strFileName,<span class="string">'String'</span>,gSaveImg.file);
+1479 <span class="keyword">end</span>
+1480 
+1481 <a name="_sub36" href="#_subfunctions" class="code">function SaveImage(what,hObject, eventdata, handles)</a>
+1482 <span class="keyword">global</span> gSaveImg gScan gConfocal;
+1483 
+1484 <span class="comment">%get(handles.bFixVx,'Value')</span>
+1485 
+1486 <span class="keyword">switch</span> what
+1487     <span class="keyword">case</span> <span class="string">'Save'</span>
+1488         bSave = true;
+1489     <span class="keyword">case</span> <span class="string">'Edit'</span>
+1490         bSave = false;
+1491 <span class="keyword">end</span>
+1492 
+1493 <span class="keyword">if</span> bSave 
+1494     now = clock;
+1495     date = [num2str(now(1)),<span class="string">'-'</span>,num2str(now(2)),<span class="string">'-'</span>,num2str(round(now(3)))];
+1496     fullPath=fullfile(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Data'</span>),date,<span class="string">'\'</span>);
+1497     <span class="keyword">if</span> ~exist(fullPath,<span class="string">'dir'</span>)
+1498         mkdir(fullPath);
+1499     <span class="keyword">end</span>
+1500 gSaveImg.path = fullPath;
+1501 
+1502 gSaveImg.file = [<span class="string">'Image_'</span> date <span class="string">'.txt'</span>];
+1503 set(handles.strFileName,<span class="string">'String'</span>,gSaveImg.file);
+1504     ND = 4 - ( gScan.bFixVx + gScan.bFixVy + gScan.bFixVz + gScan.bFixDT );
+1505 <span class="keyword">else</span> 
+1506     ND = 2; 
+1507 <span class="keyword">end</span> 
+1508 
+1509 bEPS = get(handles.bSaveImgEPS,<span class="string">'Value'</span>);
+1510 bData = get(handles.bSaveImgData,<span class="string">'Value'</span>);
+1511 
+1512 <span class="comment">%Get image from plot</span>
+1513 sAxes = get(handles.axes1);
+1514 sImage = get(sAxes.Children(end));
+1515 <span class="keyword">if</span> ND == 1 
+1516     Data = [ sImage.XData' sImage.YData' ];
+1517 <span class="keyword">else</span>
+1518     Data = sImage.CData;
+1519 <span class="keyword">end</span>
+1520 
+1521 <span class="comment">%File name and prompt</span>
+1522 file = [gSaveImg.path gSaveImg.file];
+1523 raw_filename = [gSaveImg.path gSaveImg.file];
+1524 bOverWrite = get(handles.bOverwrite,<span class="string">'Value'</span>);
+1525 
+1526 <span class="keyword">if</span> ~bOverWrite
+1527     mfile = strrep(file,<span class="string">'.txt'</span>,<span class="string">'*'</span>);
+1528     mfilename = strrep(gSaveImg.file,<span class="string">'.txt'</span>,<span class="string">''</span>);
+1529     A = ls(mfile);
+1530     ImgN = 0;
+1531     <span class="keyword">for</span> f = 1:size(A,1)
+1532         sImgN = sscanf(A(f,:),[mfilename <span class="string">'_Img%d.txt'</span>]);
+1533         <span class="keyword">if</span> ~isempty(sImgN)
+1534             <span class="keyword">if</span> sImgN &gt; ImgN
+1535                 ImgN = sImgN;
+1536             <span class="keyword">end</span>
+1537         <span class="keyword">end</span>
+1538     <span class="keyword">end</span>
+1539     ImgN = ImgN + 1;
+1540     file = strrep(file,<span class="string">'.txt'</span>,sprintf(<span class="string">'_Img%03d.txt'</span>,ImgN));
+1541 <span class="keyword">end</span>
+1542 
+1543 <span class="comment">%Save File as Data</span>
+1544 <span class="keyword">if</span> bData &amp; bSave
+1545     <span class="comment">%CurrentVz = DAQmxFunctionPool('ReadVoltage',);</span>
+1546     fid = fopen(file,<span class="string">'wt'</span>);
+1547 <span class="comment">%     fprintf(fid,'VxRange: [%f %f] NVx:%d bFixVx:%d FixVx:%f\n',...</span>
+1548 <span class="comment">%         gScan.minVx,gScan.maxVx,gScan.NVx,gScan.bFixVx,gScan.FixVx);</span>
+1549 <span class="comment">%     fprintf(fid,'VyRange: [%f %f] NVy:%d bFixVy:%d FixVy:%f\n',...</span>
+1550 <span class="comment">%         gScan.minVy,gScan.maxVy,gScan.NVy,gScan.bFixVy,gScan.FixVy);</span>
+1551 <span class="comment">%     fprintf(fid,'VzRange: [%f %f] NVz:%d bFixVz:%d FixVz:%f\n',...</span>
+1552 <span class="comment">%         gScan.minVz,gScan.maxVz,gScan.NVz,gScan.bFixVz,gScan.FixVz);</span>
+1553 <span class="comment">%     fprintf(fid,'DTRange: [%f %f] NDT:%d bFixVDT:%d FixVDT:%f\n',...</span>
+1554 <span class="comment">%         gScan.minDT,gScan.maxDT,gScan.NDT,gScan.bFixDT,gScan.FixDT);</span>
+1555     fprintf(fid,<span class="string">'VxRange in distance [um]: [%f %f] NVx:%d bFixVx:%d FixVx:%f\n'</span>,<span class="keyword">...</span>
+1556         gScan.minVx/gConfocal.Vx_per_um,gScan.maxVx/gConfocal.Vx_per_um,gScan.NVx,gScan.bFixVx,gScan.FixVx);
+1557     fprintf(fid,<span class="string">'VyRange in distance [um]: [%f %f] NVy:%d bFixVy:%d FixVy:%f\n'</span>,<span class="keyword">...</span>
+1558         gScan.minVy/gConfocal.Vy_per_um,gScan.maxVy/gConfocal.Vy_per_um,gScan.NVy,gScan.bFixVy,gScan.FixVy);
+1559     fprintf(fid,<span class="string">'VzRange: [%f %f] NVz:%d bFixVz:%d FixVz:%f\n'</span>,<span class="keyword">...</span>
+1560         gScan.minVz,gScan.maxVz,gScan.NVz,gScan.bFixVz,gScan.FixVz);
+1561     fprintf(fid,<span class="string">'DTRange: [%f %f] NDT:%d bFixVDT:%d FixVDT:%f\n'</span>,<span class="keyword">...</span>
+1562         gScan.minDT,gScan.maxDT,gScan.NDT,gScan.bFixDT,gScan.FixDT);
+1563 
+1564     fprintf(fid,<span class="string">'Size: [%.0f %.0f]\n'</span>,size(Data));
+1565     fprintf(fid,<span class="string">'%.3f\n'</span>,Data');
+1566     fprintf(fid,<span class="string">'\nNotes: %s'</span>,get(handles.UploadedNotes,<span class="string">'String'</span>)); <span class="comment">%this is where you can put notes in txt file</span>
+1567     fprintf(fid,<span class="string">'\nTime: %s'</span>,datestr(datenum(now), <span class="string">'yyyy-mm-dd_HH-MM-SS'</span>));
+1568     fclose(fid);
+1569 <span class="keyword">end</span>
+1570 <span class="comment">%UpdateName in form</span>
+1571 auxstr = strrep(file,gSaveImg.path,<span class="string">''</span>);
+1572 set(handles.strUploadedFile,<span class="string">'String'</span>,auxstr);
+1573 
+1574 <span class="keyword">global</span> gDataPlot 
+1575 
+1576 <span class="keyword">if</span> get(handles.bExtPlot,<span class="string">'Value'</span>)
+1577     bEPS = 1;
+1578 <span class="keyword">else</span>
+1579     bEPS = 0;
+1580 <span class="keyword">end</span>
+1581 
+1582 <span class="keyword">if</span> bEPS
+1583     file = strrep(file,<span class="string">'.txt'</span>,<span class="string">'.eps'</span>);
+1584     fig = figure(120);
+1585     hca = gca;
+1586     figure(120)
+1587     imagesc(Data,<span class="string">'XData'</span>,sImage.XData,<span class="string">'YData'</span>,sImage.YData,<span class="string">'Parent'</span>,hca);
+1588     daspect(hca,[1 1 1]);
+1589     colormap(hca,pink);
+1590     hc = colorbar(<span class="string">'peer'</span>,hca,<span class="string">'location'</span>,<span class="string">'EastOutside'</span>);
+1591 <span class="comment">%     xlabel(hca,'V_x [volts]');</span>
+1592 <span class="comment">%     ylabel(hca,'V_y [volts]');</span>
+1593     xlabel(hca,<span class="string">'distance [um]'</span>);
+1594     ylabel(hca,<span class="string">'distance [um]'</span>);
+1595 
+1596 <span class="comment">%     title(hca,strcat(strrep(strrep(file,gSaveImg.path,''),'_',' '),' - ',...</span>
+1597 <span class="comment">%         get(handles.UploadedNotes,'String')));</span>
+1598     title(hca,raw_filename);
+1599     
+1600     <span class="comment">%%%%%% Convert to Axes %%%%%%</span>
+1601     AxisPoints = size(Data);
+1602     Nx = AxisPoints(1);
+1603     Ny = AxisPoints(2);
+1604     
+1605     x = (sImage.XData(1) : (sImage.XData(2)-sImage.XData(1)) / (Nx-1) : sImage.XData(2));
+1606     y = (sImage.YData(1) : (sImage.YData(2)-sImage.YData(1)) / (Ny-1) : sImage.YData(2));
+1607     
+1608     <span class="comment">%figure(1)</span>
+1609     <span class="keyword">if</span> length(x) &gt; 2 &amp;&amp; length(y) &gt; 2
+1610         CutData = Data;
+1611 <span class="comment">%         title('Data saved as gDataPlot')</span>
+1612     <span class="keyword">else</span>
+1613         <span class="keyword">if</span> length(x) &gt; 2
+1614             CutData = (Data(:,2))';
+1615             plot(x, CutData, <span class="string">'-b'</span>), hold on, plot(x, CutData, <span class="string">'.r'</span>), hold off
+1616 <span class="comment">%             title('Data saved as gDataPlot')</span>
+1617         <span class="keyword">else</span>
+1618             CutData = Data(2,:);
+1619             plot(y, CutData, <span class="string">'-b'</span>), hold on, plot(y, CutData, <span class="string">'.r'</span>), hold off
+1620 <span class="comment">%             title('Data saved as gDataPlot')</span>
+1621         <span class="keyword">end</span>
+1622     <span class="keyword">end</span>
+1623     
+1624     gDataPlot.X1 = x;
+1625     gDataPlot.X2 = y;
+1626     gDataPlot.Y = CutData;
+1627     <span class="keyword">if</span> bSave, saveas(gcf,file,<span class="string">'eps'</span>);
+1628         close(fig);
+1629     <span class="keyword">end</span>
+1630 <span class="keyword">end</span>
+1631 
+1632 <span class="comment">%Save File as EPS</span>
+1633 <span class="comment">% if bEPS</span>
+1634 <span class="comment">%     file = strrep(file,'.txt','.eps');</span>
+1635 <span class="comment">%     fig = figure;</span>
+1636 <span class="comment">%     hca = gca;</span>
+1637 <span class="comment">%     if ND==1</span>
+1638 <span class="comment">%         plot(hca,sImage.XData,sImage.YData,'r');</span>
+1639 <span class="comment">%</span>
+1640 <span class="comment">%</span>
+1641 <span class="comment">%         gDataPlot.X = sImage.XData;</span>
+1642 <span class="comment">%         gDataPlot.Y = sImage.YData;</span>
+1643 <span class="comment">%</span>
+1644 <span class="comment">%</span>
+1645 <span class="comment">%         %xlabel(sAxes.XLabel.);</span>
+1646 <span class="comment">%     else</span>
+1647 <span class="comment">%         h = imagesc(Data,'XData',sImage.XData,'YData',sImage.YData,'Parent',hca);</span>
+1648 <span class="comment">%         daspect(hca,[1 1 1]);</span>
+1649 <span class="comment">%         colormap(hca,pink);</span>
+1650 <span class="comment">%         hc = colorbar('peer',hca,'location','EastOutside');</span>
+1651 <span class="comment">%         xlabel(hca,'V_x [volts]');</span>
+1652 <span class="comment">%         ylabel(hca,'V_y [volts]');</span>
+1653 <span class="comment">%         title(hca,strcat(strrep(strrep(file,gSaveImg.path,''),'_',' '),' - ',...</span>
+1654 <span class="comment">%             get(handles.UploadedNotes,'String')));</span>
+1655 <span class="comment">%</span>
+1656 <span class="comment">%         gDataPlot.X = sImage.XData;</span>
+1657 <span class="comment">%         gDataPlot.Y = sImage.YData;</span>
+1658 <span class="comment">%         gDataPlot.Z = Data;</span>
+1659 <span class="comment">%</span>
+1660 <span class="comment">%     end</span>
+1661 <span class="comment">%     if bSave, saveas(gcf,file,'eps');</span>
+1662 <span class="comment">%         close(fig);</span>
+1663 <span class="comment">%     end</span>
+1664 <span class="comment">% end</span>
+1665 
+1666 
+1667 
+1668 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1669 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1670 <span class="comment">%%%%%%%%%%%     ImageUpload                       %%%%%%%%%%%%</span>
+1671 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1672 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1673 
+1674 <a name="_sub37" href="#_subfunctions" class="code">function ImageUpload(what, hObject, eventdata, handles)</a>
+1675 
+1676 <span class="keyword">switch</span> what
+1677     <span class="keyword">case</span> <span class="string">'Upload'</span>
+1678         <a href="#_sub40" class="code" title="subfunction Upload(hObject, eventdata, handles)">Upload</a>(hObject, eventdata, handles);
+1679     <span class="keyword">case</span> <span class="string">'UploadNext'</span>
+1680         <a href="#_sub39" class="code" title="subfunction UploadNext(Inc,hObject, eventdata, handles)">UploadNext</a>(1,hObject, eventdata, handles);
+1681     <span class="keyword">case</span> <span class="string">'UploadPrevious'</span>
+1682         <a href="#_sub39" class="code" title="subfunction UploadNext(Inc,hObject, eventdata, handles)">UploadNext</a>(-1,hObject, eventdata, handles);
+1683     <span class="keyword">case</span> <span class="string">'Delete'</span>
+1684         <a href="#_sub38" class="code" title="subfunction DeleteImg(hObject, eventdata, handles)">DeleteImg</a>(hObject, eventdata, handles);
+1685     <span class="keyword">otherwise</span>
+1686 <span class="keyword">end</span>
+1687 
+1688 <a name="_sub38" href="#_subfunctions" class="code">function DeleteImg(hObject, eventdata, handles)</a>
+1689 <span class="keyword">global</span> gSaveImg;
+1690 
+1691 path = [gSaveImg.path];
+1692 file = get(handles.strUploadedFile,<span class="string">'String'</span>);
+1693 
+1694 filename = [path file];
+1695 filename2 = strrep(filename,<span class="string">'.txt'</span>,<span class="string">'.eps'</span>);
+1696 
+1697 Answer=input([<span class="string">'Do you want to delete '</span> filename <span class="string">'?(Yes:Y No:N)'</span>],<span class="string">'s'</span>);
+1698 <span class="keyword">switch</span> Answer
+1699     <span class="keyword">case</span> <span class="string">'Y'</span>
+1700         delete(filename);
+1701         delete(filename2);
+1702     <span class="keyword">otherwise</span>
+1703 <span class="keyword">end</span>
+1704 
+1705 
+1706 <a name="_sub39" href="#_subfunctions" class="code">function UploadNext(Inc,hObject, eventdata, handles)</a>
+1707 <span class="keyword">global</span> gSaveImg;
+1708 
+1709 path = [gSaveImg.path];
+1710 file = get(handles.strUploadedFile,<span class="string">'String'</span>);
+1711 
+1712 <span class="keyword">if</span> Inc == 1
+1713     file = <a href="#_sub43" class="code" title="subfunction [NextFileName, NImgN ]= NextImg(path,file)">NextImg</a>(path,file);
+1714 <span class="keyword">else</span>
+1715     file = <a href="#_sub44" class="code" title="subfunction [PreviousFileName, NImgN ]= PreviousImg(path,file)">PreviousImg</a>(path,file);
+1716 <span class="keyword">end</span>
+1717 
+1718 fid = fopen([path file]);
+1719 <span class="keyword">if</span> fid &gt;0
+1720     fclose(fid);
+1721     set(handles.strUploadedFile,<span class="string">'String'</span>,file);
+1722     [IMG, Info]=<a href="#_sub42" class="code" title="subfunction [IMG, Info]=ReadImageFile(file)">ReadImageFile</a>([path file]);
+1723 
+1724     <a href="#_sub41" class="code" title="subfunction PlotIMG(IMG,Info,hObject, eventdata, handles)">PlotIMG</a>(IMG,Info,hObject, eventdata, handles);
+1725 <span class="keyword">end</span>
+1726 
+1727 
+1728 <a name="_sub40" href="#_subfunctions" class="code">function Upload(hObject, eventdata, handles)</a>
+1729 <span class="keyword">global</span> gSaveImg;
+1730 
+1731 file = [gSaveImg.path];
+1732 [file, path, filterindex] = uigetfile(<span class="string">'Image*.txt'</span>, <span class="string">'Upload Image'</span>,file);
+1733 
+1734 set(handles.strUploadedFile,<span class="string">'String'</span>,file);
+1735 
+1736 [IMG, Info]=<a href="#_sub42" class="code" title="subfunction [IMG, Info]=ReadImageFile(file)">ReadImageFile</a>([path file]);
+1737 
+1738 <a href="#_sub41" class="code" title="subfunction PlotIMG(IMG,Info,hObject, eventdata, handles)">PlotIMG</a>(IMG,Info,hObject, eventdata, handles);
+1739 
+1740 <a name="_sub41" href="#_subfunctions" class="code">function PlotIMG(IMG,Info,hObject, eventdata, handles)</a>
+1741 <span class="keyword">global</span> gRawImg;
+1742 
+1743 imagesc(IMG.Data,<span class="string">'XData'</span>,[IMG.ContRange(1) IMG.ContRange(2)],<span class="string">'YData'</span>,[IMG.FLRange(1) IMG.FLRange(2)],<span class="keyword">...</span>
+1744                 <span class="string">'ButtonDownFcn'</span>,{@<a href="#_sub24" class="code" title="subfunction CallImageSetXYVoltage(scr,eventdata,arg1,arg2)">CallImageSetXYVoltage</a>,hObject,handles},<span class="string">'Parent'</span>,handles.axes1);
+1745 
+1746 daspect(handles.axes1,[1 1 1]);
+1747 colormap(handles.axes1,pink);
+1748 <a href="#_sub34" class="code" title="subfunction RePlot(hObject, eventdata, handles)">RePlot</a>(hObject,eventdata,handles);
+1749 colorbar(<span class="string">'peer'</span>,handles.axes1,<span class="string">'location'</span>,<span class="string">'EastOutside'</span>);
+1750 <span class="comment">%</span>
+1751 <span class="comment">% Info2 =char(Info{:});</span>
+1752 <span class="comment">% set(handles.strInfo,'String',Info2);</span>
+1753 set(handles.UploadedNotes,<span class="string">'String'</span>,IMG.Notes);
+1754 gRawImg = IMG.Data;
+1755 xlabel(handles.axes1,strcat(IMG.LabelCont,<span class="string">' distance [um]'</span>));
+1756 ylabel(handles.axes1,strcat(IMG.LabelFL,<span class="string">' distance [um]'</span>));
+1757 set(handles.axes1,<span class="string">'ButtonDownFcn'</span>,{@<a href="#_sub24" class="code" title="subfunction CallImageSetXYVoltage(scr,eventdata,arg1,arg2)">CallImageSetXYVoltage</a>,hObject,handles});
+1758 
+1759 <a name="_sub42" href="#_subfunctions" class="code">function [IMG, Info]=ReadImageFile(file)</a>
+1760 <span class="comment">%file</span>
+1761 fid = fopen(file,<span class="string">'r'</span>);
+1762 <span class="comment">%sline = fgetl(fid)</span>
+1763 A = fscanf(fid,<span class="string">'VxRange in distance [um]: [%f %f] NVx:%d bFixVx:%d FixVx:%f'</span>);
+1764 Scan.minVx = A(1); Scan.maxVx = A(2); Scan.NVx = A(3); Scan.bFixVx = A(4); Scan.FixVx = A(5); 
+1765 fscanf(fid,<span class="string">'\n'</span>);
+1766 ScanRange{1}=[Scan.minVx Scan.maxVx];
+1767 A = fscanf(fid,<span class="string">'VyRange in distance [um]: [%f %f] NVy:%d bFixVy:%d FixVy:%f'</span>);
+1768 Scan.minVy = A(1); Scan.maxVy = A(2); Scan.NVy = A(3); Scan.bFixVy = A(4); Scan.FixVy = A(5); 
+1769 fscanf(fid,<span class="string">'\n'</span>);
+1770 ScanRange{2}=[Scan.minVy Scan.maxVy];
+1771 A = fscanf(fid,<span class="string">'VzRange: [%f %f] NVz:%d bFixVz:%d FixVz:%f'</span>);
+1772 Scan.minVz = A(1); Scan.maxVz = A(2); Scan.NVz = A(3); Scan.bFixVz = A(4); Scan.FixVz = A(5); 
+1773 fscanf(fid,<span class="string">'\n'</span>);
+1774 ScanRange{3}=[Scan.minVz Scan.maxVz];
+1775 A = fscanf(fid,<span class="string">'DTRange: [%f %f] NDT:%d bFixVDT:%d FixVDT:%f'</span>);
+1776 Scan.minDT = A(1); Scan.maxDT = A(2); Scan.NDT = A(3); Scan.bFixDT = A(4); Scan.FixDT = A(5); 
+1777 fscanf(fid,<span class="string">'\n'</span>);
+1778 ScanRange{4}=[Scan.minDT Scan.maxDT];
+1779 PS = [1 Scan.bFixVx; 2 Scan.bFixVy; 3 Scan.bFixVz; 4 Scan.bFixDT];
+1780 PS = sortrows(PS,[2 1]);
+1781 Label(1)=<span class="string">'x'</span>;
+1782 Label(2)=<span class="string">'y'</span>;
+1783 Label(3)=<span class="string">'z'</span>;
+1784 Label(4)=<span class="string">'t'</span>;
+1785 IMG.ContRange=ScanRange{PS(1,1)};
+1786 IMG.LabelCont=Label(PS(1,1));
+1787 IMG.FLRange=ScanRange{PS(2,1)};
+1788 IMG.LabelFL=Label(PS(2,1));
+1789 
+1790 
+1791 <span class="comment">% IMG.minVx = A(1); IMG.maxVx = A(2); IMG.NVx = A(3); IMG.bFixVx = A(4); IMG.FixVx = A(5);</span>
+1792 <span class="comment">% fscanf(fid,'\n');</span>
+1793 <span class="comment">% [A] = fscanf(fid,'VyRange in distance [um]: [%f %f] NVy:%d bFixVy:%d FixVy:%f');</span>
+1794 <span class="comment">% IMG.minVy = A(1); IMG.maxVy = A(2); IMG.NVy = A(3); IMG.bFixVy = A(4); IMG.FixVy = A(5);</span>
+1795 <span class="comment">% fscanf(fid,'\n');</span>
+1796 <span class="comment">% [A] = fscanf(fid,'VzRange: [%f %f] NVz:%d bFixVz:%d FixVz:%f');</span>
+1797 <span class="comment">% IMG.minVz = A(1); IMG.maxVz = A(2); IMG.NVz = A(3); IMG.bFixVz = A(4); IMG.FixVz = A(5);</span>
+1798 <span class="comment">% fscanf(fid,'\n');</span>
+1799 <span class="comment">% [A] = fscanf(fid,'DTRange: [%f %f] NDT:%d bFixVDT:%d FixVDT:%f');</span>
+1800 <span class="comment">% IMG.minDT = A(1); IMG.maxDT = A(2); IMG.NDT = A(3); IMG.bFixDT = A(4); IMG.FixDT = A(5);</span>
+1801 <span class="comment">% fscanf(fid,'\n');</span>
+1802 [A] = fscanf(fid,<span class="string">'Size: [%d %d]'</span>);
+1803 IMG.Nhor = A(1); IMG.Nvert = A(2);
+1804 fscanf(fid,<span class="string">'\n'</span>);
+1805 IMG.Data = fscanf(fid,<span class="string">'%f\t'</span>,[IMG.Nhor IMG.Nvert]);
+1806 IMG.Data = IMG.Data';
+1807 <span class="comment">%IMG</span>
+1808 fscanf(fid,<span class="string">'\nNotes: '</span>);
+1809 IMG.Notes = fread(fid,<span class="string">'*char'</span>);
+1810 IMG.Notes = IMG.Notes';
+1811 fclose(fid);
+1812 
+1813 <span class="comment">% fid = fopen(file,'r');</span>
+1814 <span class="comment">% Info{1} = sprintf('Vx = [%+.3f %+.3f] N = %.0f IsFix = %.0f Fix = %+.3f',...</span>
+1815 <span class="comment">%     IMG.minVx,IMG.maxVx,IMG.NVx,IMG.bFixVx,IMG.FixVx);</span>
+1816 <span class="comment">% Info{2} = sprintf('Vy = [%+.3f %+.3f] N = %.0f IsFix = %.0f Fix = %+.3f',...</span>
+1817 <span class="comment">%     IMG.minVy,IMG.maxVy,IMG.NVy,IMG.bFixVy,IMG.FixVy);</span>
+1818 <span class="comment">% Info{3} = sprintf('Vz = [%+.3f %+.3f] N = %.0f IsFix = %.0f Fix = %+.3f',...</span>
+1819 <span class="comment">%     IMG.minVz,IMG.maxVz,IMG.NVz,IMG.bFixVz,IMG.FixVz);</span>
+1820 <span class="comment">% Info{4} = sprintf('DT = [%+.3f %+.3f] N = %.0f IsFix = %.0f Fix = %+.3f',...</span>
+1821 <span class="comment">%     IMG.minDT,IMG.maxDT,IMG.NDT,IMG.bFixDT,IMG.FixDT);</span>
+1822 <span class="comment">% fclose(fid);</span>
+1823 Info=0;
+1824 
+1825 <a name="_sub43" href="#_subfunctions" class="code">function [NextFileName, NImgN ]= NextImg(path,file)</a>
+1826 str2 = strrep(file,<span class="string">'.txt'</span>,<span class="string">''</span>);
+1827 mfilename = str2(1:length(str2)-7);
+1828 cImgN = eval(str2(length(str2)-2:length(str2)));
+1829 mfile = strcat(path,mfilename,<span class="string">'*'</span>);
+1830 A = ls(mfile);
+1831 ImgN = 1000;
+1832 <span class="keyword">for</span> f = 1:size(A,1)
+1833     sImgN = sscanf(A(f,:),[mfilename <span class="string">'_Img%d.txt'</span>]); 
+1834     <span class="keyword">if</span> ~isempty(sImgN)
+1835         <span class="keyword">if</span> sImgN &gt; cImgN &amp; sImgN &lt; ImgN
+1836             ImgN = sImgN;
+1837         <span class="keyword">end</span>
+1838     <span class="keyword">end</span>
+1839 <span class="keyword">end</span>
+1840 <span class="keyword">if</span> ImgN == 1000
+1841     NextFileName = file;
+1842     disp([<span class="string">'Next Image: same file : '</span> file]);
+1843 <span class="keyword">else</span>
+1844     NextFileName = strcat(mfilename,sprintf(<span class="string">'_Img%03d.txt'</span>,ImgN));
+1845     disp([<span class="string">'Next Image: '</span> NextFileName]);
+1846 <span class="keyword">end</span>
+1847 
+1848 <a name="_sub44" href="#_subfunctions" class="code">function [PreviousFileName, NImgN ]= PreviousImg(path,file)</a>
+1849 str2 = strrep(file,<span class="string">'.txt'</span>,<span class="string">''</span>);
+1850 mfilename = str2(1:length(str2)-7);
+1851 cImgN = eval(str2(length(str2)-2:length(str2)));
+1852 mfile = strcat(path,mfilename,<span class="string">'*'</span>);
+1853 A = ls(mfile);
+1854 ImgN = 1;
+1855 <span class="keyword">for</span> f = 1:size(A,1)
+1856     sImgN = sscanf(A(f,:),[mfilename <span class="string">'_Img%d.txt'</span>]);
+1857     <span class="keyword">if</span> ~isempty(sImgN)
+1858         <span class="keyword">if</span> sImgN &lt; cImgN &amp; sImgN &gt; ImgN
+1859             ImgN = sImgN;
+1860         <span class="keyword">end</span>
+1861     <span class="keyword">end</span>
+1862 <span class="keyword">end</span>
+1863 <span class="keyword">if</span> ImgN == 0
+1864     PreviousFileName = file;
+1865     disp([<span class="string">'Previous Image: same file : '</span> file]);
+1866 <span class="keyword">else</span>
+1867     PreviousFileName = strcat(mfilename,sprintf(<span class="string">'_Img%03d.txt'</span>,ImgN));
+1868     disp([<span class="string">'Previous Image: '</span> PreviousFileName]);
+1869 <span class="keyword">end</span>
+1870 
+1871 
+1872 
+1873 
+1874 
+1875 
+1876 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1877 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1878 <span class="comment">%%%%%%%%%%%%        ImageCPS                     %%%%%%%%%%</span>
+1879 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1880 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+1881 
+1882 
+1883 <a name="_sub45" href="#_subfunctions" class="code">function varargout=ImageCPS(what,hObject, eventdata, handles)</a>
+1884 <span class="keyword">global</span> gScan;
+1885 
+1886 <span class="keyword">switch</span> what
+1887     <span class="keyword">case</span> <span class="string">'Run'</span>
+1888         <span class="comment">%Turn On Laser : JM 2008-07-27</span>
+1889 <span class="comment">%        PBFunctionPool('PBON',2^5);</span>
+1890         varargout{1} = <a href="#_sub47" class="code" title="subfunction CPS = RunCPS(Scan,hObject, eventdata, handles)">RunCPS</a>(gScan,hObject, eventdata, handles);
+1891     <span class="keyword">case</span> <span class="string">'RunOnce'</span>
+1892         varargout{1} = <a href="#_sub48" class="code" title="subfunction CPS = RunCPSOnce(Scan,hObject, eventdata, handles)">RunCPSOnce</a>(gScan,hObject, eventdata, handles);
+1893     <span class="keyword">case</span> <span class="string">'Stop'</span>
+1894         <span class="comment">%Turn On Laser : JM 2008-07-27</span>
+1895 <span class="comment">%        PBFunctionPool('PBON',0);</span>
+1896         <a href="#_sub46" class="code" title="subfunction StopCPS">StopCPS</a>;
+1897     <span class="keyword">otherwise</span>
+1898 <span class="keyword">end</span>
+1899 
+1900 
+1901 <a name="_sub46" href="#_subfunctions" class="code">function StopCPS</a>
+1902 <span class="keyword">global</span> bGo hCPS;
+1903 
+1904 bGo = false;
+1905 
+1906 hCounter = hCPS.hCounter;
+1907 hPulse = hCPS.hPulse ;
+1908 
+1909 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hPulse);
+1910 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hCounter);
+1911 
+1912 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hPulse);
+1913 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hCounter);
+1914 
+1915 <a name="_sub47" href="#_subfunctions" class="code">function CPS = RunCPS(Scan,hObject, eventdata, handles)</a>
+1916 <span class="keyword">global</span> bGo hCPS;
+1917 
+1918 bGo = true;
+1919 
+1920 NRead = 20; <span class="comment">%20</span>
+1921 
+1922 DT = 0.01;
+1923 TimeOut = DT * NRead * 1E20;
+1924 Freq = 1/DT;
+1925 
+1926 <span class="comment">% status = DAQmxResetDevice('Dev1');</span>
+1927 <span class="comment">% disp(['NI: Reset Devie          :' num2str(status)]);</span>
+1928 <span class="keyword">try</span>
+1929 hCounter = <a href="#_sub26" class="code" title="subfunction [task] = SetCounter(varargin)">SetCounter</a>(NRead, Freq);
+1930 <span class="comment">% [~, hPulse] = DigPulseTrainCont(Freq,0.5,NRead);</span>
+1931 [~, hPulse] = <a href="../MATLAB_Code_111Lab/mytoolboxes/DigInfPulse.html" class="code" title="function [status, task] = DigInfPulse(Freq,DutyCycle)">DigInfPulse</a>(Freq,0.5); <span class="comment">%Inf train</span>
+1932 DAQmx_Val_Rising = 10280; <span class="comment">% Rising</span>
+1933 
+1934 <span class="comment">% status = DAQmxCfgDigEdgeStartTrig(hPulse, '/Dev1/PFI2', DAQmx_Val_Rising);</span>
+1935 
+1936 hCPS.hCounter = hCounter;
+1937 hCPS.hPulse = hPulse;
+1938 
+1939 <span class="keyword">while</span> bGo
+1940 
+1941     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hPulse);    <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1942     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hCounter);  <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1943     
+1944     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>(hCounter,TimeOut);
+1945     A = <a href="#_sub25" class="code" title="subfunction readArray = ReadCounter(task,N)">ReadCounter</a>(hCounter,NRead);
+1946     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hCounter);
+1947     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hPulse);
+1948     <span class="comment">%axes(handles.axes1)</span>
+1949     A=<a href="#_sub67" class="code" title="subfunction data= ProcessDataVector(RawData, dt)">ProcessDataVector</a>(A,1);
+1950     CPS = <a href="#_sub66" class="code" title="subfunction data= ProcessDataCPS(RawData, NRead, intTime)">ProcessDataCPS</a>(A, NRead, DT);
+1951     set(handles.CPS,<span class="string">'String'</span>,CPS);
+1952     drawnow;
+1953 <span class="keyword">end</span>
+1954 
+1955 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hPulse);
+1956 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hCounter);
+1957 <span class="keyword">catch</span> ME
+1958     <a href="KillAllTasks.html" class="code" title="function KillAllTasks">KillAllTasks</a>;
+1959     rethrow(ME);
+1960 <span class="keyword">end</span>
+1961 
+1962 <a name="_sub48" href="#_subfunctions" class="code">function CPS = RunCPSOnce(Scan,hObject, eventdata, handles)</a>
+1963 <span class="keyword">global</span> bGo hCPS;
+1964 
+1965 bGo = true;
+1966 
+1967 NRead = 20;
+1968 
+1969 DT = 0.01;
+1970 TimeOut = DT * NRead * 1.1;
+1971 Freq = 1/DT;
+1972 
+1973 <span class="comment">% status = DAQmxResetDevice('Dev1');</span>
+1974 <span class="comment">% disp(['NI: Reset Devie          :' num2str(status)]);</span>
+1975 <span class="keyword">try</span>
+1976 hCounter = <a href="#_sub26" class="code" title="subfunction [task] = SetCounter(varargin)">SetCounter</a>(NRead, Freq);
+1977 <span class="comment">% [~, hPulse] = DigPulseTrainCont(Freq,0.5,NRead);</span>
+1978 [~, hPulse] = <a href="../MATLAB_Code_111Lab/mytoolboxes/DigInfPulse.html" class="code" title="function [status, task] = DigInfPulse(Freq,DutyCycle)">DigInfPulse</a>(Freq,0.5);
+1979 
+1980 hCPS.hCounter = hCounter;
+1981 hCPS.hPulse = hPulse;
+1982 
+1983     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hCounter);  <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1984     status = <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStartTask.html" class="code" title="function status = DAQmxStartTask(task)">DAQmxStartTask</a>(hPulse);    <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxErr.html" class="code" title="function DAQmxErr(errorCode)">DAQmxErr</a>(status);
+1985 
+1986     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxWaitUntilTaskDone.html" class="code" title="function status = DAQmxWaitUntilTaskDone(taskHandle, timeToWait)">DAQmxWaitUntilTaskDone</a>(hCounter,TimeOut);
+1987 
+1988     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hPulse);
+1989 
+1990     A = <a href="#_sub25" class="code" title="subfunction readArray = ReadCounter(task,N)">ReadCounter</a>(hCounter,NRead);
+1991     <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxStopTask.html" class="code" title="function status = DAQmxStopTask(task)">DAQmxStopTask</a>(hCounter);
+1992     A=<a href="#_sub67" class="code" title="subfunction data= ProcessDataVector(RawData, dt)">ProcessDataVector</a>(A,1);
+1993     CPS = <a href="#_sub66" class="code" title="subfunction data= ProcessDataCPS(RawData, NRead, intTime)">ProcessDataCPS</a>(A, NRead, DT);
+1994     set(handles.CPS,<span class="string">'String'</span>,CPS);
+1995     drawnow;
+1996 
+1997 
+1998 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hPulse);
+1999 <a href="../MATLAB_Code_111Lab/mytoolboxes/nidaqmx/DAQmxClearTask.html" class="code" title="function [ status ] = DAQmxClearTask(taskhandle)">DAQmxClearTask</a>(hCounter);
+2000 <span class="keyword">catch</span> ME
+2001     <a href="KillAllTasks.html" class="code" title="function KillAllTasks">KillAllTasks</a>;
+2002     rethrow(ME);
+2003 <span class="keyword">end</span>
+2004 
+2005 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+2006 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+2007 <span class="comment">%%%%%%%%%%%%%%%%    ImageSetXYVoltage      %%%%%%%%%%%%%%%%%</span>
+2008 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+2009 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+2010 <a name="_sub49" href="#_subfunctions" class="code">function ImageSetXYVoltage(what,hObject, eventdata, handles)</a>
+2011 <span class="comment">%global gScan;</span>
+2012 <span class="keyword">switch</span> what
+2013     <span class="keyword">case</span> <span class="string">'Cursor'</span>
+2014         <a href="#_sub59" class="code" title="subfunction Scan = SetXYFromCursor(hObject, eventdata, handles)">SetXYFromCursor</a>(hObject, eventdata, handles);
+2015     <span class="keyword">case</span> <span class="string">'CursorType'</span>
+2016         <a href="#_sub57" class="code" title="subfunction CursorType(hObject, eventdata, handles)">CursorType</a>(hObject, eventdata, handles);
+2017     <span class="keyword">case</span> <span class="string">'Arrow'</span>
+2018         <a href="#_sub55" class="code" title="subfunction ArrowFunction(hObject, eventdata, handles)">ArrowFunction</a>(hObject, eventdata, handles);
+2019     <span class="keyword">case</span> <span class="string">'Fix'</span>
+2020         <a href="#_sub53" class="code" title="subfunction FixOutputs(hObject, eventdata, handles)">FixOutputs</a>(hObject, eventdata, handles);
+2021     <span class="keyword">case</span> <span class="string">'SetZero'</span>
+2022         <a href="#_sub54" class="code" title="subfunction SetZeroOutputs(hObject, eventdata, handles)">SetZeroOutputs</a>(hObject, eventdata, handles);
+2023     <span class="keyword">otherwise</span>
+2024 <span class="keyword">end</span>
+2025 
+2026 <a name="_sub50" href="#_subfunctions" class="code">function ManChange(hObject, eventdata, handles) </a>
+2027 <span class="keyword">global</span> gScan gbManChange gConfocal;
+2028 
+2029 <span class="comment">% p.x = eval(get(handles.FixVx,'String'));</span>
+2030 <span class="comment">% p.y = eval(get(handles.FixVy,'String'));</span>
+2031 <span class="comment">% p.z = eval(get(handles.FixVz,'String'));</span>
+2032 dx = (gScan.maxVx - gScan.minVx)/(gScan.NVx-1); 
+2033 dy = (gScan.maxVy - gScan.minVy)/(gScan.NVy-1); 
+2034 dz = (gScan.maxVz - gScan.minVz)/(gScan.NVz-1); 
+2035 
+2036 gScan.FixVx = gScan.FixVx + gbManChange.X * dx; 
+2037 gScan.FixVy = gScan.FixVy + gbManChange.Y * dy; 
+2038 gScan.FixVz = gScan.FixVz + gbManChange.Z * dz; 
+2039 
+2040 disp([<span class="string">'Galvo 1 Position (X, Y, Z) = ('</span> num2str(gScan.FixVx) <span class="string">', '</span> num2str(gScan.FixVy) <span class="string">', '</span> num2str(gScan.FixVz) <span class="string">')'</span>])
+2041 
+2042 
+2043 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Dev1/ao0'</span>,gScan.FixVx + gConfocal.XOffSet);
+2044 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Dev1/ao1'</span>,gScan.FixVy + gConfocal.YOffSet);
+2045 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Obj_Piezo'</span>,gScan.FixVz);
+2046 
+2047 <a href="#_sub52" class="code" title="subfunction UpdateCoords(hObject, eventdata, handles)">UpdateCoords</a>(hObject, eventdata, handles) 
+2048 
+2049 <a name="_sub51" href="#_subfunctions" class="code">function GetCoords(hObject, eventdata, handles) </a>
+2050 <span class="keyword">global</span> gScan;
+2051 disp([<span class="string">'Galvo 1 Position (X, Y, Z) = ('</span> num2str(gScan.FixVx) <span class="string">', '</span> num2str(gScan.FixVy) <span class="string">', '</span> num2str(gScan.FixVz) <span class="string">')'</span>])
+2052 
+2053 
+2054 <a name="_sub52" href="#_subfunctions" class="code">function UpdateCoords(hObject, eventdata, handles) </a>
+2055 <span class="keyword">global</span> gScan;
+2056 
+2057 set(handles.FixVx,<span class="string">'String'</span>,num2str(gScan.FixVx));
+2058 set(handles.FixVy,<span class="string">'String'</span>,num2str(gScan.FixVy));
+2059 set(handles.FixVz,<span class="string">'String'</span>,num2str(gScan.FixVz));
+2060 disp([<span class="string">'Galvo 1 Position (X, Y, Z) = ('</span> num2str(gScan.FixVx) <span class="string">', '</span> num2str(gScan.FixVy) <span class="string">', '</span> num2str(gScan.FixVz) <span class="string">')'</span>])
+2061 
+2062 
+2063 <a name="_sub53" href="#_subfunctions" class="code">function FixOutputs(hObject, eventdata, handles)</a>
+2064 <span class="keyword">global</span> gScan gConfocal;
+2065 <a href="#_sub12" class="code" title="subfunction ImageScan(what,hObject, eventdata, handles)">ImageScan</a>(<span class="string">'GetScanValues'</span>,hObject, eventdata, handles);
+2066 
+2067 
+2068 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>),gScan.FixVx + gConfocal.XOffSet);
+2069 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>),gScan.FixVy + gConfocal.YOffSet);    
+2070 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'MCL Piezo'</span>),gScan.FixVz);
+2071 disp([<span class="string">'Galvo 1 Position (X, Y, Z) = ('</span> num2str(gScan.FixVx) <span class="string">', '</span> num2str(gScan.FixVy) <span class="string">', '</span> num2str(gScan.FixVz) <span class="string">')'</span>])
+2072 
+2073 temp_filename = <span class="string">'CurrentNV_Position.txt'</span>;
+2074 temp_path = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'gConfocal path'</span>);
+2075 fid = fopen([temp_path temp_filename],<span class="string">'wt'</span>);
+2076 fprintf(fid,<span class="string">'X= %f\n'</span>, gScan.FixVx + gConfocal.XOffSet);
+2077 fprintf(fid,<span class="string">'Y= %f\n'</span>, gScan.FixVy + gConfocal.YOffSet);
+2078 fprintf(fid,<span class="string">'Z= %f\n'</span>, gScan.FixVz);
+2079 fclose(fid);
+2080 
+2081 <a name="_sub54" href="#_subfunctions" class="code">function SetZeroOutputs(hObject, eventdata, handles)</a>
+2082 <span class="keyword">global</span> gScan gConfocal;
+2083 gScan.FixVx = 0;
+2084 gScan.FixVy = 0;
+2085 
+2086 
+2087 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo x'</span>),gScan.FixVx + gConfocal.XOffSet);
+2088 <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Galvo y'</span>),gScan.FixVy + gConfocal.YOffSet);    
+2089 disp([<span class="string">'Galvo 1 Position (X, Y, Z) = ('</span> num2str(gScan.FixVx) <span class="string">', '</span> num2str(gScan.FixVy) <span class="string">', '</span> num2str(gScan.FixVz) <span class="string">')'</span>])
+2090 
+2091 <span class="comment">%set(handles.FixVx,'String',num2str(gScan.FixVx));</span>
+2092 <span class="comment">%set(handles.FixVy,'String',num2str(gScan.FixVy));</span>
+2093 
+2094 temp_filename = <span class="string">'CurrentNV_Position.txt'</span>;
+2095 temp_path = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'gConfocal path'</span>);
+2096 fid = fopen([temp_path temp_filename],<span class="string">'wt'</span>);
+2097 fprintf(fid,<span class="string">'X= %f\n'</span>, gScan.FixVx + gConfocal.XOffSet);
+2098 fprintf(fid,<span class="string">'Y= %f\n'</span>, gScan.FixVy + gConfocal.YOffSet);
+2099 fprintf(fid,<span class="string">'Z= %f\n'</span>, gScan.FixVz);
+2100 fclose(fid);
+2101 
+2102 <span class="comment">% % #EO</span>
+2103 <span class="comment">% global EO_handle;</span>
+2104 <span class="comment">%</span>
+2105 <span class="comment">% if gScan.FixVz &gt; 100</span>
+2106 <span class="comment">%     gScan.FixVz = 100;</span>
+2107 <span class="comment">% end</span>
+2108 <span class="comment">% if gScan.FixVz &lt; 0</span>
+2109 <span class="comment">%     gScan.FixVz = 0;</span>
+2110 <span class="comment">% end</span>
+2111 <span class="comment">%</span>
+2112 <span class="comment">% calllib('EO-Drive','EO_Move', EO_handle, double(gScan.FixVz));</span>
+2113 <span class="comment">% % #EO</span>
+2114 
+2115 
+2116 <a name="_sub55" href="#_subfunctions" class="code">function ArrowFunction(hObject, eventdata, handles)</a>
+2117 <span class="keyword">global</span> gScan;
+2118 <span class="comment">%if ~get(handles.bCursorXY,'Value'), return; end</span>
+2119 
+2120 Object = get(hObject);
+2121 c= Object.CurrentCharacter;
+2122 cCode = unicode2native(c);
+2123 <span class="keyword">if</span> isempty(cCode), <span class="keyword">return</span>; <span class="keyword">end</span>
+2124 
+2125 <span class="keyword">switch</span> cCode
+2126     <span class="keyword">case</span> 29
+2127         disp(<span class="string">'Move Right'</span>)
+2128         <a href="#_sub56" class="code" title="subfunction MoveCursorAndSetVoltage(where,hObject, eventdata, handles)">MoveCursorAndSetVoltage</a>(<span class="string">'Right'</span>,hObject, eventdata, handles);
+2129     <span class="keyword">case</span> 28
+2130         disp(<span class="string">'Move Left'</span>)
+2131         <a href="#_sub56" class="code" title="subfunction MoveCursorAndSetVoltage(where,hObject, eventdata, handles)">MoveCursorAndSetVoltage</a>(<span class="string">'Left'</span>,hObject, eventdata, handles);
+2132     <span class="keyword">case</span> 30
+2133         disp(<span class="string">'Move Up'</span>)
+2134         <a href="#_sub56" class="code" title="subfunction MoveCursorAndSetVoltage(where,hObject, eventdata, handles)">MoveCursorAndSetVoltage</a>(<span class="string">'Up'</span>,hObject, eventdata, handles);
+2135     <span class="keyword">case</span> 31
+2136         disp(<span class="string">'Move Down'</span>)
+2137         <a href="#_sub56" class="code" title="subfunction MoveCursorAndSetVoltage(where,hObject, eventdata, handles)">MoveCursorAndSetVoltage</a>(<span class="string">'Down'</span>,hObject, eventdata, handles);
+2138     <span class="keyword">otherwise</span>
+2139 <span class="keyword">end</span>
+2140 
+2141 <a name="_sub56" href="#_subfunctions" class="code">function MoveCursorAndSetVoltage(where,hObject, eventdata, handles)</a>
+2142 <span class="keyword">global</span> gScan;
+2143 
+2144 <span class="comment">%CP = get(handles.axes1,'CurrentPoint');</span>
+2145 p.x = eval(get(handles.FixVx,<span class="string">'String'</span>));
+2146 p.y = eval(get(handles.FixVy,<span class="string">'String'</span>));
+2147 p
+2148 dx = (gScan.maxVx - gScan.minVx)/(gScan.NVx-1);
+2149 dy = (gScan.maxVy - gScan.minVy)/(gScan.NVy-1);
+2150 
+2151 <span class="keyword">switch</span> where
+2152     <span class="keyword">case</span> <span class="string">'Right'</span>
+2153         p.x = p.x + dx; <span class="comment">%Right</span>
+2154     <span class="keyword">case</span> <span class="string">'Left'</span>
+2155         p.x = p.x - dx; <span class="comment">%Left</span>
+2156     <span class="keyword">case</span> <span class="string">'Up'</span>
+2157         p.y = p.y - dy; <span class="comment">%Up</span>
+2158     <span class="keyword">case</span> <span class="string">'Down'</span>
+2159         p.y = p.y + dy; <span class="comment">%Down</span>
+2160     <span class="keyword">otherwise</span>
+2161 <span class="keyword">end</span>
+2162 p
+2163 <a href="#_sub60" class="code" title="subfunction SetVoltage(p,hObject, eventdata, handles)">SetVoltage</a>(p,hObject, eventdata, handles)
+2164 <span class="keyword">return</span>;
+2165 
+2166 <span class="comment">%set(0,'PointerLocation',[CP(1,1) CP(1,2)])</span>
+2167 Axes = get(handles.axes1);
+2168 CP1 = get(handles.axes1,<span class="string">'CurrentPoint'</span>)
+2169 P1 = get(0,<span class="string">'PointerLocation'</span>);
+2170 P2(1)=P1(1) + 1;
+2171 P2(2)=P1(2) + 1;
+2172 set(0,<span class="string">'PointerLocation'</span>,P2);
+2173 pause(0.1)
+2174 CP2 = get(gca,<span class="string">'CurrentPoint'</span>)
+2175 Pos = get(0,<span class="string">'PointerLocation'</span>);
+2176 DCP = CP2-CP1
+2177 ScreenSize = get(0,<span class="string">'ScreenSize'</span>);
+2178 XRange = (Axes.XLim(2)-Axes.XLim(1))
+2179  T = <a href="#_sub61" class="code" title="subfunction T = LocalAxis2Screen(ax)">LocalAxis2Screen</a>(handles.axes1);
+2180 OT = 1./T
+2181 <span class="comment">%</span>
+2182 <span class="comment">% CurrentPoint=Axes.CurrentPoint</span>
+2183  OuterPosition=Axes.OuterPosition;
+2184  XRangeOP = OuterPosition(3)-OuterPosition(1)
+2185  Position=Axes.Position;
+2186  XRangeP = Position(3) - Position(1)
+2187 <span class="comment">% Parent = get(Axes.Parent);</span>
+2188 <span class="comment">% ParentPosition=Parent.Position</span>
+2189 <span class="comment">% Parent2 = get(Parent.Parent);</span>
+2190 <span class="comment">% Parent2Position=Parent2.Position</span>
+2191 <span class="comment">%moveptr(handles.axes1,'init');</span>
+2192 <span class="comment">%p.x,p.y</span>
+2193 <span class="comment">%moveptr(handles.axes1,'move',p.x,p.y)</span>
+2194 
+2195 <a name="_sub57" href="#_subfunctions" class="code">function CursorType(hObject, eventdata, handles)</a>
+2196 
+2197 axes(handles.axes1);
+2198 <span class="keyword">if</span> get(handles.bCursorXY,<span class="string">'Value'</span>)
+2199     set(gcf,<span class="string">'Pointer'</span>,<span class="string">'crosshair'</span>);
+2200 <span class="keyword">else</span>
+2201     set(gcf,<span class="string">'Pointer'</span>,<span class="string">'arrow'</span>);
+2202 <span class="keyword">end</span>
+2203 
+2204 
+2205 <a name="_sub58" href="#_subfunctions" class="code">function CallImageSetXYVoltageKey(scr,hObject,eventdata,handles)</a>
+2206 disp(<span class="string">'Display Key Press'</span>);
+2207 
+2208 <a name="_sub59" href="#_subfunctions" class="code">function Scan = SetXYFromCursor(hObject, eventdata, handles)</a>
+2209 <span class="keyword">global</span> gScan gConfocal;
+2210 CP = get(handles.axes1,<span class="string">'CurrentPoint'</span>);
+2211 p.x = CP(1,1)* gConfocal.Vx_per_um;
+2212 p.y = CP(1,2)* gConfocal.Vy_per_um;
+2213 <span class="keyword">if</span> get(handles.bCursorXY,<span class="string">'Value'</span>)
+2214 
+2215 <span class="comment">%     DrawArrow(p,hObject, eventdata, handles);</span>
+2216     gScan.FixVx = p.x;
+2217     <span class="keyword">if</span> ~get(handles.bFixVy,<span class="string">'Value'</span>)
+2218         gScan.FixVy = p.y;
+2219         gScan.bFixVy = 0;
+2220         gScan.bFixVz = 1;
+2221     <span class="keyword">else</span>
+2222         gScan.FixVz = p.y;
+2223         gScan.bFixVz = 0;
+2224         gScan.bFixVy = 1;
+2225     <span class="keyword">end</span>
+2226     
+2227     <a href="#_sub9" class="code" title="subfunction ImageFillUpForm(what, hObject, eventdata, handles)">ImageFillUpForm</a>(<span class="string">'UpdateScan'</span>,hObject, eventdata, handles);
+2228     hX = <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Dev1/ao0'</span>,p.x + gConfocal.XOffSet);
+2229     hY = <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Dev1/ao1'</span>,p.y + gConfocal.YOffSet);
+2230     disp([<span class="string">'Galvo 1 Position (X, Y, Z) = ('</span> num2str(gScan.FixVx) <span class="string">', '</span> num2str(gScan.FixVy) <span class="string">', '</span> num2str(gScan.FixVz) <span class="string">')'</span>])
+2231 <span class="keyword">end</span>
+2232 <span class="comment">% added 10 Aug 2008, jhodges</span>
+2233 <span class="comment">% draw crosshairs of the XY location</span>
+2234 <a href="#_sub2" class="code" title="subfunction DrawCrossHairs(hObject,eventdata,handles)">DrawCrossHairs</a>(hObject,eventdata,handles)
+2235 
+2236 
+2237 <a name="_sub60" href="#_subfunctions" class="code">function SetVoltage(p,hObject, eventdata, handles)</a>
+2238 <span class="keyword">global</span> gScan;
+2239 
+2240 
+2241 <span class="keyword">if</span> get(handles.bCursorXY,<span class="string">'Value'</span>)
+2242 <span class="comment">%     DrawArrow(p,hObject, eventdata, handles);</span>
+2243     gScan.FixVx = p.x;
+2244     gScan.FixVy = p.y;
+2245     <a href="#_sub9" class="code" title="subfunction ImageFillUpForm(what, hObject, eventdata, handles)">ImageFillUpForm</a>(<span class="string">'UpdateScan'</span>,hObject, eventdata, handles);
+2246     hX = <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Dev1/ao0'</span>,p.x);
+2247     hY = <a href="#_sub31" class="code" title="subfunction task = WriteVoltage(what,Voltage)">WriteVoltage</a>(<span class="string">'Dev1/ao1'</span>,p.y);
+2248 <span class="keyword">end</span>
+2249 
+2250 <span class="comment">%</span>
+2251 <span class="comment">% function DrawArrow(p,hObject, eventdata, handles)</span>
+2252 <span class="comment">% sAxes = get(handles.axes1);</span>
+2253 <span class="comment">% sImage = get(sAxes.Children);</span>
+2254 <span class="comment">% s=0:1/49:1;</span>
+2255 <span class="comment">% one = ones(size(s));</span>
+2256 <span class="comment">% Ly = abs(sImage.YData(2) - sImage.YData(1));</span>
+2257 <span class="comment">% Lx = abs(sImage.XData(2) - sImage.XData(1));</span>
+2258 <span class="comment">% Lx,Ly</span>
+2259 <span class="comment">% HLine.X = (p.x-Lx/2) + (p.x+Lx/2)*s;</span>
+2260 <span class="comment">% HLine.Y = (p.y)*one;</span>
+2261 <span class="comment">% VLine.Y = (p.y-Ly/2) + (p.y+Ly/2)*s;</span>
+2262 <span class="comment">% VLine.X = (p.x)*one;</span>
+2263 <span class="comment">% hold on;</span>
+2264 <span class="comment">% hH = plot(HLine.X,HLine.Y,'r');</span>
+2265 <span class="comment">% hV = plot(VLine.X,VLine.Y,'r');</span>
+2266 <span class="comment">% hold off;</span>
+2267 
+2268 
+2269 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+2270 <a name="_sub61" href="#_subfunctions" class="code">function T = LocalAxis2Screen(ax)</a>
+2271 <span class="comment">% Axis to screen coordinate transformation.</span>
+2272 <span class="comment">%</span>
+2273 <span class="comment">%   T = AXIS2SCREEN(AX) computes a coordinate transformation</span>
+2274 <span class="comment">%       T = [xo yo rx ry]</span>
+2275 <span class="comment">%   that relates the normalized axes coordinates [xa;ya] of a</span>
+2276 <span class="comment">%   given point to its screen coordinate [xs;ys] (in the root</span>
+2277 <span class="comment">%   units) by</span>
+2278 <span class="comment">%       xs = xo + rx * xa</span>
+2279 <span class="comment">%       ys = yo + ry * ya</span>
+2280 <span class="comment">%</span>
+2281 <span class="comment">%   See also SISOTOOL.</span>
+2282 
+2283 <span class="comment">% Get axes normalized position in figure</span>
+2284 AxisPos = <a href="#_sub62" class="code" title="subfunction Pos = LocalGetNormPos(Handle)">LocalGetNormPos</a>(ax);
+2285 
+2286 <span class="comment">% Get figure's normalized position in screen</span>
+2287 FigPos = <a href="#_sub62" class="code" title="subfunction Pos = LocalGetNormPos(Handle)">LocalGetNormPos</a>(get(ax,<span class="string">'Parent'</span>));
+2288 
+2289 <span class="comment">% Transformation norm. axis coord -&gt; norm. fig. coord.</span>
+2290 T = AxisPos;
+2291 
+2292 <span class="comment">% Transformation norm. axis coord -&gt; norm. screen coord.</span>
+2293 T(1:2) = FigPos(1:2) + FigPos(3:4) .* T(1:2);
+2294 T(3:4) = FigPos(3:4) .* T(3:4);
+2295 
+2296 <span class="comment">% Transform to screen units</span>
+2297 ScreenSize = get(0,<span class="string">'ScreenSize'</span>);
+2298 T(1:2) = ScreenSize(1:2) + ScreenSize(3:4) .* T(1:2);
+2299 T(3:4) = ScreenSize(3:4) .* T(3:4);
+2300 
+2301 
+2302 <span class="comment">%%%%%%%%%%%%%%%%%%%</span>
+2303 <span class="comment">% LocalGetNormPos %</span>
+2304 <span class="comment">%%%%%%%%%%%%%%%%%%%</span>
+2305 <a name="_sub62" href="#_subfunctions" class="code">function Pos = LocalGetNormPos(Handle)</a>
+2306 <span class="comment">%   Determine if mag. plot is slipping out of focus.</span>
+2307 
+2308 Units = get(Handle,<span class="string">'Units'</span>);
+2309 <span class="keyword">if</span> strcmp(Units,<span class="string">'normalized'</span>)
+2310    Pos = get(Handle,<span class="string">'Position'</span>);
+2311 <span class="keyword">else</span>
+2312    set(Handle,<span class="string">'Units'</span>,<span class="string">'normalized'</span>)
+2313    Pos = get(Handle,<span class="string">'Position'</span>);
+2314    set(Handle,<span class="string">'Units'</span>,Units)
+2315 <span class="keyword">end</span>
+2316 
+2317 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+2318 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+2319 <span class="comment">%%%%%%%%%%%%%%          ImageZoom             %%%%%%%%%%%%</span>
+2320 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+2321 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+2322 
+2323 <a name="_sub63" href="#_subfunctions" class="code">function ImageZoom(what,hObject, eventdata, handles)</a>
+2324 
+2325 <span class="keyword">switch</span> what
+2326     <span class="keyword">case</span> <span class="string">'Zoom On'</span>
+2327         axes(handles.axes1);
+2328         <span class="keyword">if</span> get(handles.bZoom,<span class="string">'Value'</span>)
+2329             disp(<span class="string">'Zoom'</span>)
+2330             zoom on;
+2331         <span class="keyword">else</span>
+2332             zoom off;
+2333         <span class="keyword">end</span>
+2334     <span class="keyword">otherwise</span>
+2335 <span class="keyword">end</span>
+2336 
+2337 
+2338 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+2339 <span class="comment">% ShowMarker</span>
+2340 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span>
+2341 
+2342 <a name="_sub64" href="#_subfunctions" class="code">function ShowMarker(hObject,eventdata,handles)</a>
+2343 
+2344 X = str2num(get(handles.FixVx,<span class="string">'String'</span>));
+2345 Y = str2num(get(handles.FixVy,<span class="string">'String'</span>));
+2346 
+2347 dX = .05;
+2348 dY = .05;
+2349 bbox = <a href="#_sub65" class="code" title="subfunction varargout = dsxy2figxy(varargin)">dsxy2figxy</a>(handles.axes1,[X-dX,Y-dY,X,Y]);
+2350 <span class="comment">%annotation('ellipse',bbox);</span>
+2351 
+2352 <a name="_sub65" href="#_subfunctions" class="code">function varargout = dsxy2figxy(varargin)</a>
+2353 <span class="comment">% dsxy2figxy -- Transform point or position from axis to figure coords</span>
+2354 <span class="comment">% Transforms [axx axy] or [xypos] from axes hAx (data) coords into coords</span>
+2355 <span class="comment">% wrt GCF for placing annotation objects that use figure coords into data</span>
+2356 <span class="comment">% space. The annotation objects this can be used for are</span>
+2357 <span class="comment">%    arrow, doublearrow, textarrow</span>
+2358 <span class="comment">%    ellipses (coordinates must be transformed to [x, y, width, height])</span>
+2359 <span class="comment">% Note that line, text, and rectangle anno objects already are placed</span>
+2360 <span class="comment">% on a plot using axes coordinates and must be located within an axes.</span>
+2361 <span class="comment">% Usage: Compute a position and apply to an annotation, e.g.,</span>
+2362 <span class="comment">%   [axx axy] = ginput(2);</span>
+2363 <span class="comment">%   [figx figy] = getaxannopos(gca, axx, axy);</span>
+2364 <span class="comment">%   har = annotation('textarrow',figx,figy);</span>
+2365 <span class="comment">%   set(har,'String',['(' num2str(axx(2)) ',' num2str(axy(2)) ')'])</span>
+2366 
+2367 <span class="comment">%% Obtain arguments (only limited argument checking is performed).</span>
+2368 <span class="comment">% Determine if axes handle is specified</span>
+2369 <span class="keyword">if</span> length(varargin{1})== 1 &amp;&amp; ishandle(varargin{1}) &amp;&amp; <span class="keyword">...</span>
+2370   strcmp(get(varargin{1},<span class="string">'type'</span>),<span class="string">'axes'</span>)    
+2371     hAx = varargin{1};
+2372     varargin = varargin(2:end);
+2373 <span class="keyword">else</span>
+2374     hAx = gca;
+2375 <span class="keyword">end</span>;
+2376 <span class="comment">% Parse either a position vector or two 2-D point tuples</span>
+2377 <span class="keyword">if</span> length(varargin)==1    <span class="comment">% Must be a 4-element POS vector</span>
+2378     pos = varargin{1};
+2379 <span class="keyword">else</span>
+2380     [x,y] = deal(varargin{:});  <span class="comment">% Two tuples (start &amp; end points)</span>
+2381 <span class="keyword">end</span>
+2382 <span class="comment">%% Get limits</span>
+2383 axun = get(hAx,<span class="string">'Units'</span>);
+2384 set(hAx,<span class="string">'Units'</span>,<span class="string">'normalized'</span>);  <span class="comment">% Need normaized units to do the xform</span>
+2385 axpos = get(hAx,<span class="string">'Position'</span>);
+2386 axlim = axis(hAx);              <span class="comment">% Get the axis limits [xlim ylim (zlim)]</span>
+2387 axwidth = diff(axlim(1:2));
+2388 axheight = diff(axlim(3:4));
+2389 <span class="comment">%% Transform data from figure space to data space</span>
+2390 <span class="keyword">if</span> exist(<span class="string">'x'</span>,<span class="string">'var'</span>)     <span class="comment">% Transform a and return pair of points</span>
+2391     varargout{1} = (x-axlim(1))*axpos(3)/axwidth + axpos(1);
+2392     varargout{2} = (y-axlim(3))*axpos(4)/axheight + axpos(2);
+2393 <span class="keyword">else</span>                    <span class="comment">% Transform and return a position rectangle</span>
+2394     pos(1) = (pos(1)-axlim(1))/axwidth*axpos(3) + axpos(1);
+2395     pos(2) = (pos(2)-axlim(3))/axheight*axpos(4) + axpos(2);
+2396     pos(3) = pos(3)*axpos(3)/axwidth;
+2397     pos(4) = pos(4)*axpos(4)/axheight;
+2398     varargout{1} = pos;
+2399 <span class="keyword">end</span>
+2400 <span class="comment">%% Restore axes units</span>
+2401 set(hAx,<span class="string">'Units'</span>,axun)
+2402 
+2403 <a name="_sub66" href="#_subfunctions" class="code">function data= ProcessDataCPS(RawData, NRead, intTime)</a>
+2404 <span class="keyword">global</span> gmSEQ
+2405 <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'SPCM'</span>)
+2406     data=sum(RawData)/(NRead * intTime);
+2407 <span class="keyword">elseif</span> strcmp(gmSEQ.meas,<span class="string">'APD'</span>)
+2408     data=mean(RawData);
+2409 <span class="keyword">end</span>
+2410 
+2411 <a name="_sub67" href="#_subfunctions" class="code">function data= ProcessDataVector(RawData, dt)</a>
+2412 <span class="keyword">global</span> gmSEQ
+2413 <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'SPCM'</span>)
+2414     data=diff(RawData);
+2415     data=data/dt;
+2416 <span class="keyword">elseif</span> strcmp(gmSEQ.meas,<span class="string">'APD'</span>)
+2417     data=RawData(2:length(RawData));
+2418 <span class="keyword">end</span></pre></div>
+<hr><address>Generated on Tue 06-Aug-2019 11:02:24 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

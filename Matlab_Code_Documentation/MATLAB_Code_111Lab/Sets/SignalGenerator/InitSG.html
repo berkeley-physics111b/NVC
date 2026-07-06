@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of InitSG</title>
+  <meta name="keywords" content="InitSG">
+  <meta name="description" content="This function initializes the SRS SG384 to the serial object SG (the">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../../../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../../../menu.html">Home</a> &gt;  <a href="../../menu.html">MATLAB_Code_111Lab</a> &gt; <a href="#">Sets</a> &gt; <a href="menu.html">SignalGenerator</a> &gt; InitSG.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../../../menu.html"><img alt="<" border="0" src="../../../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab\Sets\SignalGenerator&nbsp;<img alt=">" border="0" src="../../../right.png"></a></td></tr></table>-->
+
+<h1>InitSG
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="box"><strong>This function initializes the SRS SG384 to the serial object SG (the</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="box"><strong>function [ sg ] = InitSG( port ) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="fragment"><pre class="comment"> This function initializes the SRS SG384 to the serial object SG (the
+ output of the function). You specify PORT with a string such as 'com4'.
+ It sets the baud rate and fopens the device. You may use this in place of
+ an fopen command; it is only different in the case where the device has
+ not been initialized, in which case the function initializes it. It also
+ fcloses before fopening so that if the function is called more than once,
+ there will not be a fatal error.</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../../../matlabicon.gif)">
+</ul>
+This function is called by:
+<ul style="list-style-image:url(../../../matlabicon.gif)">
+</ul>
+<!-- crossreference -->
+
+
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function [ sg ] = InitSG( port )</a>
+0002 <span class="comment">% This function initializes the SRS SG384 to the serial object SG (the</span>
+0003 <span class="comment">% output of the function). You specify PORT with a string such as 'com4'.</span>
+0004 <span class="comment">% It sets the baud rate and fopens the device. You may use this in place of</span>
+0005 <span class="comment">% an fopen command; it is only different in the case where the device has</span>
+0006 <span class="comment">% not been initialized, in which case the function initializes it. It also</span>
+0007 <span class="comment">% fcloses before fopening so that if the function is called more than once,</span>
+0008 <span class="comment">% there will not be a fatal error.</span>
+0009 
+0010 <span class="comment">% Find a serial port object.</span>
+0011 sg = instrfind(<span class="string">'Type'</span>, <span class="string">'serial'</span>, <span class="string">'Port'</span>, port, <span class="string">'Tag'</span>, <span class="string">''</span>);
+0012 
+0013 <span class="comment">% Create the serial port object if it does not exist</span>
+0014 <span class="comment">% otherwise use the object that was found.</span>
+0015 <span class="keyword">if</span> isempty(sg)
+0016     sg = serial(port);
+0017 <span class="keyword">else</span>
+0018     fclose(sg);
+0019     sg = sg(1)
+0020 <span class="keyword">end</span>
+0021 set(sg,<span class="string">'BaudRate'</span>,115200);
+0022 <span class="comment">% Connect to instrument object, sg.</span>
+0023 fopen(sg);
+0024</pre></div>
+<hr><address>Generated on Tue 30-Jul-2019 13:57:32 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

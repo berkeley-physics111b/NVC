@@ -1,0 +1,1163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of SequencePool</title>
+  <meta name="keywords" content="SequencePool">
+  <meta name="description" content="">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../menu.html">Home</a> &gt;  <a href="menu.html">MATLAB_Code_111Lab</a> &gt; SequencePool.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../menu.html"><img alt="<" border="0" src="../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab&nbsp;<img alt=">" border="0" src="../right.png"></a></td></tr></table>-->
+
+<h1>SequencePool
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong></strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>function varargout = SequencePool(varargin) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment"></pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+</ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li><li><a href="InitializeData.html" class="code" title="function InitializeData(handles)">InitializeData</a>	</li><li><a href="RunSequence.html" class="code" title="function RunSequence(hObject, eventdata, handles)">RunSequence</a>	</li></ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function StrL = PopulateSeq</a></li><li><a href="#_sub2" class="code">function seq = Rabi()</a></li><li><a href="#_sub3" class="code">function seq = PumpTime()</a></li><li><a href="#_sub4" class="code">function seq = AOMDelay()</a></li><li><a href="#_sub5" class="code">function seq = CWESR()</a></li><li><a href="#_sub6" class="code">function seq = Ramsey()</a></li><li><a href="#_sub7" class="code">function seq = Hahn()</a></li><li><a href="#_sub8" class="code">function seq = TPrimeEcho()</a></li><li><a href="#_sub9" class="code">function RabiDark</a></li><li><a href="#_sub10" class="code">function CtrDur</a></li><li><a href="#_sub11" class="code">function T1JC</a></li><li><a href="#_sub12" class="code">function CtrCal</a></li><li><a href="#_sub13" class="code">function Echo4</a></li><li><a href="#_sub14" class="code">function ESR</a></li><li><a href="#_sub15" class="code">function pbn = PBDictionary(type)</a></li><li><a href="#_sub16" class="code">function ApplyDelays</a></li><li><a href="#_sub17" class="code">function ApplyNoDelays</a></li><li><a href="#_sub18" class="code">function T1</a></li><li><a href="#_sub19" class="code">function ODMR</a></li><li><a href="#_sub20" class="code">function ODMRDark</a></li><li><a href="#_sub21" class="code">function PESR</a></li><li><a href="#_sub22" class="code">function CPMGN</a></li><li><a href="#_sub23" class="code">function ApplyAPDGate()</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function varargout = SequencePool(varargin)</a>
+0002 <span class="keyword">global</span> gmSEQ
+0003 <span class="keyword">if</span> isfield(gmSEQ,<span class="string">'CHN'</span>)&amp;&amp; ~isequal(varargin{1},<span class="string">'PBDictionary'</span>)
+0004     gmSEQ=rmfield(gmSEQ,<span class="string">'CHN'</span>);
+0005 <span class="keyword">end</span>
+0006 <span class="keyword">if</span> isfield(gmSEQ,<span class="string">'bLiO'</span>) &amp;&amp; ~isequal(varargin{1},<span class="string">'PBDictionary'</span>)
+0007     gmSEQ=rmfield(gmSEQ,<span class="string">'bLiO'</span>);
+0008 <span class="keyword">end</span>
+0009 <span class="keyword">switch</span> varargin{1}
+0010     <span class="keyword">case</span> <span class="string">'PopulateSeq'</span>
+0011         varargout{1} = <a href="#_sub1" class="code" title="subfunction StrL = PopulateSeq">PopulateSeq</a>();
+0012         <span class="keyword">return</span>
+0013     <span class="keyword">case</span> <span class="string">'Rabi'</span>
+0014         varargout{1} = <a href="#_sub2" class="code" title="subfunction seq = Rabi()">Rabi</a>();
+0015         <span class="keyword">return</span>
+0016     <span class="keyword">case</span> <span class="string">'PumpTime'</span>
+0017         varargout{1} = <a href="#_sub3" class="code" title="subfunction seq = PumpTime() ">PumpTime</a>();
+0018         <span class="keyword">return</span>
+0019     <span class="keyword">case</span> <span class="string">'AOM Delay'</span>
+0020         varargout{1} = <a href="#_sub4" class="code" title="subfunction seq = AOMDelay()">AOMDelay</a>();
+0021         <span class="keyword">return</span>
+0022     <span class="keyword">case</span> <span class="string">'CW ESR'</span>
+0023         varargout{1} = <a href="#_sub5" class="code" title="subfunction seq = CWESR()">CWESR</a>();
+0024         <span class="keyword">return</span>
+0025     <span class="keyword">case</span> <span class="string">'Ramsey'</span>
+0026         varargout{1} = <a href="#_sub6" class="code" title="subfunction seq = Ramsey() ">Ramsey</a>();
+0027         <span class="keyword">return</span>
+0028     <span class="keyword">case</span> <span class="string">'Hahn'</span>
+0029         varargout{1} = <a href="#_sub7" class="code" title="subfunction seq = Hahn() ">Hahn</a>();
+0030         <span class="keyword">return</span>       
+0031     <span class="keyword">case</span> <span class="string">'TPrimeEcho'</span>
+0032         varargout{1} = <a href="#_sub8" class="code" title="subfunction seq = TPrimeEcho() ">TPrimeEcho</a>();
+0033         <span class="keyword">return</span>              
+0034 <span class="comment">%% Unused or need to be rewritten for C10 pulse blaster</span>
+0035     <span class="keyword">case</span> <span class="string">'Echo 4 counters'</span>
+0036         <a href="#_sub13" class="code" title="subfunction Echo4">Echo4</a>();
+0037     <span class="keyword">case</span> <span class="string">'ESR'</span>
+0038         <a href="#_sub14" class="code" title="subfunction ESR">ESR</a>();
+0039     <span class="keyword">case</span> <span class="string">'T1'</span>
+0040         <a href="#_sub18" class="code" title="subfunction T1">T1</a>();
+0041     <span class="keyword">case</span> <span class="string">'ODMR'</span>
+0042         <a href="#_sub19" class="code" title="subfunction ODMR">ODMR</a>();
+0043     <span class="keyword">case</span> <span class="string">'CPMG-N'</span>
+0044         <a href="#_sub22" class="code" title="subfunction CPMGN ">CPMGN</a>();
+0045     <span class="keyword">case</span> <span class="string">'T1JC'</span>
+0046         <a href="#_sub11" class="code" title="subfunction T1JC">T1JC</a>();
+0047     <span class="keyword">case</span> <span class="string">'PBDictionary'</span>
+0048         varargout{1}=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(varargin{2});
+0049         <span class="keyword">return</span>
+0050     <span class="keyword">case</span> <span class="string">'CtrDur'</span>
+0051         <a href="#_sub10" class="code" title="subfunction CtrDur">CtrDur</a>();
+0052     <span class="keyword">case</span> <span class="string">'Counter calibration'</span>
+0053         <a href="#_sub12" class="code" title="subfunction CtrCal">CtrCal</a>();
+0054     <span class="keyword">case</span> <span class="string">'Pulsed ESR'</span>
+0055         <a href="#_sub21" class="code" title="subfunction PESR">PESR</a>();
+0056     <span class="keyword">case</span> <span class="string">'Rabi Dark'</span>
+0057         <a href="#_sub9" class="code" title="subfunction RabiDark">RabiDark</a>();
+0058     <span class="keyword">case</span> <span class="string">'ODMR Dark'</span>
+0059         <a href="#_sub20" class="code" title="subfunction ODMRDark">ODMRDark</a>();
+0060     <span class="keyword">case</span> <span class="string">'Select Sequence'</span>
+0061         varargout{1} = {};
+0062         <span class="keyword">return</span>
+0063 <span class="keyword">end</span>
+0064 varargout{1} = {};
+0065 
+0066 <a name="_sub1" href="#_subfunctions" class="code">function StrL = PopulateSeq</a>
+0067 StrL{1} = <span class="string">'Select Sequence'</span>;
+0068 StrL{numel(StrL)+1}=<span class="string">'Rabi'</span>;
+0069 StrL{numel(StrL)+1}=<span class="string">'PumpTime'</span>;
+0070 StrL{numel(StrL)+1}=<span class="string">'AOM Delay'</span>;
+0071 StrL{numel(StrL)+1}=<span class="string">'CW ESR'</span>;
+0072 StrL{numel(StrL)+1}=<span class="string">'Ramsey'</span>;
+0073 StrL{numel(StrL)+1}=<span class="string">'Hahn'</span>;
+0074 StrL{numel(StrL)+1}=<span class="string">'TPrimeEcho'</span>;
+0075 
+0076 
+0077 <span class="comment">%Should add these:</span>
+0078 <span class="comment">% StrL{numel(StrL)+1}='Counter calibration';</span>
+0079 <span class="comment">% StrL{numel(StrL)+1}='Pulsed ESR';</span>
+0080 <span class="comment">% Variable Echo</span>
+0081 <span class="comment">% StrL{numel(StrL)+1}='T1';</span>
+0082 
+0083 <span class="comment">%Prob don't need these ~MChow</span>
+0084 <span class="comment">% StrL{numel(StrL)+1}='CPMG-T';</span>
+0085 <span class="comment">% StrL{numel(StrL)+1}='CPMG-N';</span>
+0086 <span class="comment">% StrL{numel(StrL)+1}='Echo 4 counters';</span>
+0087 <span class="comment">% StrL{numel(StrL)+1}='T1JC';</span>
+0088 <span class="comment">% StrL{numel(StrL)+1}='CtrDur';</span>
+0089 <span class="comment">% StrL{numel(StrL)+1}='Rabi Dark';</span>
+0090 <span class="comment">% StrL{numel(StrL)+1}='ODMR Dark';</span>
+0091 <span class="comment">% StrL{numel(StrL)+1}='ODMR';</span>
+0092 <span class="comment">% StrL{numel(StrL)+1}='ESR';</span>
+0093 
+0094 
+0095 <span class="comment">%% gmSEQ structure for C10:</span>
+0096 <span class="comment">% state0 = state0</span>
+0097 <span class="comment">% N = outerperiod</span>
+0098 <span class="comment">% dperiod = dperiod</span>
+0099 <span class="comment">% ch = channels (analagous to Yao CHN)</span>
+0100 <span class="comment">%     ch.ID</span>
+0101 <span class="comment">%     ch.x = time value of edge</span>
+0102 <span class="comment">%     ch.dx = difference in time value between sequences</span>
+0103 <span class="comment">%     ch.delay = delay for edges on this channel</span>
+0104 
+0105 
+0106 <a name="_sub2" href="#_subfunctions" class="code">function seq = Rabi()</a>
+0107 <span class="keyword">global</span> gmSEQ gSG
+0108 gSG.bfixedPow=1;
+0109 gSG.bfixedFreq=1;
+0110 gSG.bMod=<span class="string">'0'</span>;
+0111 <span class="comment">% gSG.bModSrc='External'; %Could do external pulse modulation of SRS384</span>
+0112 
+0113 <span class="comment">%%%%%%%% Global variables give me a headache...this bit is unnecessary. ~MChow</span>
+0114 seq.To = gmSEQ.To;
+0115 seq.From = gmSEQ.From;
+0116 seq.CtrGateDur = gmSEQ.CtrGateDur;
+0117 seq.N = gmSEQ.N;
+0118 <span class="comment">%%%%%%%%</span>
+0119 
+0120 AOMrisefall = 500;
+0121 trigwait = 1000; <span class="comment">%Make sure there is time for the DAQ to always get the first StartStop trigger first</span>
+0122 counterpw = 50; <span class="comment">%Counter start stop pulse width</span>
+0123 stepsize = (seq.To - seq.From)/(seq.N - 1);
+0124 pumptime = gmSEQ.PumpT;
+0125 AOMcounterdelay = gmSEQ.AOMCounterDelay;
+0126 MWdelay = gmSEQ.MWSwitchDelay;
+0127 
+0128 <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+0129 seq.state0 = 0; <span class="comment">%% start with all off</span>
+0130 <span class="comment">%%%%% MW turn on first, turn off at stepsize * number of steps %%%</span>
+0131 seq.ch(1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'MWswitch'</span>);
+0132 seq.ch(1).x = [(trigwait) (seq.From + trigwait)];
+0133 seq.ch(1).dx = [0 stepsize];
+0134 <span class="comment">%%%%% Turn on laser after MW is done %%%%% MW delay hard coded in 6/6/19</span>
+0135 seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0136 seq.ch(numel(seq.ch)).x  = [(seq.To + trigwait + MWdelay)<span class="keyword">...</span>
+0137     (seq.To + trigwait + pumptime) (seq.To + trigwait + pumptime<span class="keyword">...</span>
+0138      + AOMrisefall * 2)];
+0139 seq.ch(numel(seq.ch)).dx = [0 0 0];
+0140 <span class="comment">%%%%% Counter edges</span>
+0141 seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0142 seq.ch(numel(seq.ch)).x  = [<span class="keyword">...</span>
+0143     (seq.To + trigwait + MWdelay + AOMcounterdelay)<span class="keyword">...</span>
+0144     (seq.To + trigwait + MWdelay + AOMcounterdelay + counterpw) <span class="keyword">...</span>
+0145     (seq.To + trigwait + MWdelay + AOMcounterdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0146     (seq.To + trigwait + MWdelay + AOMcounterdelay + seq.CtrGateDur + counterpw) <span class="keyword">...</span>
+0147     (seq.To + trigwait + pumptime + AOMrisefall * 2 + AOMcounterdelay)<span class="keyword">...</span>
+0148     (seq.To + trigwait + pumptime + AOMrisefall * 2 + AOMcounterdelay + counterpw)<span class="keyword">...</span>
+0149     (seq.To + trigwait + pumptime + AOMrisefall * 2 + AOMcounterdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0150     (seq.To + trigwait + pumptime + AOMrisefall * 2 + AOMcounterdelay + seq.CtrGateDur + counterpw)<span class="keyword">...</span>
+0151     ];
+0152 seq.ch(numel(seq.ch)).dx = [0, 0, 0, 0, 0, 0, 0, 0];
+0153 
+0154 <span class="comment">%%%%% Dummy ensures that there is a pad of ~trigwait at the end of the</span>
+0155 <span class="comment">%%%%% sequence -- Note that this could alternately be compensated for with</span>
+0156 <span class="comment">%%%%% pad in LoadSequence (in Cyc10FunctionPool)</span>
+0157 seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0158 seq.ch(numel(seq.ch)).x = [2*trigwait + seq.To + trigwait + pumptime + AOMrisefall * 2 + AOMcounterdelay + seq.CtrGateDur + counterpw];
+0159 seq.ch(numel(seq.ch)).dx = [0];
+0160 
+0161 <span class="comment">%%%%%%%% Global variables give me a headache part 2...~MChow</span>
+0162 gmSEQ.ch = seq.ch;
+0163 <span class="comment">%%%%%%%%</span>
+0164 <span class="comment">% ApplyNoDelays(); %FIXME, make the delays not hardcoded like they are here</span>
+0165 <span class="comment">%%%%% For variable length, program C10 for dperiod %%</span>
+0166 
+0167 <a name="_sub3" href="#_subfunctions" class="code">function seq = PumpTime() </a><span class="comment">%Meant to take a pretty long MW on time (from pi box) ~MChow</span>
+0168     <span class="keyword">global</span> gmSEQ gSG
+0169     gSG.bfixedPow=1;
+0170     gSG.bfixedFreq=1;
+0171     gSG.bMod=<span class="string">'0'</span>;
+0172 
+0173     <span class="comment">%%%%%%%% Global variables give me a headache...this bit is unnecessary. ~MChow</span>
+0174     seq.To = gmSEQ.To;
+0175     seq.From = gmSEQ.From;
+0176     seq.CtrGateDur = gmSEQ.CtrGateDur;
+0177     seq.N = gmSEQ.N;
+0178     seq.pi = gmSEQ.pi;
+0179     <span class="comment">%%%%%%%%</span>
+0180 
+0181     AOMrisefall = 500; <span class="comment">%This is pretty generous, it's more like 100ns</span>
+0182     trigwait = 1000; <span class="comment">%Make sure there is time for the DAQ to always get the first StartStop trigger first</span>
+0183     counterpw = 50; <span class="comment">%Counter start stop pulse width</span>
+0184     stepsize = (seq.To - seq.From)/(seq.N - 1);
+0185     AOMcounterdelay = gmSEQ.AOMCounterDelay; <span class="comment">%Negative since fluorescence (AOM on signal) appears to arrive first at the DAQ</span>
+0186     MWdelay = gmSEQ.MWSwitchDelay * 2; <span class="comment">% times 2 for a bit extra cushion</span>
+0187 
+0188     <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+0189     seq.state0 = 2^PBDictionary(<span class="string">'MWswitch'</span>); <span class="comment">%% start with MW on</span>
+0190     <span class="comment">%%%%% MW turn on first, depump state %%%</span>
+0191     seq.ch(1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'MWswitch'</span>);
+0192     seq.ch(1).x = [<span class="keyword">...</span>
+0193         (seq.pi)<span class="keyword">...</span>
+0194         (seq.pi + MWdelay + seq.To + AOMrisefall * 2 + seq.CtrGateDur * 2)<span class="keyword">...</span>
+0195         (seq.pi + MWdelay + seq.To + AOMrisefall * 2 + seq.CtrGateDur * 2 + seq.pi)<span class="keyword">...</span>
+0196         ];
+0197     seq.ch(1).dx = [0 0 0];
+0198     <span class="comment">%%%%% Turn on laser after MW is done %%%%% MW delay hard coded in 6/6/19</span>
+0199     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0200     seq.ch(numel(seq.ch)).x  = [<span class="keyword">...</span>
+0201         (seq.pi + MWdelay + seq.From)<span class="keyword">...</span>
+0202         (seq.pi + MWdelay + seq.From)<span class="keyword">...</span>
+0203         (seq.pi + MWdelay + seq.To + AOMrisefall * 2)<span class="keyword">...</span>
+0204         (seq.pi + MWdelay + seq.To + AOMrisefall * 2 + seq.CtrGateDur * 2)<span class="keyword">...</span>
+0205         (seq.pi + MWdelay + seq.To + AOMrisefall * 2 + seq.CtrGateDur * 2 <span class="keyword">...</span>
+0206             + AOMrisefall + seq.pi + MWdelay)<span class="keyword">...</span><span class="comment">        </span>
+0207         ];
+0208     seq.ch(numel(seq.ch)).dx = [0 stepsize 0 0 0];
+0209     <span class="comment">%%%%% Counter edges %note that the reference is counted first here</span>
+0210     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0211     <span class="comment">%% counter edges for each counting laser edge = [...</span>
+0212 <span class="comment">%         (laseron + AOMcounterdelay)...</span>
+0213 <span class="comment">%         (laseron + AOMcounterdelay + counterpw) ...</span>
+0214 <span class="comment">%         (laseron + AOMcounterdelay + seq.CtrGateDur)...</span>
+0215 <span class="comment">%         (laseron + AOMcounterdelay + seq.CtrGateDur + counterpw) ...</span>
+0216 <span class="comment">%          ];</span>
+0217     seq.ch(numel(seq.ch)).x  = [<span class="keyword">...</span>
+0218         (seq.ch(numel(seq.ch) - 1).x(3) + AOMcounterdelay)<span class="keyword">...</span>
+0219         (seq.ch(numel(seq.ch) - 1).x(3) + AOMcounterdelay + counterpw) <span class="keyword">...</span>
+0220         (seq.ch(numel(seq.ch) - 1).x(3) + AOMcounterdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0221         (seq.ch(numel(seq.ch) - 1).x(3) + AOMcounterdelay + seq.CtrGateDur + counterpw) <span class="keyword">...</span>
+0222         (seq.ch(numel(seq.ch) - 1).x(5) + AOMcounterdelay)<span class="keyword">...</span>
+0223         (seq.ch(numel(seq.ch) - 1).x(5) + AOMcounterdelay + counterpw) <span class="keyword">...</span>
+0224         (seq.ch(numel(seq.ch) - 1).x(5) + AOMcounterdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0225         (seq.ch(numel(seq.ch) - 1).x(5) + AOMcounterdelay + seq.CtrGateDur + counterpw) <span class="keyword">...</span>
+0226         ];
+0227     seq.ch(numel(seq.ch)).dx = [0, 0, 0, 0, 0, 0, 0, 0];
+0228 
+0229     <span class="comment">%%%%% Dummy ensures that there is a pad of ~trigwait at the end of the</span>
+0230     <span class="comment">%%%%% sequence -- Note that this could alternately be compensated for with</span>
+0231     <span class="comment">%%%%% pad in LoadSequence (in Cyc10FunctionPool)</span>
+0232     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0233     seq.ch(numel(seq.ch)).x = [trigwait + 2 * seq.pi + 2 * MWdelay + seq.To + AOMrisefall * 4 + 4 * seq.CtrGateDur + counterpw];
+0234     seq.ch(numel(seq.ch)).dx = [0];
+0235 
+0236     <span class="comment">%%%%%%%% Global variables give me a headache part 2...~MChow</span>
+0237     gmSEQ.ch = seq.ch;
+0238 
+0239     
+0240 <a name="_sub4" href="#_subfunctions" class="code">function seq = AOMDelay()</a>
+0241     <span class="keyword">global</span> gmSEQ gSG
+0242     gSG.bfixedPow=1;
+0243     gSG.bfixedFreq=1;
+0244     gSG.bMod=<span class="string">'0'</span>;
+0245 
+0246     <span class="comment">%%%%%%%% Global variables give me a headache...this bit is unnecessary. ~MChow</span>
+0247     seq.To = gmSEQ.To;
+0248     seq.From = gmSEQ.From;
+0249     seq.CtrGateDur = gmSEQ.CtrGateDur;
+0250     seq.N = gmSEQ.N;
+0251     <span class="comment">%%%%%%%%</span>
+0252 
+0253     trigwait = 1000; <span class="comment">%Important since the samp clk will be delayed quite a bit relative to the arm start trig</span>
+0254     per = max(10000, trigwait + seq.To + seq.CtrGateDur); <span class="comment">%Make sure there is time for the DAQ to always get the first StartStop trigger first</span>
+0255     counterpw = 50; <span class="comment">%Counter start stop pulse width</span>
+0256     stepsize = (seq.To - seq.From)/(seq.N - 1);
+0257 
+0258     <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+0259     seq.state0 = 0; <span class="comment">%% start with all off</span>
+0260     <span class="comment">%%%%% Sweep laser turn on time through sequence</span>
+0261     seq.ch(1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0262     seq.ch(numel(seq.ch)).x  = [seq.From];
+0263     seq.ch(numel(seq.ch)).dx = [stepsize];
+0264     <span class="comment">%%%%% Counter edges %note that the reference is counted first here</span>
+0265     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0266     seq.ch(numel(seq.ch)).x  = [<span class="keyword">...</span>
+0267         ((seq.To + seq.From)/2 - seq.CtrGateDur/2)<span class="keyword">...</span>
+0268         ((seq.To + seq.From)/2 - seq.CtrGateDur/2 + counterpw) <span class="keyword">...</span>
+0269         ((seq.To + seq.From)/2 + seq.CtrGateDur/2)<span class="keyword">...</span>
+0270         ((seq.To + seq.From)/2 + seq.CtrGateDur/2 + counterpw) <span class="keyword">...</span>
+0271         ];
+0272     seq.ch(numel(seq.ch)).dx = [0, 0, 0, 0];
+0273     <span class="comment">%%%%% Dummy ensures that there is a pad of ~trigwait at the end of the</span>
+0274     <span class="comment">%%%%% sequence -- Note that this could alternately be compensated for with</span>
+0275     <span class="comment">%%%%% pad in LoadSequence (in Cyc10FunctionPool)</span>
+0276     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0277     seq.ch(numel(seq.ch)).x = [per];
+0278     seq.ch(numel(seq.ch)).dx = [0];
+0279 
+0280     <span class="comment">%%%%%%%% Global variables give me a headache part 2...~MChow</span>
+0281     gmSEQ.ch = seq.ch;
+0282 
+0283 <a name="_sub5" href="#_subfunctions" class="code">function seq = CWESR()</a>
+0284     <span class="keyword">global</span> gmSEQ gSG
+0285     gSG.bfixedPow=1;
+0286     gSG.bfixedFreq=0; <span class="comment">%This will be the parameter that is swept each time</span>
+0287     gSG.bMod=<span class="string">'0'</span>; <span class="comment">%Switching on and off with a MiniCircuits switch atm</span>
+0288 
+0289     <span class="comment">%%%%%%%% Global variables give me a headache...this bit is unnecessary. ~MChow</span>
+0290     seq.CtrGateDur = gmSEQ.CtrGateDur;
+0291     CtrMWdelay = gmSEQ.MWSwitchDelay; 
+0292                 <span class="comment">%This isn't quite right...fine for now</span>
+0293                 <span class="comment">%Should really have a delay time for each thing relative to</span>
+0294                 <span class="comment">%   the FPGA</span>
+0295     pumptime = gmSEQ.PumpT;
+0296     <span class="comment">%%%%%%%%</span>
+0297 
+0298     trigwait = 1000;
+0299     counterpw = 50; <span class="comment">%Counter start stop pulse width</span>
+0300 
+0301     per = 2 * (trigwait + seq.CtrGateDur + 2 * CtrMWdelay + counterpw) + pumptime;
+0302 
+0303     <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+0304     seq.state0 = 2^PBDictionary(<span class="string">'MWswitch'</span>) + 2^PBDictionary(<span class="string">'AOM'</span>); <span class="comment">%% start with laser and MW on,</span>
+0305                             <span class="comment">%leave laser on forever, switch MW off at per/2</span>
+0306     seq.N = 1; <span class="comment">%Sets the outer period to 1</span>
+0307     
+0308     <span class="comment">%%%%% Switch MW off after done counting</span>
+0309     seq.ch(1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'MWswitch'</span>);
+0310     seq.ch(numel(seq.ch)).x = [trigwait + seq.CtrGateDur + 2 * CtrMWdelay];
+0311     seq.ch(numel(seq.ch)).dx = [0];                            
+0312     <span class="comment">%%%%% Counter edges, first while MW on, second while MW is off</span>
+0313     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0314     seq.ch(numel(seq.ch)).x  = [<span class="keyword">...</span>
+0315         (trigwait + CtrMWdelay)<span class="keyword">...</span>
+0316         (trigwait + CtrMWdelay + counterpw) <span class="keyword">...</span>
+0317         (trigwait + CtrMWdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0318         (trigwait + CtrMWdelay + seq.CtrGateDur + counterpw) <span class="keyword">...</span>
+0319         (per/2 + pumptime / 2 + CtrMWdelay)<span class="keyword">...</span>
+0320         (per/2 + pumptime / 2 + CtrMWdelay + counterpw) <span class="keyword">...</span>
+0321         (per/2 + pumptime / 2 + CtrMWdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0322         (per/2 + pumptime / 2 + CtrMWdelay + seq.CtrGateDur + counterpw) <span class="keyword">...</span>
+0323         ];
+0324     seq.ch(numel(seq.ch)).dx = [0, 0, 0, 0, 0, 0, 0, 0];
+0325     <span class="comment">%%%%% Dummy ensures that there is a pad of ~trigwait at the end of the</span>
+0326     <span class="comment">%%%%% sequence -- Note that this could alternately be compensated for with</span>
+0327     <span class="comment">%%%%% pad in LoadSequence (in Cyc10FunctionPool)</span>
+0328     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0329     seq.ch(numel(seq.ch)).x = [per];
+0330     seq.ch(numel(seq.ch)).dx = [0];
+0331     
+0332     <span class="comment">%Sweep over frequency</span>
+0333     seq.SweepParam = ((0:gmSEQ.N-1)*((gmSEQ.To-gmSEQ.From)/gmSEQ.N)) + gmSEQ.From;
+0334     <span class="comment">%%%%%%%% Global variables give me a headache part 2...~MChow</span>
+0335     gmSEQ.ch = seq.ch;            
+0336     gmSEQ.SweepParam = seq.SweepParam;
+0337     gmSEQ.NSweepParam = gmSEQ.N;
+0338 
+0339 <a name="_sub6" href="#_subfunctions" class="code">function seq = Ramsey() </a><span class="comment">%pi/2 -T - pi/2</span>
+0340     <span class="keyword">global</span> gmSEQ gSG
+0341     gSG.bfixedPow=1;
+0342     gSG.bfixedFreq=1;
+0343     gSG.bMod=<span class="string">'0'</span>;
+0344     <span class="comment">% gSG.bModSrc='External'; %Could do external pulse modulation of SRS384</span>
+0345 
+0346     <span class="comment">%%%%%%%% Global variables give me a headache...this bit is unnecessary. ~MChow</span>
+0347     seq.To = gmSEQ.To; <span class="comment">% Thing being swept is wait time</span>
+0348     seq.From = gmSEQ.From;
+0349     seq.N = gmSEQ.N;
+0350     seq.CtrGateDur = gmSEQ.CtrGateDur;
+0351     seq.pi = gmSEQ.pi;
+0352     <span class="comment">%%%%%%%%</span>
+0353 
+0354     AOMrisefall = 600;
+0355     trigwait = 1000; <span class="comment">%Make sure there is time for the DAQ to always get the first StartStop trigger first</span>
+0356     counterpw = 50; <span class="comment">%Counter start stop pulse width</span>
+0357     stepsize = (seq.To - seq.From)/(seq.N - 1);
+0358     pumptime = gmSEQ.PumpT;
+0359     AOMcounterdelay = gmSEQ.AOMCounterDelay;
+0360     MWdelay = gmSEQ.MWSwitchDelay;
+0361     
+0362     <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+0363     seq.state0 = 0; <span class="comment">%% start with all off</span>
+0364     <span class="comment">%%%%% MW, two pi/2 pulses, with variable wait time between %%%</span>
+0365     seq.ch(1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'MWswitch'</span>);
+0366     seq.ch(1).x = [trigwait,<span class="keyword">...</span>
+0367                    trigwait + seq.pi / 2,<span class="keyword">...</span>
+0368                    trigwait + seq.pi / 2 + seq.From, <span class="keyword">...</span>
+0369                    trigwait + seq.pi + seq.From, <span class="keyword">...</span>
+0370                    ];
+0371     seq.ch(1).dx = [0, 0, stepsize, stepsize];
+0372     <span class="comment">%%%%% Turn on laser after MW is done %%%%% MW delay hard coded in 6/6/19</span>
+0373     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0374     seq.ch(numel(seq.ch)).x  = [trigwait + seq.pi + seq.To + MWdelay,<span class="keyword">...</span>
+0375         trigwait + seq.pi + seq.To + MWdelay + pumptime,<span class="keyword">...</span>
+0376         trigwait + seq.pi + seq.To + MWdelay + pumptime + AOMrisefall * 2 <span class="keyword">...</span><span class="comment"> %Leave laser on till period ends</span>
+0377         ];
+0378     seq.ch(numel(seq.ch)).dx = [0 0 0];
+0379     <span class="comment">%%%%% Counter edges</span>
+0380     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0381     seq.ch(numel(seq.ch)).x  = [<span class="keyword">...</span>
+0382         (trigwait + seq.pi + seq.To + MWdelay + AOMcounterdelay)<span class="keyword">...</span>
+0383         (trigwait + seq.pi + seq.To + MWdelay + AOMcounterdelay + counterpw) <span class="keyword">...</span>
+0384         (trigwait + seq.pi + seq.To + MWdelay + AOMcounterdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0385         (trigwait + seq.pi + seq.To + MWdelay + AOMcounterdelay + seq.CtrGateDur + counterpw) <span class="keyword">...</span>
+0386         (trigwait + seq.pi + seq.To + MWdelay + pumptime + AOMrisefall * 2 + AOMcounterdelay)<span class="keyword">...</span>
+0387         (trigwait + seq.pi + seq.To + MWdelay + pumptime + AOMrisefall * 2 + AOMcounterdelay + counterpw)<span class="keyword">...</span>
+0388         (trigwait + seq.pi + seq.To + MWdelay + pumptime + AOMrisefall * 2 + AOMcounterdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0389         (trigwait + seq.pi + seq.To + MWdelay + pumptime + AOMrisefall * 2 + AOMcounterdelay + seq.CtrGateDur + counterpw)<span class="keyword">...</span>
+0390         ];
+0391     seq.ch(numel(seq.ch)).dx = [0, 0, 0, 0, 0, 0, 0, 0];
+0392 
+0393     <span class="comment">%%%%% Dummy ensures that there is a pad of ~trigwait at the end of the</span>
+0394     <span class="comment">%%%%% sequence -- Note that this could alternately be compensated for with</span>
+0395     <span class="comment">%%%%% pad in LoadSequence (in Cyc10FunctionPool)</span>
+0396     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0397     seq.ch(numel(seq.ch)).x = [4 * trigwait + seq.pi + seq.To + pumptime<span class="keyword">...</span>
+0398         + AOMrisefall * 2 + abs(AOMcounterdelay) + seq.CtrGateDur + counterpw];
+0399     seq.ch(numel(seq.ch)).dx = [0];
+0400     
+0401     <span class="comment">%%%%%%%% Global variables give me a headache part 2...~MChow</span>
+0402     gmSEQ.ch = seq.ch;
+0403 
+0404 <a name="_sub7" href="#_subfunctions" class="code">function seq = Hahn() </a><span class="comment">%pi/2 -T - pi - T'=T - pi/2   %Adding in the dPeriod function to C10 would be good for this</span>
+0405     <span class="keyword">global</span> gmSEQ gSG
+0406     gSG.bfixedPow=1;
+0407     gSG.bfixedFreq=1;
+0408     gSG.bMod=<span class="string">'0'</span>;
+0409     <span class="comment">% gSG.bModSrc='External'; %Could do external pulse modulation of SRS384</span>
+0410 
+0411     <span class="comment">%%%%%%%% Global variables give me a headache...this bit is unnecessary. ~MChow</span>
+0412     seq.To = gmSEQ.To; <span class="comment">% Thing being swept is wait time</span>
+0413     seq.From = gmSEQ.From;
+0414     seq.N = gmSEQ.N;
+0415     seq.CtrGateDur = gmSEQ.CtrGateDur;
+0416     seq.pi = gmSEQ.pi;
+0417     <span class="comment">%%%%%%%%</span>
+0418 
+0419     AOMrisefall = 600;
+0420     trigwait = 1000; <span class="comment">%Make sure there is time for the DAQ to always get the first StartStop trigger first</span>
+0421     counterpw = 50; <span class="comment">%Counter start stop pulse width</span>
+0422     stepsize = (seq.To - seq.From)/(seq.N - 1);
+0423     pumptime = gmSEQ.PumpT;
+0424     AOMcounterdelay = gmSEQ.AOMCounterDelay;
+0425     MWdelay = gmSEQ.MWSwitchDelay;
+0426     
+0427     lastMW = trigwait + seq.pi / 2 + seq.From + seq.pi + seq.From + seq.pi/2 + MWdelay;
+0428     <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+0429     seq.state0 = 0; <span class="comment">%% start with all off</span>
+0430     <span class="comment">%%%%% MW, two pi/2 pulses, with variable wait time between %%%</span>
+0431     seq.ch(1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'MWswitch'</span>);
+0432     seq.ch(1).x = [trigwait,<span class="keyword">...</span>
+0433                    trigwait + seq.pi / 2,<span class="keyword">...</span>
+0434                    trigwait + seq.pi / 2 + seq.From, <span class="keyword">...</span>
+0435                    trigwait + seq.pi / 2 + seq.From + seq.pi, <span class="keyword">...</span>
+0436                    trigwait + seq.pi / 2 + seq.From + seq.pi + seq.From, <span class="keyword">...</span>
+0437                    trigwait + seq.pi / 2 + seq.From + seq.pi + seq.From + seq.pi/2 <span class="keyword">...</span>
+0438                    ];
+0439     seq.ch(1).dx = stepsize * [0, 0, 1, 1, 2, 2];
+0440     
+0441     <span class="comment">%%%%% Turn on laser after MW is done %%%%% MW delay hard coded in 6/6/19</span>
+0442     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0443     seq.ch(numel(seq.ch)).x  = [lastMW + MWdelay,<span class="keyword">...</span>
+0444         lastMW + pumptime,<span class="keyword">...</span>
+0445         lastMW + pumptime + AOMrisefall * 2 <span class="keyword">...</span><span class="comment"> %Leave laser on till period ends</span>
+0446         ];
+0447     seq.ch(numel(seq.ch)).dx = stepsize * [2, 2, 2];
+0448     <span class="comment">%%%%% Counter edges</span>
+0449     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0450     seq.ch(numel(seq.ch)).x  = [<span class="keyword">...</span>
+0451         (lastMW + AOMcounterdelay)<span class="keyword">...</span>
+0452         (lastMW + AOMcounterdelay + counterpw) <span class="keyword">...</span>
+0453         (lastMW + AOMcounterdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0454         (lastMW + AOMcounterdelay + seq.CtrGateDur + counterpw) <span class="keyword">...</span>
+0455         (lastMW + pumptime + AOMrisefall * 2 + AOMcounterdelay)<span class="keyword">...</span>
+0456         (lastMW + pumptime + AOMrisefall * 2 + AOMcounterdelay + counterpw)<span class="keyword">...</span>
+0457         (lastMW + pumptime + AOMrisefall * 2 + AOMcounterdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0458         (lastMW + pumptime + AOMrisefall * 2 + AOMcounterdelay + seq.CtrGateDur + counterpw)<span class="keyword">...</span>
+0459         ];
+0460     seq.ch(numel(seq.ch)).dx = stepsize * [2, 2, 2, 2, 2, 2, 2, 2];
+0461 
+0462     <span class="comment">%%%%% Dummy ensures that there is a pad of ~trigwait at the end of the</span>
+0463     <span class="comment">%%%%% sequence -- Note that this could alternately be compensated for with</span>
+0464     <span class="comment">%%%%% pad in LoadSequence (in Cyc10FunctionPool)</span>
+0465     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0466     seq.ch(numel(seq.ch)).x = [4 * trigwait + lastMW + MWdelay + pumptime <span class="keyword">...</span>
+0467         + AOMrisefall * 2 + AOMcounterdelay + seq.CtrGateDur + counterpw + counterpw];
+0468     seq.ch(numel(seq.ch)).dx = stepsize * [2];
+0469     
+0470     <span class="comment">%%%%%%%% Global variables give me a headache part 2...~MChow</span>
+0471     gmSEQ.ch = seq.ch;    
+0472         
+0473     
+0474 <a name="_sub8" href="#_subfunctions" class="code">function seq = TPrimeEcho() </a><span class="comment">%pi/2 - T - pi - T' - pi/2   %Adding in the dPeriod function to C10 would be good for this</span>
+0475     <span class="keyword">global</span> gmSEQ gSG
+0476     gSG.bfixedPow=1;
+0477     gSG.bfixedFreq=1;
+0478     gSG.bMod=<span class="string">'0'</span>;
+0479     <span class="comment">% gSG.bModSrc='External'; %Could do external pulse modulation of SRS384</span>
+0480 
+0481     <span class="comment">%%%%%%%% Global variables give me a headache...this bit is unnecessary. ~MChow</span>
+0482     seq.To = gmSEQ.To; <span class="comment">% Thing being swept is wait time</span>
+0483     seq.From = gmSEQ.From;
+0484     seq.N = gmSEQ.N;
+0485     seq.CtrGateDur = gmSEQ.CtrGateDur;
+0486     seq.pi = gmSEQ.pi;
+0487     <span class="comment">%%%%%%%%</span>
+0488 
+0489     AOMrisefall = 600;
+0490     trigwait = 1000; <span class="comment">%Make sure there is time for the DAQ to always get the first StartStop trigger first</span>
+0491     counterpw = 50; <span class="comment">%Counter start stop pulse width</span>
+0492     stepsize = (seq.To - seq.From)/(seq.N - 1);
+0493     pumptime = gmSEQ.PumpT;
+0494     AOMcounterdelay = gmSEQ.AOMCounterDelay;
+0495     MWdelay = gmSEQ.MWSwitchDelay;
+0496     T = (seq.To + seq.From)/2;
+0497     lastMW = trigwait + seq.pi / 2 + T + seq.pi + seq.From + seq.pi/2 + MWdelay;
+0498     <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+0499     seq.state0 = 0; <span class="comment">%% start with all off</span>
+0500     <span class="comment">%%%%% MW, two pi/2 pulses, with variable wait time between %%%</span>
+0501     seq.ch(1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'MWswitch'</span>);
+0502     seq.ch(1).x = [trigwait,<span class="keyword">...</span>
+0503                    trigwait + seq.pi / 2,<span class="keyword">...</span>
+0504                    trigwait + seq.pi / 2 + T, <span class="keyword">...</span>
+0505                    trigwait + seq.pi / 2 + T + seq.pi, <span class="keyword">...</span>
+0506                    trigwait + seq.pi / 2 + T + seq.pi + seq.From, <span class="keyword">...</span>
+0507                    trigwait + seq.pi / 2 + T + seq.pi + seq.From + seq.pi/2 <span class="keyword">...</span>
+0508                    ];
+0509     seq.ch(1).dx = [0, 0, 0, 0, stepsize, stepsize];
+0510     
+0511     <span class="comment">%%%%% Turn on laser after MW is done %%%%% MW delay hard coded in 6/6/19</span>
+0512     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0513     seq.ch(numel(seq.ch)).x  = [lastMW + MWdelay,<span class="keyword">...</span>
+0514         lastMW + pumptime,<span class="keyword">...</span>
+0515         lastMW + pumptime + AOMrisefall * 2 <span class="keyword">...</span><span class="comment"> %Leave laser on till period ends</span>
+0516         ];
+0517     seq.ch(numel(seq.ch)).dx = stepsize * [1, 1, 1];
+0518     <span class="comment">%%%%% Counter edges</span>
+0519     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0520     seq.ch(numel(seq.ch)).x  = [<span class="keyword">...</span>
+0521         (lastMW + AOMcounterdelay)<span class="keyword">...</span>
+0522         (lastMW + AOMcounterdelay + counterpw) <span class="keyword">...</span>
+0523         (lastMW + AOMcounterdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0524         (lastMW + AOMcounterdelay + seq.CtrGateDur + counterpw) <span class="keyword">...</span>
+0525         (lastMW + pumptime + AOMrisefall * 2 + AOMcounterdelay)<span class="keyword">...</span>
+0526         (lastMW + pumptime + AOMrisefall * 2 + AOMcounterdelay + counterpw)<span class="keyword">...</span>
+0527         (lastMW + pumptime + AOMrisefall * 2 + AOMcounterdelay + seq.CtrGateDur)<span class="keyword">...</span>
+0528         (lastMW + pumptime + AOMrisefall * 2 + AOMcounterdelay + seq.CtrGateDur + counterpw)<span class="keyword">...</span>
+0529         ];
+0530     seq.ch(numel(seq.ch)).dx = stepsize * [1, 1, 1, 1, 1, 1, 1, 1];
+0531 
+0532     <span class="comment">%%%%% Dummy ensures that there is a pad of ~trigwait at the end of the</span>
+0533     <span class="comment">%%%%% sequence -- Note that this could alternately be compensated for with</span>
+0534     <span class="comment">%%%%% pad in LoadSequence (in Cyc10FunctionPool)</span>
+0535     seq.ch(numel(seq.ch) + 1).ID = <a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0536     seq.ch(numel(seq.ch)).x = [4 * trigwait + lastMW + MWdelay + pumptime <span class="keyword">...</span>
+0537         + AOMrisefall * 2 + AOMcounterdelay + seq.CtrGateDur + counterpw + counterpw];
+0538     seq.ch(numel(seq.ch)).dx = [stepsize];
+0539     
+0540     <span class="comment">%%%%%%%% Global variables give me a headache part 2...~MChow</span>
+0541     gmSEQ.ch = seq.ch;    
+0542     
+0543     
+0544 <span class="comment">%%%%%%%%%%%%%%%%%%%%%%%Below is inconsistent with the rest of the program</span>
+0545 <a name="_sub9" href="#_subfunctions" class="code">function RabiDark</a>
+0546 <span class="keyword">global</span> gmSEQ gSG
+0547 gSG.bfixedPow=1;
+0548 gSG.bfixedFreq=1;
+0549 gSG.bMod=<span class="string">'IQ'</span>;
+0550 gSG.bModSrc=<span class="string">'External'</span>;
+0551 delay=1050;
+0552 <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+0553 gmSEQ.CHN(1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0554 gmSEQ.CHN(1).NRise=3;
+0555 gmSEQ.CHN(1).T=[gmSEQ.To+delay+gmSEQ.pi*2 gmSEQ.To+delay+gmSEQ.pi*2+gmSEQ.readout-(gmSEQ.CtrGateDur+1000)+1000 gmSEQ.To+delay+gmSEQ.pi*2+gmSEQ.readout-(gmSEQ.CtrGateDur+1000)+1000+gmSEQ.CtrGateDur+2000];
+0556 <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'SPCM'</span>)
+0557     gmSEQ.CHN(1).DT=[gmSEQ.CtrGateDur gmSEQ.CtrGateDur gmSEQ.CtrGateDur];
+0558 <span class="keyword">elseif</span> strcmp(gmSEQ.meas,<span class="string">'APD'</span>)
+0559     gmSEQ.CHN(1).DT=[1000 1000 1000];
+0560 <span class="keyword">end</span>
+0561 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'I'</span>);
+0562 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=2;
+0563 gmSEQ.CHN(numel(gmSEQ.CHN)).T=[delay delay+gmSEQ.pi+gmSEQ.m];
+0564 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.pi gmSEQ.pi];
+0565 
+0566 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'BNC645'</span>);
+0567 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+0568 gmSEQ.CHN(numel(gmSEQ.CHN)).T=[delay+gmSEQ.pi];
+0569 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.m];
+0570 
+0571 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0572 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=2;
+0573 gmSEQ.CHN(numel(gmSEQ.CHN)).T=[gmSEQ.CHN(1).T(1) gmSEQ.CHN(1).T(2)];
+0574 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.readout-(gmSEQ.CtrGateDur+1000) gmSEQ.CtrGateDur+1000];
+0575 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0576 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+0577 gmSEQ.CHN(numel(gmSEQ.CHN)).T=0;
+0578 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=1000;
+0579 <a href="#_sub16" class="code" title="subfunction ApplyDelays">ApplyDelays</a>();
+0580 
+0581 
+0582 <a name="_sub10" href="#_subfunctions" class="code">function CtrDur</a>
+0583 <span class="keyword">global</span> gmSEQ gSG
+0584 gSG.bfixedPow=1;
+0585 gSG.bfixedFreq=1;
+0586 gSG.bMod=<span class="string">'IQ'</span>;
+0587 gSG.bModSrc=<span class="string">'External'</span>;
+0588 
+0589 mwlength=1100+gmSEQ.pi;
+0590 
+0591 <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+0592 gmSEQ.CHN(1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0593 gmSEQ.CHN(1).NRise=2;
+0594 gmSEQ.CHN(1).T=[100 100+gmSEQ.readout+mwlength];
+0595 gmSEQ.CHN(1).DT=[gmSEQ.readout gmSEQ.readout];
+0596 
+0597 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0598 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=2;
+0599 gmSEQ.CHN(numel(gmSEQ.CHN)).T=[gmSEQ.CHN(1).T(1)-100 gmSEQ.CHN(1).T(2)-100];
+0600 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.m gmSEQ.m];
+0601 
+0602 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'I'</span>);
+0603 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+0604 gmSEQ.CHN(numel(gmSEQ.CHN)).T=[gmSEQ.CHN(1).T(2)-gmSEQ.pi-100];
+0605 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.pi];
+0606 
+0607 <a href="#_sub16" class="code" title="subfunction ApplyDelays">ApplyDelays</a>();
+0608 
+0609 
+0610 <a name="_sub11" href="#_subfunctions" class="code">function T1JC</a>
+0611 <span class="keyword">global</span> gmSEQ gSG
+0612 gSG.bfixedPow=1;
+0613 gSG.bfixedFreq=1;
+0614 gSG.bMod=<span class="string">'IQ'</span>;
+0615 gSG.bModSrc=<span class="string">'External'</span>;
+0616 
+0617 mwlength=gmSEQ.m +gmSEQ.pi;
+0618 
+0619 gmSEQ.CHN(1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0620 gmSEQ.CHN(1).NRise=3;
+0621 gmSEQ.CHN(1).T=[mwlength mwlength+gmSEQ.readout+mwlength mwlength+gmSEQ.readout+mwlength+gmSEQ.readout+200];
+0622 gmSEQ.CHN(1).DT=[gmSEQ.readout gmSEQ.readout gmSEQ.CtrGateDur+200];
+0623 
+0624 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0625 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=3;
+0626 gmSEQ.CHN(numel(gmSEQ.CHN)).T=gmSEQ.CHN(1).T;
+0627 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.CtrGateDur gmSEQ.CtrGateDur gmSEQ.CtrGateDur];
+0628 
+0629 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'I'</span>);
+0630 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+0631 gmSEQ.CHN(numel(gmSEQ.CHN)).T=[gmSEQ.CHN(1).T(2)-gmSEQ.pi-50];
+0632 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.pi];
+0633 
+0634 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0635 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+0636 gmSEQ.CHN(numel(gmSEQ.CHN)).T=[0];
+0637 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[10];
+0638 
+0639 <a href="#_sub16" class="code" title="subfunction ApplyDelays">ApplyDelays</a>();
+0640 
+0641 
+0642 <a name="_sub12" href="#_subfunctions" class="code">function CtrCal</a>
+0643 <span class="keyword">global</span> gmSEQ gSG
+0644 gSG.bfixedPow=1;
+0645 gSG.bfixedFreq=1;
+0646 gSG.bMod=<span class="string">'IQ'</span>;
+0647 gSG.bModSrc=<span class="string">'External'</span>;
+0648 
+0649 gmSEQ.CHN(1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0650 gmSEQ.CHN(1).NRise=2;
+0651 gmSEQ.CHN(1).T=[2000+gmSEQ.m 2000+gmSEQ.m+gmSEQ.readout+1000];
+0652 gmSEQ.CHN(1).DT=[12 12];
+0653 
+0654 gmSEQ.CHN(2).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0655 gmSEQ.CHN(2).NRise=2;
+0656 gmSEQ.CHN(2).T=[2000 2000+gmSEQ.readout+1000];
+0657 gmSEQ.CHN(2).DT=[gmSEQ.readout gmSEQ.readout];
+0658 
+0659 gmSEQ.CHN(3).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0660 gmSEQ.CHN(3).NRise=1;
+0661 gmSEQ.CHN(3).T=0;
+0662 gmSEQ.CHN(3).DT=12;
+0663 
+0664 gmSEQ.CHN(4).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'I'</span>);
+0665 gmSEQ.CHN(4).NRise=1;
+0666 gmSEQ.CHN(4).T=2000-50-gmSEQ.pi+500;
+0667 gmSEQ.CHN(4).DT=gmSEQ.pi;
+0668 <a href="#_sub17" class="code" title="subfunction ApplyNoDelays">ApplyNoDelays</a>;
+0669 
+0670 <span class="comment">% function Ramsey</span>
+0671 <span class="comment">% global gmSEQ gSG</span>
+0672 <span class="comment">% gSG.bfixedPow=1;</span>
+0673 <span class="comment">% gSG.bfixedFreq=1;</span>
+0674 <span class="comment">% gSG.bMod='IQ';</span>
+0675 <span class="comment">% gSG.bModSrc='External';</span>
+0676 
+0677 <span class="comment">%%%%% Fixed sequence length no ctr2%%%%%%</span>
+0678 <span class="comment">% gmSEQ.CHN(1).PBN=PBDictionary('ctr0');</span>
+0679 <span class="comment">% gmSEQ.CHN(1).NRise=1;</span>
+0680 <span class="comment">% gmSEQ.CHN(1).T=gmSEQ.readout+gmSEQ.To+1100+gmSEQ.pi;</span>
+0681 <span class="comment">% gmSEQ.CHN(1).DT=gmSEQ.CtrGateDur;</span>
+0682 <span class="comment">% gmSEQ.CHN(2).PBN=PBDictionary('ctr1');</span>
+0683 <span class="comment">% gmSEQ.CHN(2).NRise=1;</span>
+0684 <span class="comment">% gmSEQ.CHN(2).T=gmSEQ.readout+gmSEQ.To+1100+gmSEQ.pi+gmSEQ.readout-gmSEQ.CtrGateDur;</span>
+0685 <span class="comment">% gmSEQ.CHN(2).DT=gmSEQ.CtrGateDur;</span>
+0686 <span class="comment">% gmSEQ.CHN(3).PBN=PBDictionary('I');</span>
+0687 <span class="comment">% gmSEQ.CHN(3).NRise=2;</span>
+0688 <span class="comment">% gmSEQ.CHN(3).T=[gmSEQ.readout+1050 gmSEQ.readout+1050+(gmSEQ.pi)/2+gmSEQ.m];</span>
+0689 <span class="comment">% gmSEQ.CHN(3).DT=[(gmSEQ.pi)/2 (gmSEQ.pi)/2];</span>
+0690 <span class="comment">% gmSEQ.CHN(4).PBN=PBDictionary('AOM');</span>
+0691 <span class="comment">% gmSEQ.CHN(4).NRise=2;</span>
+0692 <span class="comment">% gmSEQ.CHN(4).T=[0 gmSEQ.readout+gmSEQ.To+1100+gmSEQ.pi];</span>
+0693 <span class="comment">% gmSEQ.CHN(4).DT=[gmSEQ.readout gmSEQ.readout];</span>
+0694 <span class="comment">% ApplyDelays();</span>
+0695 
+0696 <span class="comment">% %%%% Variable sequence length ctr 2%%%%%%</span>
+0697 <span class="comment">% gmSEQ.CHN(1).PBN=PBDictionary('ctr0');</span>
+0698 <span class="comment">% gmSEQ.CHN(1).NRise=1;</span>
+0699 <span class="comment">% gmSEQ.CHN(1).T=gmSEQ.readout+gmSEQ.m+1100+gmSEQ.pi;</span>
+0700 <span class="comment">% gmSEQ.CHN(1).DT=gmSEQ.CtrGateDur;</span>
+0701 <span class="comment">% gmSEQ.CHN(2).PBN=PBDictionary('ctr1');</span>
+0702 <span class="comment">% gmSEQ.CHN(2).NRise=1;</span>
+0703 <span class="comment">% gmSEQ.CHN(2).T=gmSEQ.readout+gmSEQ.m+1100+gmSEQ.pi+gmSEQ.readout+1000;</span>
+0704 <span class="comment">% gmSEQ.CHN(2).DT=gmSEQ.CtrGateDur;</span>
+0705 <span class="comment">% gmSEQ.CHN(3).PBN=PBDictionary('I');</span>
+0706 <span class="comment">% gmSEQ.CHN(3).NRise=3;</span>
+0707 <span class="comment">% gmSEQ.CHN(3).T=[gmSEQ.readout+1050 gmSEQ.readout+1050+(gmSEQ.pi)/2+gmSEQ.m gmSEQ.readout+gmSEQ.m+1100+gmSEQ.pi+gmSEQ.readout+1000+1000+1000-50-gmSEQ.pi];</span>
+0708 <span class="comment">% gmSEQ.CHN(3).DT=[(gmSEQ.pi)/2 (gmSEQ.pi)/2 gmSEQ.pi];</span>
+0709 <span class="comment">% gmSEQ.CHN(4).PBN=PBDictionary('AOM');</span>
+0710 <span class="comment">% gmSEQ.CHN(4).NRise=4;</span>
+0711 <span class="comment">% gmSEQ.CHN(4).T=[0 gmSEQ.readout+gmSEQ.m+1100+gmSEQ.pi gmSEQ.readout+gmSEQ.m+1100+gmSEQ.pi+gmSEQ.readout+1000 gmSEQ.readout+gmSEQ.m+1100+gmSEQ.pi+gmSEQ.readout+1000+1000+1000];</span>
+0712 <span class="comment">% gmSEQ.CHN(4).DT=[gmSEQ.readout gmSEQ.readout 1000 1000];</span>
+0713 <span class="comment">% gmSEQ.CHN(5).PBN=PBDictionary('ctr2');</span>
+0714 <span class="comment">% gmSEQ.CHN(5).NRise=1;</span>
+0715 <span class="comment">% gmSEQ.CHN(5).T=gmSEQ.readout+gmSEQ.m+1100+gmSEQ.pi+gmSEQ.readout+1000+1000+gmSEQ.pi+1000;</span>
+0716 <span class="comment">% gmSEQ.CHN(5).DT=gmSEQ.CtrGateDur;</span>
+0717 <span class="comment">% ApplyDelays();</span>
+0718 
+0719 
+0720 <span class="comment">%%%% Fixed sequence length ctr 2%%%%%%</span>
+0721 <span class="comment">% gmSEQ.CHN(1).PBN=PBDictionary('ctr0');</span>
+0722 <span class="comment">% gmSEQ.CHN(1).NRise=1;</span>
+0723 <span class="comment">% gmSEQ.CHN(1).T=gmSEQ.readout+gmSEQ.To+1100+gmSEQ.pi;</span>
+0724 <span class="comment">% gmSEQ.CHN(1).DT=gmSEQ.CtrGateDur;</span>
+0725 <span class="comment">% gmSEQ.CHN(2).PBN=PBDictionary('ctr1');</span>
+0726 <span class="comment">% gmSEQ.CHN(2).NRise=1;</span>
+0727 <span class="comment">% gmSEQ.CHN(2).T=gmSEQ.readout+gmSEQ.To+1100+gmSEQ.pi+gmSEQ.readout+1000;</span>
+0728 <span class="comment">% gmSEQ.CHN(2).DT=gmSEQ.CtrGateDur;</span>
+0729 <span class="comment">% gmSEQ.CHN(3).PBN=PBDictionary('I');</span>
+0730 <span class="comment">% gmSEQ.CHN(3).NRise=3;</span>
+0731 <span class="comment">% gmSEQ.CHN(3).T=[gmSEQ.readout+1050 gmSEQ.readout+1050+(gmSEQ.pi)/2+gmSEQ.m gmSEQ.readout+gmSEQ.To+1100+gmSEQ.pi+gmSEQ.readout+1000+1000+1000-50-gmSEQ.pi];</span>
+0732 <span class="comment">% gmSEQ.CHN(3).DT=[(gmSEQ.pi)/2 (gmSEQ.pi)/2 gmSEQ.pi];</span>
+0733 <span class="comment">% gmSEQ.CHN(4).PBN=PBDictionary('AOM');</span>
+0734 <span class="comment">% gmSEQ.CHN(4).NRise=4;</span>
+0735 <span class="comment">% gmSEQ.CHN(4).T=[0 gmSEQ.readout+gmSEQ.To+1100+gmSEQ.pi gmSEQ.readout+gmSEQ.To+1100+gmSEQ.pi+gmSEQ.readout+1000 gmSEQ.readout+gmSEQ.To+1100+gmSEQ.pi+gmSEQ.readout+1000+1000+1000];</span>
+0736 <span class="comment">% gmSEQ.CHN(4).DT=[gmSEQ.readout gmSEQ.readout 1000 1000];</span>
+0737 <span class="comment">% gmSEQ.CHN(5).PBN=PBDictionary('ctr2');</span>
+0738 <span class="comment">% gmSEQ.CHN(5).NRise=1;</span>
+0739 <span class="comment">% gmSEQ.CHN(5).T=gmSEQ.readout+gmSEQ.To+1100+gmSEQ.pi+gmSEQ.readout+1000+1000+1000;</span>
+0740 <span class="comment">% gmSEQ.CHN(5).DT=gmSEQ.CtrGateDur;</span>
+0741 <span class="comment">% ApplyDelays();</span>
+0742 
+0743 <span class="comment">% %%%% Fixed sequence length, IDENTICAL DUTY CYCLE %%%%%%</span>
+0744 <span class="comment">% gmSEQ.CHN(1).PBN=PBDictionary('ctr0');</span>
+0745 <span class="comment">% gmSEQ.CHN(1).NRise=3;</span>
+0746 <span class="comment">% gmSEQ.CHN(1).T=[gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+gmSEQ.pi+1100 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100];</span>
+0747 <span class="comment">% gmSEQ.CHN(1).DT=[gmSEQ.CtrGateDur gmSEQ.CtrGateDur gmSEQ.CtrGateDur];</span>
+0748 <span class="comment">% gmSEQ.CHN(2).PBN=PBDictionary('AOM');</span>
+0749 <span class="comment">% gmSEQ.CHN(2).NRise=6;</span>
+0750 <span class="comment">% gmSEQ.CHN(2).T=[0 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100];</span>
+0751 <span class="comment">% gmSEQ.CHN(2).DT=[gmSEQ.readout 1000 gmSEQ.readout 1000 gmSEQ.readout 1000];</span>
+0752 <span class="comment">% gmSEQ.CHN(3).PBN=PBDictionary('I');</span>
+0753 <span class="comment">% gmSEQ.CHN(3).NRise=3;</span>
+0754 <span class="comment">% gmSEQ.CHN(3).T=[gmSEQ.readout+1050 gmSEQ.readout+1050+(gmSEQ.pi)/2+gmSEQ.m gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100-gmSEQ.pi-50];</span>
+0755 <span class="comment">% gmSEQ.CHN(3).DT=[(gmSEQ.pi)/2 (gmSEQ.pi)/2 gmSEQ.pi];</span>
+0756 <span class="comment">% ApplyDelays();</span>
+0757 
+0758 <span class="comment">% %%%% Variable sequence length, IDENTICAL DUTY CYCLE %%%%%%</span>
+0759 <span class="comment">% gmSEQ.CHN(1).PBN=PBDictionary('ctr0');</span>
+0760 <span class="comment">% gmSEQ.CHN(1).NRise=3;</span>
+0761 <span class="comment">% gmSEQ.CHN(1).T=[gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100 gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.m+gmSEQ.pi+1100 gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100];</span>
+0762 <span class="comment">% gmSEQ.CHN(1).DT=[gmSEQ.CtrGateDur gmSEQ.CtrGateDur gmSEQ.CtrGateDur];</span>
+0763 <span class="comment">% gmSEQ.CHN(2).PBN=PBDictionary('AOM');</span>
+0764 <span class="comment">% gmSEQ.CHN(2).NRise=6;</span>
+0765 <span class="comment">% gmSEQ.CHN(2).T=[0 gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100 gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100+1000+1000 gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100 gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100+1000+1000 gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100];</span>
+0766 <span class="comment">% gmSEQ.CHN(2).DT=[gmSEQ.readout 1000 gmSEQ.readout 1000 gmSEQ.readout 1000];</span>
+0767 <span class="comment">% gmSEQ.CHN(3).PBN=PBDictionary('I');</span>
+0768 <span class="comment">% gmSEQ.CHN(3).NRise=3;</span>
+0769 <span class="comment">% gmSEQ.CHN(3).T=[gmSEQ.readout+1050 gmSEQ.readout+1050+(gmSEQ.pi)/2+gmSEQ.m gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.m+(gmSEQ.pi)+1100-gmSEQ.pi-50];</span>
+0770 <span class="comment">% gmSEQ.CHN(3).DT=[(gmSEQ.pi)/2 (gmSEQ.pi)/2 gmSEQ.pi];</span>
+0771 <span class="comment">% ApplyDelays();</span>
+0772 
+0773 
+0774 <span class="comment">% %%%% Fixed sequence length, IDENTICAL DUTY CYCLE WITH EXTRA PI %%%%%%</span>
+0775 <span class="comment">% gmSEQ.CHN(1).PBN=PBDictionary('ctr0');</span>
+0776 <span class="comment">% gmSEQ.CHN(1).NRise=3;</span>
+0777 <span class="comment">% gmSEQ.CHN(1).T=[gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+1100];</span>
+0778 <span class="comment">% gmSEQ.CHN(1).DT=[gmSEQ.CtrGateDur gmSEQ.CtrGateDur gmSEQ.CtrGateDur];</span>
+0779 <span class="comment">% gmSEQ.CHN(2).PBN=PBDictionary('I');</span>
+0780 <span class="comment">% gmSEQ.CHN(2).NRise=4;</span>
+0781 <span class="comment">% gmSEQ.CHN(2).T=[gmSEQ.readout+1050 gmSEQ.readout+1050+(gmSEQ.pi)/2+gmSEQ.m gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+1050 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+1050];</span>
+0782 <span class="comment">% gmSEQ.CHN(2).DT=[(gmSEQ.pi)/2 (gmSEQ.pi)/2 gmSEQ.pi gmSEQ.pi];</span>
+0783 <span class="comment">% gmSEQ.CHN(3).PBN=PBDictionary('AOM');</span>
+0784 <span class="comment">% gmSEQ.CHN(3).NRise=8;</span>
+0785 <span class="comment">% gmSEQ.CHN(3).T=[0 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000 gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+(gmSEQ.pi)+1100+1000+1000+gmSEQ.readout+gmSEQ.To+1100];</span>
+0786 <span class="comment">% gmSEQ.CHN(3).DT=[gmSEQ.readout 1000 gmSEQ.readout 1000 gmSEQ.readout 1000 gmSEQ.readout 1000];</span>
+0787 <span class="comment">% ApplyDelays();</span>
+0788 
+0789 <a name="_sub13" href="#_subfunctions" class="code">function Echo4</a>
+0790 <span class="keyword">global</span> gmSEQ gSG
+0791 gSG.bfixedPow=1;
+0792 gSG.bfixedFreq=1;
+0793 gSG.bMod=<span class="string">'IQ'</span>;
+0794 gSG.bModSrc=<span class="string">'External'</span>;
+0795 
+0796 precess=gmSEQ.m+1100+2*(gmSEQ.pi);
+0797 precessTo=gmSEQ.To+1100+2*(gmSEQ.pi);
+0798 readout1=gmSEQ.readout-(gmSEQ.CtrGateDur+500);
+0799 readout2=gmSEQ.CtrGateDur+500;
+0800 readoutTot=readout1+readout2+200;
+0801 <span class="comment">%</span>
+0802 <span class="comment">% gmSEQ.CHN(1).PBN=PBDictionary('AOM');</span>
+0803 <span class="comment">% gmSEQ.CHN(1).NRise=3;</span>
+0804 <span class="comment">% gmSEQ.CHN(1).T=[precess+300 precess+readout1+200+300 precess+readoutTot+1100+gmSEQ.pi+300];</span>
+0805 <span class="comment">% gmSEQ.CHN(1).DT=[readout1 readout2 gmSEQ.readout];</span>
+0806 
+0807 gmSEQ.CHN(1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0808 gmSEQ.CHN(1).NRise=5;
+0809 gmSEQ.CHN(1).T(1)=0;
+0810 gmSEQ.CHN(1).T(2)=readout1+200;
+0811 gmSEQ.CHN(1).T(3)=readoutTot+precess;
+0812 gmSEQ.CHN(1).T(4)=gmSEQ.CHN(1).T(3)+gmSEQ.readout+precess+gmSEQ.pi;
+0813 gmSEQ.CHN(1).T(5)=gmSEQ.CHN(1).T(4)+gmSEQ.readout+1100+gmSEQ.pi;
+0814 gmSEQ.CHN(1).DT=[readout1 readout2 gmSEQ.readout gmSEQ.readout readout2];
+0815 
+0816 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0817 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=4;
+0818 gmSEQ.CHN(numel(gmSEQ.CHN)).T=gmSEQ.CHN(1).T(2:end);
+0819 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.CtrGateDur gmSEQ.CtrGateDur gmSEQ.CtrGateDur gmSEQ.CtrGateDur];
+0820 
+0821 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'I'</span>);
+0822 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=5;
+0823 gmSEQ.CHN(numel(gmSEQ.CHN)).T(1)=gmSEQ.CHN(1).T(2)+readout2+1050;
+0824 gmSEQ.CHN(numel(gmSEQ.CHN)).T(2)=gmSEQ.CHN(numel(gmSEQ.CHN)).T(1)+gmSEQ.pi*3/2+gmSEQ.m;
+0825 gmSEQ.CHN(numel(gmSEQ.CHN)).T(3)=gmSEQ.CHN(1).T(3)+gmSEQ.readout+1050;
+0826 gmSEQ.CHN(numel(gmSEQ.CHN)).T(4)=gmSEQ.CHN(numel(gmSEQ.CHN)).T(3)+gmSEQ.pi*3/2+gmSEQ.m;
+0827 gmSEQ.CHN(numel(gmSEQ.CHN)).T(5)=gmSEQ.CHN(1).T(5)-50-gmSEQ.pi;
+0828 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[(gmSEQ.pi)/2 (gmSEQ.pi)/2 (gmSEQ.pi)/2 3/2*(gmSEQ.pi) gmSEQ.pi];
+0829 
+0830 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'Q'</span>);
+0831 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=2;
+0832 gmSEQ.CHN(numel(gmSEQ.CHN)).T(1)=gmSEQ.CHN(numel(gmSEQ.CHN)-1).T(1)+gmSEQ.pi/2+gmSEQ.m/2;
+0833 gmSEQ.CHN(numel(gmSEQ.CHN)).T(2)=gmSEQ.CHN(numel(gmSEQ.CHN)-1).T(3)+gmSEQ.pi/2+gmSEQ.m/2;
+0834 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.pi gmSEQ.pi];
+0835 <span class="keyword">if</span> gmSEQ.bFixDuty
+0836     gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0837     gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+0838     gmSEQ.CHN(numel(gmSEQ.CHN)).T=0;
+0839     gmSEQ.CHN(numel(gmSEQ.CHN)).DT=readoutTot+precessTo+gmSEQ.readout+precessTo+gmSEQ.pi+gmSEQ.readout+1100+gmSEQ.pi+readout2;
+0840 <span class="keyword">end</span>
+0841 
+0842 <a href="#_sub16" class="code" title="subfunction ApplyDelays">ApplyDelays</a>();
+0843 
+0844 <a name="_sub14" href="#_subfunctions" class="code">function ESR</a>
+0845 <span class="keyword">global</span> gSG gmSEQ
+0846 gSG.bfixedPow=1;
+0847 gSG.bfixedFreq=0;
+0848 gSG.bMod=<span class="string">'Sweep'</span>;
+0849 gSG.bModSrc=<span class="string">'External'</span>;
+0850 gSG.sweepRate=10;
+0851 gmSEQ.bLiO=1;
+0852 gmSEQ.ctrN=1;
+0853 <span class="comment">% dummy sequence for DrawSequence</span>
+0854 gmSEQ.CHN(1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0855 gmSEQ.CHN(1).NRise=1;
+0856 gmSEQ.CHN(1).T=0;
+0857 gmSEQ.CHN(1).DT=1;
+0858 
+0859 <a name="_sub15" href="#_subfunctions" class="code">function pbn = PBDictionary(type)</a>
+0860 <span class="keyword">switch</span> type
+0861     <span class="keyword">case</span> <span class="string">'AOM'</span>
+0862         pbn=0;
+0863     <span class="keyword">case</span> <span class="string">'MWswitch'</span>
+0864         pbn=1;
+0865     <span class="keyword">case</span> <span class="string">'ctr0'</span>
+0866         pbn=2;
+0867     <span class="keyword">case</span> <span class="string">'dummy'</span> <span class="comment">%this is used to maintain a given duty cycle</span>
+0868         pbn=3;
+0869     <span class="keyword">case</span> <span class="string">'APDGate'</span>
+0870         pbn=4;
+0871     <span class="keyword">case</span> <span class="string">'I'</span>
+0872         pbn=5;
+0873     <span class="keyword">case</span> <span class="string">'Q'</span>
+0874         pbn=6;
+0875     <span class="keyword">case</span> <span class="string">'ctr1'</span>
+0876         pbn=7;
+0877 <span class="keyword">end</span>
+0878 
+0879 
+0880 <a name="_sub16" href="#_subfunctions" class="code">function ApplyDelays</a>
+0881 <span class="keyword">global</span> gmSEQ;
+0882 
+0883     aom_delay=800; <span class="comment">%%Rise time is approx 400 ns, start of rise at ~ -100ns 6/6/19 MChow. See AOM data</span>
+0884     
+0885     <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'APD'</span>)
+0886         detector_delay=-880;
+0887     <span class="keyword">else</span>
+0888         detector_delay=0;
+0889     <span class="keyword">end</span>
+0890     
+0891 <span class="keyword">for</span> i=1:numel(gmSEQ.CHN)
+0892     <span class="keyword">if</span> gmSEQ.CHN(i).PBN==<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>)
+0893         gmSEQ.CHN(i).Delays=ones(1,2)*aom_delay;
+0894     <span class="keyword">elseif</span> gmSEQ.CHN(i).PBN==<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>)
+0895         gmSEQ.CHN(i).Delays=ones(1,2)*detector_delay;
+0896     <span class="keyword">else</span>
+0897         gmSEQ.CHN(i).Delays=zeros(1,2);
+0898     <span class="keyword">end</span>
+0899 <span class="keyword">end</span>
+0900 
+0901 <a name="_sub17" href="#_subfunctions" class="code">function ApplyNoDelays</a>
+0902 <span class="keyword">global</span> gmSEQ
+0903 <span class="keyword">for</span> i=1:numel(gmSEQ.CHN)
+0904     gmSEQ.CHN(i).Delays=zeros(1,max(2,gmSEQ.CHN(i).NRise));
+0905 <span class="keyword">end</span>
+0906 
+0907 <a name="_sub18" href="#_subfunctions" class="code">function T1</a>
+0908 <span class="keyword">global</span> gmSEQ gSG
+0909 gSG.bfixedPow=1;
+0910 gSG.bfixedFreq=1;
+0911 gSG.bMod=<span class="string">'IQ'</span>;
+0912 gSG.bModSrc=<span class="string">'External'</span>;
+0913 
+0914 <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+0915 <span class="comment">% gmSEQ.CHN(1).PBN=PBDictionary('ctr0');</span>
+0916 <span class="comment">% gmSEQ.CHN(1).NRise=1;</span>
+0917 <span class="comment">% gmSEQ.CHN(1).T=gmSEQ.readout+gmSEQ.m;</span>
+0918 <span class="comment">% gmSEQ.CHN(1).DT=gmSEQ.CtrGateDur;</span>
+0919 <span class="comment">% gmSEQ.CHN(2).PBN=PBDictionary('ctr1');</span>
+0920 <span class="comment">% gmSEQ.CHN(2).NRise=1;</span>
+0921 <span class="comment">% gmSEQ.CHN(2).T=gmSEQ.readout+gmSEQ.m+gmSEQ.readout-gmSEQ.CtrGateDur;</span>
+0922 <span class="comment">% gmSEQ.CHN(2).DT=gmSEQ.CtrGateDur;</span>
+0923 <span class="comment">% gmSEQ.CHN(3).PBN=PBDictionary('AOM');</span>
+0924 <span class="comment">% gmSEQ.CHN(3).NRise=2;</span>
+0925 <span class="comment">% gmSEQ.CHN(3).T=[0 gmSEQ.readout+gmSEQ.m];</span>
+0926 <span class="comment">% gmSEQ.CHN(3).DT=[gmSEQ.readout gmSEQ.readout];</span>
+0927 <span class="comment">% gmSEQ.CHN(4).PBN=PBDictionary('dummy');</span>
+0928 <span class="comment">% gmSEQ.CHN(4).NRise=1;</span>
+0929 <span class="comment">% gmSEQ.CHN(4).T=(gmSEQ.readout)*2+gmSEQ.To-20;</span>
+0930 <span class="comment">% gmSEQ.CHN(4).DT=20;</span>
+0931 <span class="comment">% ApplyDelays();</span>
+0932 
+0933 <span class="comment">%%%%% Variable sequence length%%%%%%</span>
+0934 gmSEQ.CHN(1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0935 gmSEQ.CHN(1).NRise=3;
+0936 gmSEQ.CHN(1).T=[gmSEQ.readout+gmSEQ.m gmSEQ.readout+gmSEQ.m+1000+1000+gmSEQ.readout+1000+gmSEQ.pi gmSEQ.readout+gmSEQ.m+1000+1000+gmSEQ.readout+1000+gmSEQ.pi+1000+1000+gmSEQ.readout+1000+gmSEQ.pi];
+0937 gmSEQ.CHN(1).DT=[gmSEQ.CtrGateDur gmSEQ.CtrGateDur gmSEQ.CtrGateDur];
+0938 gmSEQ.CHN(2).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0939 <span class="comment">% gmSEQ.CHN(2).NRise=6;</span>
+0940 <span class="comment">% gmSEQ.CHN(2).T=[0 gmSEQ.readout+gmSEQ.m gmSEQ.readout+gmSEQ.m+1000+1000 gmSEQ.readout+gmSEQ.m+1000+1000+gmSEQ.readout+gmSEQ.m gmSEQ.readout+gmSEQ.m+1000+1000+gmSEQ.readout+gmSEQ.m+1000+1000 gmSEQ.readout+gmSEQ.m+1000+1000+gmSEQ.readout+gmSEQ.m+1000+1000+gmSEQ.readout+gmSEQ.m];</span>
+0941 <span class="comment">% gmSEQ.CHN(2).DT=[gmSEQ.readout 1000 gmSEQ.readout 1000 gmSEQ.readout 1000];</span>
+0942 gmSEQ.CHN(2).NRise=6;
+0943 gmSEQ.CHN(2).T=[0 gmSEQ.readout+gmSEQ.m gmSEQ.readout+gmSEQ.m+1000+1000 gmSEQ.readout+gmSEQ.m+1000+1000+gmSEQ.readout+1000+gmSEQ.pi gmSEQ.readout+gmSEQ.m+1000+1000+gmSEQ.readout+1000+gmSEQ.pi+1000+1000 gmSEQ.readout+gmSEQ.m+1000+1000+gmSEQ.readout+1000+gmSEQ.pi+1000+1000+gmSEQ.readout+1000+gmSEQ.pi];
+0944 gmSEQ.CHN(2).DT=[gmSEQ.readout 1000 gmSEQ.readout 1000 gmSEQ.readout 1000];
+0945 gmSEQ.CHN(3).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'I'</span>);
+0946 gmSEQ.CHN(3).NRise=1;
+0947 gmSEQ.CHN(3).T=gmSEQ.readout+gmSEQ.m+1000+1000+gmSEQ.readout+1000+gmSEQ.pi+1000+1000+gmSEQ.readout+1000-50;
+0948 gmSEQ.CHN(3).DT=gmSEQ.pi;
+0949 <a href="#_sub16" class="code" title="subfunction ApplyDelays">ApplyDelays</a>();
+0950 
+0951 <a name="_sub19" href="#_subfunctions" class="code">function ODMR</a>
+0952 <span class="keyword">global</span> gmSEQ gSG
+0953 gSG.bfixedPow=1;
+0954 gSG.bfixedFreq=0;
+0955 gSG.bMod=<span class="string">'IQ'</span>;
+0956 gSG.bModSrc=<span class="string">'External'</span>;
+0957 
+0958 delay=1050;<span class="comment">%1050 or 100000</span>
+0959 
+0960 <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+0961 
+0962 gmSEQ.CHN(1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+0963 gmSEQ.CHN(1).NRise=2;
+0964 gmSEQ.CHN(1).T(1)=gmSEQ.pi+delay+50;
+0965 gmSEQ.CHN(1).T(2)=gmSEQ.pi+delay+50+gmSEQ.readout-(gmSEQ.CtrGateDur+1000)+gmSEQ.CtrGateDur+1000;
+0966 gmSEQ.CHN(1).DT=[gmSEQ.readout-(gmSEQ.CtrGateDur+1000) gmSEQ.CtrGateDur+1000];
+0967 
+0968 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+0969 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=3;
+0970 gmSEQ.CHN(numel(gmSEQ.CHN)).T(1)=gmSEQ.pi+delay+50;
+0971 gmSEQ.CHN(numel(gmSEQ.CHN)).T(2)=gmSEQ.pi+delay+50+gmSEQ.readout-(gmSEQ.CtrGateDur+1000);
+0972 gmSEQ.CHN(numel(gmSEQ.CHN)).T(3)=gmSEQ.CHN(1).T(2);
+0973 <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'SPCM'</span>)
+0974     gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.CtrGateDur gmSEQ.CtrGateDur gmSEQ.CtrGateDur];
+0975 <span class="keyword">elseif</span> strcmp(gmSEQ.meas,<span class="string">'APD'</span>)
+0976     gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[1000 1000 1000];
+0977 <span class="keyword">end</span>
+0978 
+0979 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'I'</span>);
+0980 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+0981 gmSEQ.CHN(numel(gmSEQ.CHN)).T=delay;
+0982 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=gmSEQ.pi;
+0983 
+0984 
+0985 
+0986 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+0987 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+0988 gmSEQ.CHN(numel(gmSEQ.CHN)).T=0;
+0989 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=100;
+0990 <a href="#_sub16" class="code" title="subfunction ApplyDelays">ApplyDelays</a>();
+0991 
+0992 <a name="_sub20" href="#_subfunctions" class="code">function ODMRDark</a>
+0993 <span class="keyword">global</span> gmSEQ gSG
+0994 gSG.bfixedPow=1;
+0995 gSG.bfixedFreq=0;
+0996 gSG.bMod=<span class="string">'IQ'</span>;
+0997 gSG.bModSrc=<span class="string">'External'</span>;
+0998 
+0999 delay=1050;
+1000 delay2=200;
+1001 <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+1002 
+1003 gmSEQ.CHN(1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+1004 gmSEQ.CHN(1).NRise=2;
+1005 gmSEQ.CHN(1).T(1)=gmSEQ.pi+gmSEQ.pidark+gmSEQ.pi+delay+50+delay2+delay2;
+1006 gmSEQ.CHN(1).T(2)=gmSEQ.CHN(1).T(1)+gmSEQ.readout-(gmSEQ.CtrGateDur+1000)+gmSEQ.CtrGateDur+1000;
+1007 gmSEQ.CHN(1).DT=[gmSEQ.readout-(gmSEQ.CtrGateDur+1000) gmSEQ.CtrGateDur+1000];
+1008 
+1009 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+1010 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=3;
+1011 gmSEQ.CHN(numel(gmSEQ.CHN)).T(1)=gmSEQ.CHN(1).T(1);
+1012 gmSEQ.CHN(numel(gmSEQ.CHN)).T(2)=gmSEQ.CHN(numel(gmSEQ.CHN)).T(1)+gmSEQ.readout-(gmSEQ.CtrGateDur+500);
+1013 gmSEQ.CHN(numel(gmSEQ.CHN)).T(3)=gmSEQ.CHN(1).T(2);
+1014 <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'SPCM'</span>)
+1015     gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.CtrGateDur gmSEQ.CtrGateDur gmSEQ.CtrGateDur];
+1016 <span class="keyword">elseif</span> strcmp(gmSEQ.meas,<span class="string">'APD'</span>)
+1017     gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[1000 1000 1000];
+1018 <span class="keyword">end</span>
+1019 
+1020 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'I'</span>);
+1021 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=2;
+1022 gmSEQ.CHN(numel(gmSEQ.CHN)).T(1)=delay;
+1023 gmSEQ.CHN(numel(gmSEQ.CHN)).T(2)=gmSEQ.CHN(numel(gmSEQ.CHN)).T(1)+gmSEQ.pi+gmSEQ.pidark+delay2+delay2;
+1024 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=[gmSEQ.pi gmSEQ.pi];
+1025 
+1026 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'BNC645'</span>);
+1027 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+1028 gmSEQ.CHN(numel(gmSEQ.CHN)).T=delay+gmSEQ.pi+delay2;
+1029 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=gmSEQ.pidark;
+1030 
+1031 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+1032 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+1033 gmSEQ.CHN(numel(gmSEQ.CHN)).T=0;
+1034 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=10000;
+1035 <a href="#_sub16" class="code" title="subfunction ApplyDelays">ApplyDelays</a>();
+1036 <a name="_sub21" href="#_subfunctions" class="code">function PESR</a>
+1037 <span class="keyword">global</span> gmSEQ gSG
+1038 gSG.bfixedPow=1;
+1039 gSG.bfixedFreq=0;
+1040 gSG.bMod=<span class="string">'IQ'</span>;
+1041 gSG.bModSrc=<span class="string">'External'</span>;
+1042 
+1043 <span class="comment">%%%%% Fixed sequence length %%%%%%</span>
+1044 gmSEQ.CHN(1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+1045 gmSEQ.CHN(1).NRise=1;
+1046 gmSEQ.CHN(1).T=[0];
+1047 <span class="keyword">if</span> strcmp(gmSEQ.meas,<span class="string">'SPCM'</span>)
+1048     gmSEQ.CHN(1).DT=[gmSEQ.CtrGateDur];
+1049 <span class="keyword">elseif</span> strcmp(gmSEQ.meas,<span class="string">'APD'</span>)
+1050     gmSEQ.CHN(1).DT=[1000 1000];
+1051 <span class="keyword">end</span>
+1052 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'I'</span>);
+1053 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+1054 gmSEQ.CHN(numel(gmSEQ.CHN)).T=0;
+1055 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=gmSEQ.CtrGateDur;
+1056 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+1057 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+1058 gmSEQ.CHN(numel(gmSEQ.CHN)).T=[0];
+1059 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=gmSEQ.CtrGateDur;
+1060 gmSEQ.CHN(numel(gmSEQ.CHN)+1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'dummy'</span>);
+1061 gmSEQ.CHN(numel(gmSEQ.CHN)).NRise=1;
+1062 gmSEQ.CHN(numel(gmSEQ.CHN)).T=0;
+1063 gmSEQ.CHN(numel(gmSEQ.CHN)).DT=100000;
+1064 <a href="#_sub16" class="code" title="subfunction ApplyDelays">ApplyDelays</a>();
+1065 
+1066 <a name="_sub22" href="#_subfunctions" class="code">function CPMGN </a><span class="comment">%not really CPMGN, just testing</span>
+1067 <span class="keyword">global</span> gmSEQ gSG
+1068 gSG.bfixedPow=1;
+1069 gSG.bfixedFreq=1;
+1070 gSG.bMod=<span class="string">'IQ'</span>;
+1071 gSG.bModSrc=<span class="string">'External'</span>;
+1072 <span class="comment">% gmSEQ.CHN(1).PBN=PBDictionary('ctr0');</span>
+1073 <span class="comment">% gmSEQ.CHN(1).NRise=1;</span>
+1074 <span class="comment">% gmSEQ.CHN(1).T=10000;</span>
+1075 <span class="comment">% gmSEQ.CHN(1).DT=gmSEQ.CtrGateDur;</span>
+1076 <span class="comment">% gmSEQ.CHN(2).PBN=PBDictionary('ctr1');</span>
+1077 <span class="comment">% gmSEQ.CHN(2).NRise=1;</span>
+1078 <span class="comment">% gmSEQ.CHN(2).T=10000;</span>
+1079 <span class="comment">% gmSEQ.CHN(2).DT=gmSEQ.CtrGateDur;</span>
+1080 <span class="comment">% gmSEQ.CHN(3).PBN=PBDictionary('AOM');</span>
+1081 <span class="comment">% gmSEQ.CHN(3).NRise=1;</span>
+1082 <span class="comment">% gmSEQ.CHN(3).T=[0];</span>
+1083 <span class="comment">% gmSEQ.CHN(3).DT=[(gmSEQ.readout)*2];</span>
+1084 <span class="comment">% gmSEQ.CHN(4).PBN=PBDictionary('ctr2');</span>
+1085 <span class="comment">% gmSEQ.CHN(4).NRise=1;</span>
+1086 <span class="comment">% gmSEQ.CHN(4).T=10000;</span>
+1087 <span class="comment">% gmSEQ.CHN(4).DT=gmSEQ.CtrGateDur;</span>
+1088 <span class="comment">% ApplyDelays();</span>
+1089 gmSEQ.CHN(1).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>);
+1090 gmSEQ.CHN(1).NRise=3;
+1091 gmSEQ.CHN(1).T=[10000 13000 16000];
+1092 gmSEQ.CHN(1).DT=[gmSEQ.CtrGateDur gmSEQ.CtrGateDur gmSEQ.CtrGateDur];
+1093 gmSEQ.CHN(2).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'AOM'</span>);
+1094 gmSEQ.CHN(2).NRise=1;
+1095 gmSEQ.CHN(2).T=[0];
+1096 gmSEQ.CHN(2).DT=[(gmSEQ.readout)*2];
+1097 <a href="#_sub16" class="code" title="subfunction ApplyDelays">ApplyDelays</a>();
+1098 
+1099 <a name="_sub23" href="#_subfunctions" class="code">function ApplyAPDGate()</a>
+1100 <span class="keyword">global</span> gmSEQ
+1101 <span class="keyword">if</span> strcmp(gmSEQ.readout,<span class="string">'APD'</span>)
+1102     NCHN=numel(gmSEQ.CHN)+1;
+1103     gmSEQ.CHN(NCHN).PBN=<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'APDGate'</span>);
+1104     CHNctr0=0;
+1105     <span class="keyword">for</span> i=1:numel(gmSEQ.CHN) <span class="comment">%find which CHN is ctr0</span>
+1106         <span class="keyword">if</span> gmSEQ.CHN(i).PBN==<a href="#_sub15" class="code" title="subfunction pbn = PBDictionary(type)">PBDictionary</a>(<span class="string">'ctr0'</span>)
+1107             CHNctr0=i;
+1108             <span class="keyword">break</span>
+1109         <span class="keyword">end</span>
+1110     <span class="keyword">end</span>
+1111     gmSEQ.CHN(NCHN).T=gmSEQ.CHN(CHNctr0).T;
+1112     gmSEQ.CHN(NCHN).DT=gmSEQ.CHN(CHNctr0).DT;
+1113 <span class="keyword">end</span>
+1114</pre></div>
+<hr><address>Generated on Tue 06-Aug-2019 11:02:24 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

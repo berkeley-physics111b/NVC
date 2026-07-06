@@ -1,0 +1,397 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of SignalGenerator</title>
+  <meta name="keywords" content="SignalGenerator">
+  <meta name="description" content="SIGNALGENERATOR MATLAB code file for SignalGenerator.fig">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../../../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../../../menu.html">Home</a> &gt;  <a href="../../menu.html">MATLAB_Code_111Lab</a> &gt; <a href="#">Sets</a> &gt; <a href="menu.html">SignalGenerator</a> &gt; SignalGenerator.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../../../menu.html"><img alt="<" border="0" src="../../../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab\Sets\SignalGenerator&nbsp;<img alt=">" border="0" src="../../../right.png"></a></td></tr></table>-->
+
+<h1>SignalGenerator
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="box"><strong>SIGNALGENERATOR MATLAB code file for SignalGenerator.fig</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="box"><strong>function varargout = SignalGenerator(varargin) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="fragment"><pre class="comment">SIGNALGENERATOR MATLAB code file for SignalGenerator.fig
+      SIGNALGENERATOR, by itself, creates a new SIGNALGENERATOR or raises the existing
+      singleton*.
+
+      H = SIGNALGENERATOR returns the handle to a new SIGNALGENERATOR or the handle to
+      the existing singleton*.
+
+      SIGNALGENERATOR('Property','Value',...) creates a new SIGNALGENERATOR using the
+      given property value pairs. Unrecognized properties are passed via
+      varargin to SignalGenerator_OpeningFcn.  This calling syntax produces a
+      warning when there is an existing singleton*.
+
+      SIGNALGENERATOR('CALLBACK') and SIGNALGENERATOR('CALLBACK',hObject,...) call the
+      local function named CALLBACK in SIGNALGENERATOR.M with the given input
+      arguments.
+
+      *See GUI Options on GUIDE's Tools menu.  Choose &quot;GUI allows only one
+      instance to run (singleton)&quot;.
+
+ See also: GUIDE, GUIDATA, GUIHANDLES</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../../../matlabicon.gif)">
+<li><a href="../../../MATLAB_Code_111Lab/PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>	</li><li><a href="SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>	</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../../../matlabicon.gif)">
+</ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<ul style="list-style-image:url(../../../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function SignalGenerator_OpeningFcn(hObject, eventdata, handles, varargin)</a></li><li><a href="#_sub2" class="code">function varargout = SignalGenerator_OutputFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub3" class="code">function RFOnIndicator_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub4" class="code">function strErr_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub5" class="code">function strErr_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub6" class="code">function fixFreq_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub7" class="code">function fixFreq_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub8" class="code">function fixPow_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub9" class="code">function fixPow_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub10" class="code">function RFOn_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub11" class="code">function RFOff_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub12" class="code">function strFreq_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub13" class="code">function strPow_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub14" class="code">function bQuery_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub15" class="code">function sweepDev_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub16" class="code">function sweepDev_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub17" class="code">function bSweep_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub18" class="code">function sweepRate_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub19" class="code">function sweepRate_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub20" class="code">function puModSrc_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub21" class="code">function puModSrc_CreateFcn(hObject, eventdata, handles)</a></li><li><a href="#_sub22" class="code">function puMod_Callback(hObject, eventdata, handles)</a></li><li><a href="#_sub23" class="code">function puMod_CreateFcn(hObject, eventdata, handles)</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../../../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function varargout = SignalGenerator(varargin)</a>
+0002 <span class="comment">%SIGNALGENERATOR MATLAB code file for SignalGenerator.fig</span>
+0003 <span class="comment">%      SIGNALGENERATOR, by itself, creates a new SIGNALGENERATOR or raises the existing</span>
+0004 <span class="comment">%      singleton*.</span>
+0005 <span class="comment">%</span>
+0006 <span class="comment">%      H = SIGNALGENERATOR returns the handle to a new SIGNALGENERATOR or the handle to</span>
+0007 <span class="comment">%      the existing singleton*.</span>
+0008 <span class="comment">%</span>
+0009 <span class="comment">%      SIGNALGENERATOR('Property','Value',...) creates a new SIGNALGENERATOR using the</span>
+0010 <span class="comment">%      given property value pairs. Unrecognized properties are passed via</span>
+0011 <span class="comment">%      varargin to SignalGenerator_OpeningFcn.  This calling syntax produces a</span>
+0012 <span class="comment">%      warning when there is an existing singleton*.</span>
+0013 <span class="comment">%</span>
+0014 <span class="comment">%      SIGNALGENERATOR('CALLBACK') and SIGNALGENERATOR('CALLBACK',hObject,...) call the</span>
+0015 <span class="comment">%      local function named CALLBACK in SIGNALGENERATOR.M with the given input</span>
+0016 <span class="comment">%      arguments.</span>
+0017 <span class="comment">%</span>
+0018 <span class="comment">%      *See GUI Options on GUIDE's Tools menu.  Choose &quot;GUI allows only one</span>
+0019 <span class="comment">%      instance to run (singleton)&quot;.</span>
+0020 <span class="comment">%</span>
+0021 <span class="comment">% See also: GUIDE, GUIDATA, GUIHANDLES</span>
+0022 
+0023 <span class="comment">% Edit the above text to modify the response to help SignalGenerator</span>
+0024 
+0025 <span class="comment">% Last Modified by GUIDE v2.5 04-Jan-2017 13:08:34</span>
+0026 
+0027 <span class="comment">% Begin initialization code - DO NOT EDIT</span>
+0028 gui_Singleton = 1;
+0029 gui_State = struct(<span class="string">'gui_Name'</span>,       mfilename, <span class="keyword">...</span>
+0030                    <span class="string">'gui_Singleton'</span>,  gui_Singleton, <span class="keyword">...</span>
+0031                    <span class="string">'gui_OpeningFcn'</span>, @<a href="#_sub1" class="code" title="subfunction SignalGenerator_OpeningFcn(hObject, eventdata, handles, varargin)">SignalGenerator_OpeningFcn</a>, <span class="keyword">...</span>
+0032                    <span class="string">'gui_OutputFcn'</span>,  @<a href="#_sub2" class="code" title="subfunction varargout = SignalGenerator_OutputFcn(hObject, eventdata, handles)">SignalGenerator_OutputFcn</a>, <span class="keyword">...</span>
+0033                    <span class="string">'gui_LayoutFcn'</span>,  [], <span class="keyword">...</span>
+0034                    <span class="string">'gui_Callback'</span>,   []);
+0035 <span class="keyword">if</span> nargin &amp;&amp; ischar(varargin{1})
+0036    gui_State.gui_Callback = str2func(varargin{1});
+0037 <span class="keyword">end</span>
+0038 
+0039 <span class="keyword">if</span> nargout
+0040     [varargout{1:nargout}] = gui_mainfcn(gui_State, varargin{:});
+0041 <span class="keyword">else</span>
+0042     gui_mainfcn(gui_State, varargin{:});
+0043 <span class="keyword">end</span>
+0044 <span class="comment">% End initialization code - DO NOT EDIT</span>
+0045 
+0046 
+0047 <span class="comment">% --- Executes just before SignalGenerator is made visible.</span>
+0048 <a name="_sub1" href="#_subfunctions" class="code">function SignalGenerator_OpeningFcn(hObject, eventdata, handles, varargin)</a>
+0049 <span class="comment">% This function has no output args, see OutputFcn.</span>
+0050 <span class="comment">% hObject    handle to figure</span>
+0051 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0052 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0053 <span class="comment">% varargin   unrecognized PropertyName/PropertyValue pairs from the</span>
+0054 <span class="comment">%            command line (see VARARGIN)</span>
+0055 
+0056 <span class="comment">% Choose default command line output for SignalGenerator</span>
+0057 handles.output = hObject;
+0058 <a href="SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'InitGUI'</span>,<a href="../../../MATLAB_Code_111Lab/PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'SG com'</span>),handles);
+0059 <span class="comment">% Update handles structure</span>
+0060 guidata(hObject, handles);
+0061 
+0062 <span class="comment">% UIWAIT makes SignalGenerator wait for user response (see UIRESUME)</span>
+0063 <span class="comment">% uiwait(handles.figure1);</span>
+0064 
+0065 
+0066 <span class="comment">% --- Outputs from this function are returned to the command line.</span>
+0067 <a name="_sub2" href="#_subfunctions" class="code">function varargout = SignalGenerator_OutputFcn(hObject, eventdata, handles)</a>
+0068 <span class="comment">% varargout  cell array for returning output args (see VARARGOUT);</span>
+0069 <span class="comment">% hObject    handle to figure</span>
+0070 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0071 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0072 
+0073 <span class="comment">% Get default command line output from handles structure</span>
+0074 varargout{1} = handles.output;
+0075 
+0076 
+0077 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0078 <a name="_sub3" href="#_subfunctions" class="code">function RFOnIndicator_CreateFcn(hObject, eventdata, handles)</a>
+0079 <span class="comment">% hObject    handle to RFOnIndicator (see GCBO)</span>
+0080 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0081 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0082 
+0083 
+0084 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0085 <a name="_sub4" href="#_subfunctions" class="code">function strErr_Callback(hObject, eventdata, handles)</a>
+0086 <span class="comment">% hObject    handle to strErr (see GCBO)</span>
+0087 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0088 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0089 
+0090 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0091 <a name="_sub5" href="#_subfunctions" class="code">function strErr_CreateFcn(hObject, eventdata, handles)</a>
+0092 <span class="comment">% hObject    handle to strErr (see GCBO)</span>
+0093 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0094 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0095 
+0096 
+0097 <a name="_sub6" href="#_subfunctions" class="code">function fixFreq_Callback(hObject, eventdata, handles)</a>
+0098 <span class="comment">% hObject    handle to fixFreq (see GCBO)</span>
+0099 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0100 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0101 
+0102 <span class="comment">% Hints: get(hObject,'String') returns contents of fixFreq as text</span>
+0103 <span class="comment">%        str2double(get(hObject,'String')) returns contents of fixFreq as a double</span>
+0104 
+0105 
+0106 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0107 <a name="_sub7" href="#_subfunctions" class="code">function fixFreq_CreateFcn(hObject, eventdata, handles)</a>
+0108 <span class="comment">% hObject    handle to fixFreq (see GCBO)</span>
+0109 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0110 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0111 
+0112 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0113 <span class="comment">%       See ISPC and COMPUTER.</span>
+0114 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0115     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0116 <span class="keyword">end</span>
+0117 
+0118 
+0119 
+0120 <a name="_sub8" href="#_subfunctions" class="code">function fixPow_Callback(hObject, eventdata, handles)</a>
+0121 <span class="comment">% hObject    handle to fixPow (see GCBO)</span>
+0122 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0123 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0124 
+0125 <span class="comment">% Hints: get(hObject,'String') returns contents of fixPow as text</span>
+0126 <span class="comment">%        str2double(get(hObject,'String')) returns contents of fixPow as a double</span>
+0127 
+0128 
+0129 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0130 <a name="_sub9" href="#_subfunctions" class="code">function fixPow_CreateFcn(hObject, eventdata, handles)</a>
+0131 <span class="comment">% hObject    handle to fixPow (see GCBO)</span>
+0132 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0133 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0134 
+0135 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0136 <span class="comment">%       See ISPC and COMPUTER.</span>
+0137 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0138     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0139 <span class="keyword">end</span>
+0140 
+0141 
+0142 <span class="comment">% --- Executes on button press in RFOn.</span>
+0143 <a name="_sub10" href="#_subfunctions" class="code">function RFOn_Callback(hObject, eventdata, handles)</a>
+0144 <span class="comment">% hObject    handle to RFOn (see GCBO)</span>
+0145 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0146 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0147 <span class="keyword">global</span> gSG
+0148 gSG.Pow=str2double(get(handles.fixPow,<span class="string">'String'</span>));
+0149 <a href="SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'WritePow'</span>);
+0150 gSG.Freq=str2double(get(handles.fixFreq,<span class="string">'String'</span>))*1e9;
+0151 <a href="SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'WriteFreq'</span>);
+0152 gSG.bOn=1;
+0153 str=get(handles.puMod, <span class="string">'String'</span>);
+0154 val=get(handles.puMod, <span class="string">'Value'</span>);
+0155 gSG.bMod= string(str(val));
+0156 str=get(handles.puModSrc, <span class="string">'String'</span>);
+0157 val=get(handles.puModSrc, <span class="string">'Value'</span>);
+0158 gSG.bModSrc= string(str(val));
+0159 <span class="keyword">if</span> strcmp(gSG.bMod,<span class="string">'Sweep'</span>)
+0160     gSG.sweepDev=str2double(get(handles.sweepDev,<span class="string">'String'</span>))*1e9;
+0161     gSG.sweepRate=str2double(get(handles.sweepRate,<span class="string">'String'</span>));
+0162 <span class="keyword">end</span>
+0163 
+0164 <a href="SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'SetMod'</span>);
+0165 <a href="SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'RFOnOff'</span>);
+0166 <a href="#_sub14" class="code" title="subfunction bQuery_Callback(hObject, eventdata, handles)">bQuery_Callback</a>(hObject, eventdata, handles);
+0167 
+0168 <span class="comment">% --- Executes on button press in RFOff.</span>
+0169 <a name="_sub11" href="#_subfunctions" class="code">function RFOff_Callback(hObject, eventdata, handles)</a>
+0170 <span class="comment">% hObject    handle to RFOff (see GCBO)</span>
+0171 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0172 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0173 <span class="keyword">global</span> gSG
+0174 gSG.bOn=0;
+0175 <a href="SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'RFOnOff'</span>);
+0176 <a href="#_sub14" class="code" title="subfunction bQuery_Callback(hObject, eventdata, handles)">bQuery_Callback</a>(hObject, eventdata, handles);
+0177 
+0178 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0179 <a name="_sub12" href="#_subfunctions" class="code">function strFreq_CreateFcn(hObject, eventdata, handles)</a>
+0180 <span class="comment">% hObject    handle to strFreq (see GCBO)</span>
+0181 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0182 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0183 
+0184 
+0185 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0186 <a name="_sub13" href="#_subfunctions" class="code">function strPow_CreateFcn(hObject, eventdata, handles)</a>
+0187 <span class="comment">% hObject    handle to strPow (see GCBO)</span>
+0188 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0189 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0190 
+0191 
+0192 <span class="comment">% --- Executes on button press in bQuery.</span>
+0193 <a name="_sub14" href="#_subfunctions" class="code">function bQuery_Callback(hObject, eventdata, handles)</a>
+0194 <span class="comment">% hObject    handle to bQuery (see GCBO)</span>
+0195 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0196 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0197 <span class="keyword">global</span> gSG
+0198 <a href="SignalGeneratorFunctionPool.html" class="code" title="function SignalGeneratorFunctionPool(varargin)">SignalGeneratorFunctionPool</a>(<span class="string">'Query'</span>);
+0199 <span class="keyword">if</span> gSG.qbOn
+0200     set(handles.strRFOnOff,<span class="string">'backgroundcolor'</span>,[0 1 0]);
+0201     handles.strRFOnOff.String=<span class="string">'RF On'</span>;
+0202 <span class="keyword">else</span>
+0203     set(handles.strRFOnOff,<span class="string">'backgroundcolor'</span>,[1 0 0]);
+0204     handles.strRFOnOff.String=<span class="string">'RF Off'</span>;
+0205 <span class="keyword">end</span>
+0206 handles.strPow.String=num2str(gSG.qPow);
+0207 handles.strFreq.String=num2str(gSG.qFreq * 1e-9);
+0208 handles.strModSrc.String=<span class="string">'N/A'</span>;
+0209 handles.strSweepDev.String=<span class="string">'N/A'</span>;
+0210 handles.strSweepRate.String=<span class="string">'N/A'</span>;
+0211 <span class="keyword">switch</span> gSG.qbMod
+0212     <span class="keyword">case</span> <span class="string">'None'</span>
+0213         handles.strMod.String=<span class="string">'Disabled'</span>;
+0214     <span class="keyword">case</span> <span class="string">'IQ'</span>
+0215         handles.strMod.String=<span class="string">'IQ'</span>;
+0216         handles.strModSrc.String=gSG.qModSrc;
+0217     <span class="keyword">case</span> <span class="string">'Sweep'</span>
+0218         handles.strMod.String=<span class="string">'Sweep'</span>;
+0219         handles.strModSrc.String=gSG.qModSrc;
+0220         handles.strSweepDev.String=num2str(gSG.qSweepDev/1e9);
+0221         handles.strSweepRate.String=num2str(gSG.qSweepRate);
+0222 <span class="keyword">end</span>
+0223 <span class="keyword">if</span> or(gSG.qErr(1),gSG.qErr(2))
+0224     handles.strErr.String=strcat(<span class="string">'ESR error'</span>,{<span class="string">' '</span>},string(gSG.qErr(1)),<span class="string">', INSR error'</span>,{<span class="string">' '</span>},string(gSG.qErr(2)));
+0225     set(handles.strErr,<span class="string">'backgroundcolor'</span>,[1 1 0]);
+0226 <span class="keyword">else</span>
+0227     handles.strErr.String=<span class="string">'None'</span>;
+0228     set(handles.strErr,<span class="string">'backgroundcolor'</span>,[1 1 1]);
+0229 <span class="keyword">end</span>
+0230 
+0231 
+0232 <a name="_sub15" href="#_subfunctions" class="code">function sweepDev_Callback(hObject, eventdata, handles)</a>
+0233 <span class="comment">% hObject    handle to sweepDev (see GCBO)</span>
+0234 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0235 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0236 
+0237 <span class="comment">% Hints: get(hObject,'String') returns contents of sweepDev as text</span>
+0238 <span class="comment">%        str2double(get(hObject,'String')) returns contents of sweepDev as a double</span>
+0239 
+0240 
+0241 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0242 <a name="_sub16" href="#_subfunctions" class="code">function sweepDev_CreateFcn(hObject, eventdata, handles)</a>
+0243 <span class="comment">% hObject    handle to sweepDev (see GCBO)</span>
+0244 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0245 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0246 
+0247 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0248 <span class="comment">%       See ISPC and COMPUTER.</span>
+0249 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0250     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0251 <span class="keyword">end</span>
+0252 
+0253 
+0254 <span class="comment">% --- Executes on button press in bSweep.</span>
+0255 <a name="_sub17" href="#_subfunctions" class="code">function bSweep_Callback(hObject, eventdata, handles)</a>
+0256 <span class="comment">% hObject    handle to bSweep (see GCBO)</span>
+0257 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0258 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0259 
+0260 <span class="comment">% Hint: get(hObject,'Value') returns toggle state of bSweep</span>
+0261 
+0262 
+0263 
+0264 <a name="_sub18" href="#_subfunctions" class="code">function sweepRate_Callback(hObject, eventdata, handles)</a>
+0265 <span class="comment">% hObject    handle to sweepRate (see GCBO)</span>
+0266 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0267 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0268 
+0269 <span class="comment">% Hints: get(hObject,'String') returns contents of sweepRate as text</span>
+0270 <span class="comment">%        str2double(get(hObject,'String')) returns contents of sweepRate as a double</span>
+0271 
+0272 
+0273 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0274 <a name="_sub19" href="#_subfunctions" class="code">function sweepRate_CreateFcn(hObject, eventdata, handles)</a>
+0275 <span class="comment">% hObject    handle to sweepRate (see GCBO)</span>
+0276 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0277 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0278 
+0279 <span class="comment">% Hint: edit controls usually have a white background on Windows.</span>
+0280 <span class="comment">%       See ISPC and COMPUTER.</span>
+0281 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0282     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0283 <span class="keyword">end</span>
+0284 
+0285 
+0286 <span class="comment">% --- Executes on selection change in puModSrc.</span>
+0287 <a name="_sub20" href="#_subfunctions" class="code">function puModSrc_Callback(hObject, eventdata, handles)</a>
+0288 <span class="comment">% hObject    handle to puModSrc (see GCBO)</span>
+0289 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0290 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0291 
+0292 <span class="comment">% Hints: contents = cellstr(get(hObject,'String')) returns puModSrc contents as cell array</span>
+0293 <span class="comment">%        contents{get(hObject,'Value')} returns selected item from puModSrc</span>
+0294 
+0295 
+0296 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0297 <a name="_sub21" href="#_subfunctions" class="code">function puModSrc_CreateFcn(hObject, eventdata, handles)</a>
+0298 <span class="comment">% hObject    handle to puModSrc (see GCBO)</span>
+0299 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0300 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0301 
+0302 <span class="comment">% Hint: popupmenu controls usually have a white background on Windows.</span>
+0303 <span class="comment">%       See ISPC and COMPUTER.</span>
+0304 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0305     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0306 <span class="keyword">end</span>
+0307 
+0308 
+0309 <span class="comment">% --- Executes on selection change in puMod.</span>
+0310 <a name="_sub22" href="#_subfunctions" class="code">function puMod_Callback(hObject, eventdata, handles)</a>
+0311 <span class="comment">% hObject    handle to puMod (see GCBO)</span>
+0312 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0313 <span class="comment">% handles    structure with handles and user data (see GUIDATA)</span>
+0314 
+0315 <span class="comment">% Hints: contents = cellstr(get(hObject,'String')) returns puMod contents as cell array</span>
+0316 <span class="comment">%        contents{get(hObject,'Value')} returns selected item from puMod</span>
+0317 
+0318 
+0319 <span class="comment">% --- Executes during object creation, after setting all properties.</span>
+0320 <a name="_sub23" href="#_subfunctions" class="code">function puMod_CreateFcn(hObject, eventdata, handles)</a>
+0321 <span class="comment">% hObject    handle to puMod (see GCBO)</span>
+0322 <span class="comment">% eventdata  reserved - to be defined in a future version of MATLAB</span>
+0323 <span class="comment">% handles    empty - handles not created until after all CreateFcns called</span>
+0324 
+0325 <span class="comment">% Hint: popupmenu controls usually have a white background on Windows.</span>
+0326 <span class="comment">%       See ISPC and COMPUTER.</span>
+0327 <span class="keyword">if</span> ispc &amp;&amp; isequal(get(hObject,<span class="string">'BackgroundColor'</span>), get(0,<span class="string">'defaultUicontrolBackgroundColor'</span>))
+0328     set(hObject,<span class="string">'BackgroundColor'</span>,<span class="string">'white'</span>);
+0329 <span class="keyword">end</span></pre></div>
+<hr><address>Generated on Tue 30-Jul-2019 13:57:32 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of PortMap</title>
+  <meta name="keywords" content="PortMap">
+  <meta name="description" content="">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html v1.5 &copy; 2003-2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+</head>
+<body>
+<a name="_top"></a>
+<div><a href="../menu.html">Home</a> &gt;  <a href="menu.html">MATLAB_Code_111Lab</a> &gt; PortMap.m</div>
+
+<!--<table width="100%"><tr><td align="left"><a href="../menu.html"><img alt="<" border="0" src="../left.png">&nbsp;Master index</a></td>
+<td align="right"><a href="menu.html">Index for MATLAB_Code_111Lab&nbsp;<img alt=">" border="0" src="../right.png"></a></td></tr></table>-->
+
+<h1>PortMap
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong></strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>function path=PortMap(what) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment"></pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>	</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="Cyc10FunctionPool.html" class="code" title="function varargout = Cyc10FunctionPool(varargin)">Cyc10FunctionPool</a>	Control script for custom FPGA Pulse Generator.</li><li><a href="DAQmxFunctionPool.html" class="code" title="function varargout = DAQmxFunctionPool(varargin)">DAQmxFunctionPool</a>	For documentation on any function used in the DAQmxFunctionPool (also</li><li><a href="ExperimentFunctionPool.html" class="code" title="function varargout=ExperimentFunctionPool(what,hObject, eventdata, handles, misc)">ExperimentFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li><li><a href="ImageFunctionPool.html" class="code" title="function varargout = ImageFunctionPool(what,hObject, eventdata, handles,varargin)">ImageFunctionPool</a>	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</li><li><a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>	</li><li><a href="RunSequence.html" class="code" title="function RunSequence(hObject, eventdata, handles)">RunSequence</a>	</li><li><a href="SaveIgorText.html" class="code" title="function SaveIgorText(handles)">SaveIgorText</a>	</li><li><a href="../MATLAB_Code_111Lab/Sets/SignalGenerator/SignalGenerator.html" class="code" title="function varargout = SignalGenerator(varargin)">SignalGenerator</a>	SIGNALGENERATOR MATLAB code file for SignalGenerator.fig</li><li><a href="../MATLAB_Code_111Lab/mytoolboxes/DigInfPulse.html" class="code" title="function [status, task] = DigInfPulse(Freq,DutyCycle)">DigInfPulse</a>	% Continuous version of DigPulseTrainCont</li></ul>
+<!-- crossreference -->
+
+
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function path=PortMap(what)</a>
+0002 
+0003 <span class="keyword">switch</span> what
+0004     <span class="keyword">case</span> <span class="string">'BackupFile'</span>
+0005         path=<span class="string">'.\Data\TempDataBackup\Temp.mat'</span>; <span class="comment">%C:\support\NVC\MATLAB_Code_111Lab</span>
+0006     <span class="keyword">case</span> <span class="string">'BackupImageFile'</span>
+0007         path=<span class="string">'C:\support\NVC\MATLAB_Code_111Lab\Data\TempDataBackup\TempImage.mat'</span>;
+0008     <span class="keyword">case</span> <span class="string">'Ctr src'</span>
+0009        path=<span class="string">'/Dev1/PFI8'</span>;
+0010     <span class="keyword">case</span> {<span class="string">'Ctr StartStop'</span>,<span class="string">'StartStop'</span>}
+0011         path = <span class="string">'/Dev1/PFI9'</span>;
+0012     <span class="keyword">case</span> {<span class="string">'Ctr ArmStart'</span>, <span class="string">'ArmStart'</span>}
+0013         path = <span class="string">'/Dev1/PFI7'</span>;
+0014     <span class="keyword">case</span> <span class="string">'myDAQ trig'</span>
+0015         path = <span class="string">'/myDAQ1/DIO0'</span>;
+0016     <span class="keyword">case</span> <span class="string">'Ctr sampclk'</span>
+0017         path  = <a href="PortMap.html" class="code" title="function path=PortMap(what)">PortMap</a>(<span class="string">'Ctr Trig'</span>); <span class="comment">%'/Dev1/PFI1';</span>
+0018     <span class="keyword">case</span> <span class="string">'Ctr gate'</span>
+0019         path=<span class="string">'/Dev1/PFI9'</span>;
+0020     <span class="keyword">case</span> <span class="string">'Ctr Trig'</span>
+0021         path=<span class="string">'/Dev1/PFI13'</span>; <span class="comment">%Reserve PFI13 for pulse train generation ctr1?</span>
+0022     <span class="keyword">case</span> <span class="string">'Ctr in'</span>
+0023         path=<span class="string">'Dev1/ctr0'</span>;
+0024     <span class="keyword">case</span> <span class="string">'Ctr out'</span>
+0025         path=<span class="string">'Dev1/ctr1'</span>;
+0026     <span class="keyword">case</span> <span class="string">'Galvo x'</span>
+0027         path=<span class="string">'Dev1/ao0'</span>;
+0028     <span class="keyword">case</span> <span class="string">'Galvo y'</span>
+0029         path=<span class="string">'Dev1/ao1'</span>;
+0030     <span class="keyword">case</span> {<span class="string">'MCL Piezo'</span>, <span class="string">'MCL piezo'</span>, <span class="string">'Obj_Piezo'</span>}'
+0031         path = <span class="string">'myDAQ1/ao0'</span>;
+0032 <span class="comment">%     case 'APD in' % We don't have an APD</span>
+0033 <span class="comment">%         path='Dev1/ai0';</span>
+0034     <span class="keyword">case</span> <span class="string">'SG ext mod'</span>      <span class="comment">%has a BNC connected to back of SRS (Modulation IN) but sequnces in Experiment_PB_DAQ still run well with it disconnected</span>
+0035         path=<span class="string">'myDAQ1/ao1'</span>; 
+0036     <span class="keyword">case</span> <span class="string">'SG mod output'</span>   <span class="comment">%not connected/used</span>
+0037         path = <span class="string">'Dev1/ai0'</span>; <span class="comment">%not connected/used</span>
+0038     <span class="keyword">case</span> <span class="string">'SG com'</span>
+0039         path=<span class="string">'com13'</span>;
+0040     <span class="keyword">case</span> <span class="string">'meas'</span>
+0041         path=<span class="string">'SPCM'</span>;
+0042     <span class="keyword">case</span> <span class="string">'gConfocal path'</span>
+0043         path=<span class="string">'C:\support\NVC\MATLAB_Code_111Lab\Sets\'</span>;
+0044     <span class="keyword">case</span> <span class="string">'Data'</span>
+0045         path=<span class="string">'C:\support\NVC\MATLAB_Code_111Lab\Data\'</span>;
+0046     <span class="keyword">case</span> <span class="string">'LF save'</span>
+0047         path=<span class="string">'C:\support\NVC\MATLAB_Code_111Lab\Data\LightField\'</span>;
+0048     <span class="keyword">case</span> {<span class="string">'C10'</span>, <span class="string">'Cyc10'</span>, <span class="string">'PB'</span>}
+0049         path = <span class="string">'COM12'</span>; <span class="comment">%This is RS232 to USB com connection to FPGA</span>
+0050 <span class="keyword">end</span></pre></div>
+<hr><address>Generated on Tue 30-Jul-2019 13:57:32 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>
